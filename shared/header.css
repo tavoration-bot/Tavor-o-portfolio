@@ -26,25 +26,44 @@
    64px on the right, so the open bubble (centred under ContacTavor) ends exactly at the pill's right edge. */
 .site-header{display:flex;align-items:center;justify-content:space-between;height:52px;margin:24px var(--sh-gutter) 6px;padding:0 64px 0 32px;border-radius:129px}
 
-/* Logo: TO monogram -> Tavor Olivier. The name is Jura Light 24, drawn as outlines (.nljura), so no font file is needed. */
-.site-logo{position:relative;display:block;width:240px;height:38px;margin-top:-7px;border-radius:4px;flex:none}
-.nlin{position:absolute;left:0;top:0;width:307px;height:38px;transform-origin:0 0}
-.nlin>*{position:absolute;left:0;top:0;display:block}
-.site-logo svg path{fill:var(--sh-ink)}
-.nlini{width:307px;height:38px;opacity:0}
-.nlini .nlav{position:absolute;left:0;top:0;width:307px;height:38px;opacity:1}
-.nlli{left:0;top:0;width:307px;height:38px;opacity:0}
-.nljura{position:absolute;left:0;top:0}
-.site-logo.anim .nlini{animation:nlIni 3.15s linear 1 both}
-.site-logo.anim .nlav{animation:nlAv 3.15s linear 1 both}
-.site-logo.anim .nlli{animation:nlLi 3.15s linear 1 both}
-.site-logo.anim .nlfin{animation:nlFin 3.15s linear 1 both}
-.site-logo.anim .nlO{animation:nlO 3.15s linear 1 both}
-@keyframes nlIni{0%{opacity:1}58.73%{opacity:1;animation-timing-function:ease-in-out}76.19%{opacity:0}100%{opacity:0}}
-@keyframes nlAv{0%{opacity:0}15.873%{opacity:0;animation-timing-function:ease-in-out}30.159%{opacity:1}100%{opacity:1}}
-@keyframes nlLi{0%{opacity:0}33.333%{opacity:0;animation-timing-function:ease-in-out}46.032%{opacity:1}58.73%{opacity:1;animation-timing-function:ease-in-out}76.19%{opacity:0}100%{opacity:0}}
-@keyframes nlFin{0%{opacity:0}82.54%{opacity:0;animation-timing-function:ease-in-out}93.651%{opacity:1}100%{opacity:1}}
-@keyframes nlO{0%{transform:translateX(0)}9.524%{transform:translateX(0);animation-timing-function:ease-in-out}33.333%{transform:translateX(97.289px)}58.73%{transform:translateX(97.289px);animation-timing-function:ease-in-out}82.54%{transform:translateX(0)}100%{transform:translateX(0)}}
+/* ===================== new monogram logo and animation =====================
+   One svg (viewBox 24 101 575.5 93.5): the compact TO monogram, the name as outlines, and the animation pieces.
+   Shown at the monogram height of 24px. The static state (no .anim class, or reduced motion) is the final logo.
+   Timeline, from the design: 4.0s, once. 0.45-1.86s the line draws from the T bar round the far O; 1.86s the O appears and the bar joins it;
+   2.15-2.85s the letters rise in (avor, then livier); 3.35-4.0s the O slides back, the bar retracts, the letters slide into place,
+   and the capital T and O of the name fade in. */
+.site-header .site-logo{width:153.5px;height:24.9px;margin:0;flex:none}
+.site-header .site-logo .nl2{display:block;width:100%;height:100%;overflow:visible}
+.site-header .site-logo .nl2 path,
+.site-header .site-logo .nl2 rect{fill:var(--sh-ink)}
+.site-header .site-logo .nl2-line{opacity:0}
+.site-header .site-logo .nl2-line path{fill:none;stroke:var(--sh-ink);stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}
+.site-logo .nl2-rect rect{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.02965)}
+.site-logo.anim .nl2-line{animation:nl2LineOp 1.86s linear 1 backwards}
+.site-logo.anim .nl2-line path{stroke-dasharray:0 1;animation:nl2Draw 1.85s linear 1 backwards}
+.site-logo.anim .nl2-rect{animation:nl2Show .01s linear 1.86s 1 backwards}
+.site-logo.anim .nl2-rect rect{animation:nl2Bar .65s ease-in-out 3.35s 1 backwards}
+.site-logo.anim .nl2-O{animation:nl2Show .01s linear 1.86s 1 backwards,nl2OX .65s ease-in-out 3.35s 1 backwards}
+.site-logo.anim .nl2-x{animation:nl2Slide .65s ease-in-out 3.35s 1 backwards}
+.site-logo.anim .nl2-y{animation:nl2Rise .25s ease-out var(--d) 1 backwards}
+.site-logo.anim .nl2-y path{animation:nl2Show .22s ease-out var(--d) 1 backwards}
+.site-logo.anim .nl2-full{animation:nl2Show .45s ease-out 3.35s 1 backwards}
+@keyframes nl2Show{from{opacity:0}to{opacity:1}}
+@keyframes nl2LineOp{0%,24.19%{opacity:0}24.2%,99.9%{opacity:1}100%{opacity:0}}
+@keyframes nl2Draw{0%,24.32%{stroke-dasharray:0 1}56.76%{stroke-dasharray:.5085 1}100%{stroke-dasharray:1 1}}
+@keyframes nl2Bar{from{transform:scaleX(1)}to{transform:scaleX(.02965)}}
+@keyframes nl2OX{from{transform:translateX(180px)}to{transform:translateX(0)}}
+@keyframes nl2Slide{from{transform:translateX(var(--sx))}to{transform:translateX(0)}}
+@keyframes nl2Rise{from{transform:translateY(5px)}to{transform:none}}
+@media(max-width:720px){
+  .site-header .site-logo{width:153.5px;height:24.9px;margin:0}
+}
+/* keep the logo crisp at any zoom: plain vector paint, no raster layer */
+.site-header .site-logo .nl2{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+/* desktop: optical centring. The name is taller than the nav labels and sits on the monogram's baseline, so lift the whole logo 1.2px */
+@media(min-width:721px){
+  .site-header .site-logo{position:relative;top:-1.2px}
+}
 
 /* Tabs: Inter Light 16/20, tracking .1 */
 .site-nav{display:flex;gap:40px;align-items:center}
@@ -107,16 +126,10 @@
 /* small screens: the same pill, logo centered with the three links centered under it */
 @media (max-width:720px){
   .site-header{--sh-pill-top:12px;height:auto;margin:12px 12px 4px;padding:14px 20px 12px;border-radius:44px;flex-direction:column;justify-content:center;align-items:center;gap:8px}
-  /* left:-8px: the open "Tavor Olivier" frame is 16px wider on the right than the final logo, so the whole line moves 8px left
-     to sit between the two and stay close to the centre of the tabs through the animation */
-  .site-logo{width:196px;height:38px;margin-top:-8px;margin-bottom:-5px;left:-8px}
-  /* the logo's drawing box is 307 wide but the ink never passes 229 (final pose 195), so trim the empty part: no sideways scroll on phones */
-  .nlin{width:240px;overflow-x:clip}
   .site-nav{gap:30px}
 }
 @media (prefers-reduced-motion:reduce){
   .site-nav>a,.site-nav__btn{transition:none}
-  .site-logo.anim *{animation:none!important}
 }
 
 /* Case-study variant (every page except Home and About): no Work tab, because "All work" is in the page's breadcrumb.
