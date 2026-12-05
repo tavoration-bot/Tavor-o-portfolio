@@ -36,26 +36,24 @@
 .site-header .site-logo .nl2{display:block;width:100%;height:100%;overflow:visible}
 .site-header .site-logo .nl2 path,
 .site-header .site-logo .nl2 rect{fill:var(--sh-ink)}
-.site-header .site-logo .nl2-line{visibility:hidden}
+.site-header .site-logo .nl2-line,.site-header .site-logo .nl2-stem{visibility:hidden}
 .site-header .site-logo .nl2-line path{fill:none;stroke:var(--sh-ink);stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}
-.site-logo .nl2-rect rect{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.02965)}
-.site-logo.anim .nl2-line{animation:nl2LineVis 1.86s linear 1 backwards}
-.site-logo.anim .nl2-line path{stroke-dasharray:0 1;animation:nl2Draw 1.85s linear 1 backwards}
-.site-logo.anim .nl2-rect{animation:nl2Show .01s linear 1.86s 1 backwards}
-.site-logo.anim .nl2-rect rect{animation:nl2Bar .65s ease-in-out 3.35s 1 backwards}
-.site-logo.anim .nl2-O{animation:nl2Show .01s linear 1.86s 1 backwards,nl2OX .65s ease-in-out 3.35s 1 backwards}
+/* 0-1.86s: the line draws the T's top bar and then runs round the far O; the T shows only its stem (it ends inside the bar).
+   From 1.86s the one-piece monogram (.nl2-mono, moved by header.js while the O slides back) takes over. */
+.site-logo.anim .nl2-line,.site-logo.anim .nl2-stem{animation:nl2LineVis 1.86s linear 1 backwards}
+.site-logo.anim .nl2-line path{stroke-dasharray:.1764 1;animation:nl2Draw 1.85s linear 1 backwards}
+.site-logo.anim .nl2-mono{animation:nl2Show .01s linear 1.86s 1 backwards}
 .site-logo.anim .nl2-x{animation:nl2Slide .65s ease-in-out 3.35s 1 backwards}
 .site-logo.anim .nl2-y{animation:nl2Rise .25s ease-out var(--d) 1 backwards}
 .site-logo.anim .nl2-y path{animation:nl2Show .22s ease-out var(--d) 1 backwards}
 .site-logo.anim .nl2-full{animation:nl2Show .45s ease-out 3.35s 1 backwards}
 /* Every logo animation also sets visibility (a property the GPU cannot animate). That keeps each piece painted together with the T,
    at its exact fractional position. Plain opacity/transform animations get their own GPU layer, which Chrome snaps to whole pixels,
-   so the line and bar sat a fraction of a pixel higher than the T bar while they moved. */
+   so moving pieces sat a fraction of a pixel off the T while they moved. */
 @keyframes nl2Show{from{opacity:0;visibility:visible}to{opacity:1;visibility:visible}}
-@keyframes nl2LineVis{0%,24.19%{visibility:hidden}24.2%,99.9%{visibility:visible}100%{visibility:hidden}}
-@keyframes nl2Draw{0%,24.32%{stroke-dasharray:0 1}56.76%{stroke-dasharray:.5085 1}100%{stroke-dasharray:1 1}}
-@keyframes nl2Bar{from{transform:scaleX(1);visibility:visible}to{transform:scaleX(.02965);visibility:visible}}
-@keyframes nl2OX{from{transform:translateX(180px);visibility:visible}to{transform:translateX(0);visibility:visible}}
+@keyframes nl2LineVis{0%,99.9%{visibility:visible}100%{visibility:hidden}}
+/* the line now starts at the T's left end, so the first .1764 of it is the bar (77.5 of 439.41 units); the rest keeps the design's timing */
+@keyframes nl2Draw{0%,24.32%{stroke-dasharray:.1764 1}56.76%{stroke-dasharray:.5952 1}100%{stroke-dasharray:1 1}}
 @keyframes nl2Slide{from{transform:translateX(var(--sx));visibility:visible}to{transform:translateX(0);visibility:visible}}
 @keyframes nl2Rise{from{transform:translateY(5px);visibility:visible}to{transform:none;visibility:visible}}
 @media(max-width:720px){
