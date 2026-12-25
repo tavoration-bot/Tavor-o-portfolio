@@ -81,13 +81,9 @@ p, li, h1, h2, h3, .bubble__t, .bubble__d, .bubble__i { text-wrap:pretty; }
 .sum__text { max-width:none; }
 .sum > * { min-width:0; }
 .lede { font-size:20px; line-height:1.55; }
-.facts { display:grid; grid-template-columns:424fr 352fr 352fr; gap:12px; }
-.facts div { border:1.5px solid var(--border); border-radius:var(--radius-m); min-height:64px; padding:6px 16px; background:var(--surface-strong); text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center; }
-.facts b { display:block; font-size:17px; line-height:27.2px; font-weight:600; color:var(--text); }
-.facts span { font-size:14px; color:var(--text-muted); line-height:19.6px; }
 
 /* body: On this page + content */
-.body { display:grid; grid-template-columns:170px minmax(0,1fr); gap:32px; margin-top:64px; }
+.body { display:grid; grid-template-columns:170px minmax(0,1fr); gap:32px; margin-top:64px; padding-top:48px; border-top:1.5px solid #BFCDE8; }
 .index { position:sticky; top:calc(env(safe-area-inset-top, 0px) + 110px); align-self:start; }
 .index p { font-size:var(--size-eyebrow); letter-spacing:var(--tracking-eyebrow); text-transform:uppercase; font-weight:var(--weight-bold); color:var(--text-muted); margin:0 0 10px; }
 .index a { display:block; font-size:14px; color:var(--text-muted); text-decoration:none; padding:6px 0 6px 12px; border-left:2px solid var(--border); }
@@ -291,7 +287,7 @@ p, li, h1, h2, h3, .bubble__t, .bubble__d, .bubble__i { text-wrap:pretty; }
   :root { --size-h1:34px; --size-h2:26px; --size-h3:20px; --size-body:16px; --space-2xl:80px; --space-xl:40px; }
   .page { padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
   .hero figure:nth-child(1), .hero figure:nth-child(3) { display:none; }
-  .sum, .facts, .split, .moment__copy, .cards { grid-template-columns:minmax(0,1fr); gap:var(--space-m); }
+  .sum, .split, .moment__copy, .cards { grid-template-columns:minmax(0,1fr); gap:var(--space-m); }
   .cards--4 { grid-template-columns:minmax(min-content,1fr); }
   .prow { grid-template-columns:minmax(0,1fr); gap:8px; }
   .statement { padding:var(--space-l) var(--space-m); }
@@ -311,7 +307,7 @@ p, li, h1, h2, h3, .bubble__t, .bubble__d, .bubble__i { text-wrap:pretty; }
 
   <section class="opening" aria-labelledby="title">
     <h1 id="title"><span class="t-line">WellCheck app</span><span class="t-line">Receiving a chemical delivery</span></h1>
-    <p class="role">UX/UI Designer · Mekorot · Android field app</p>
+    <p class="role">UX/UI Designer · Mekorot · Field operations app</p>
     <ul class="chips" aria-label="Tags"><li>Safety-critical flow</li><li>Works offline</li><li>Enterprise</li></ul>
   </section>
 
@@ -327,11 +323,6 @@ p, li, h1, h2, h3, .bubble__t, .bubble__d, .bubble__i { text-wrap:pretty; }
       <p class="lede">At Mekorot, Israel's national water company, I was the sole designer of WellCheck, the field app behind the daily work that keeps water in the tap for everyone in Israel, and of a few more products, including other apps and data platforms. In each one I owned the UX process, from meeting users to handing designs to developers.</p>
       <p>Mekorot is a long-established organization, and much of its daily work still runs the way it always has: on paper, in spreadsheets and over email. My work was part of its move to digital tools, a shift that asks people to change habits they have relied on for years, in work that can't stop while they do.</p>
       <p>This case follows one flow: receiving chlorine deliveries for drinking-water treatment, a safety check that used to live on paper and WhatsApp. The inspector now completes a guided check at the truck, a deviation can't slip through quietly, and the report reaches the company's systems even without signal.</p>
-    </div>
-    <div class="facts">
-      <div><b>Sole designer</b><span>Chemical intake, notifications and more parts of WellCheck</span></div>
-      <div><b>Works offline</b><span>Reports wait on the device until signal returns</span></div>
-      <div><b>6 steps</b><span>From delivery details to review and send</span></div>
     </div>
   </div>
 
