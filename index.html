@@ -40,6 +40,7 @@
   }
   /* Each project card takes the colors of its own app. Set on each tab and panel. */
   .work [data-theme="coro"]{--stop-a:91.041%;--stop-b:131.52%}
+  .work [data-theme="gov"]{--card-a:#6F3A3F;--card-b:#8C5350;--tag:#935E5C;--tag-bg:#935E5C;--tag-text:#fff;--desc:rgba(246,236,238,.88);--shadow:rgba(48,12,23,.6);--shot-bg:#EDE1E3}
   .work [data-theme="well"]{--card-a:#0946A5;--card-b:#7091FF;--tag:#1B4494;--tag-bg:rgba(33,55,114,.45);--shot-bg:rgba(169,187,245,.4)}
   .work [data-theme="jsk"]{--card-a:#1B4A4D;--card-b:#1F3C49;--tag:#29585B;--tag-bg:rgba(15,47,52,.45);--tag-text:#E6F6F1;--desc:rgba(230,246,241,.85);--shadow:rgba(15,47,52,.55)}
   .work [data-theme="bit"]{--card-a:#2EB3B8;--card-b:#188087;--tag:#256476;--tag-bg:rgba(14,40,62,.45);--tag-text:#E6F6F1;--desc:rgba(230,246,241,.85);--shadow:rgba(14,40,62,.45)}
@@ -119,6 +120,7 @@
   .work.is-live .shape,.work.is-live .frame{display:block}
   .work.is-live .card{z-index:1;border-color:transparent;background:none;touch-action:pan-y}
   .bg--coro{background:linear-gradient(to right,#262260 91.041%,#614DA6 131.52%)}
+  .bg--gov{background:linear-gradient(to right,#6F3A3F 38%,#8C5350 118%)}
   .bg--well{background:linear-gradient(to right,#0946A5,#7091FF)}
   .bg--jsk{background:url("img/jsk-card-bg-dark.webp") center/cover no-repeat,linear-gradient(to bottom,#1B4A4D 40.87%,#1F3C49 107.39%)}
   .bg--bit{background:radial-gradient(ellipse 32.4% 53.1% at 86% 100.9%,rgba(46,179,184,.18) 99.6%,rgba(46,179,184,0) 100%),radial-gradient(ellipse 23.4% 44.2% at 6.8% 109.7%,rgba(46,179,184,.12) 99.6%,rgba(46,179,184,0) 100%),linear-gradient(to bottom,#2EB3B8 0%,#188087 107.39%)}
@@ -151,6 +153,9 @@
   .copy .bitmark{display:block;width:110px;height:60.5px;margin:-4px 0 -2px}
   .shot--bit{left:476px;top:41px;width:411px;height:306px;border-radius:20px;background:rgba(230,246,241,.55)}
   .shot--bit img{position:absolute;display:block;height:auto}
+  /* Procurement Desk: the whole 3:2 screen, not cropped */
+  .shot--gov{top:20px;height:345px}
+  .shot--gov img.cover{width:100%;height:100%}
   .soon{position:absolute;inset:8px;border:1.5px dashed #CFCDD2;border-radius:10px;display:grid;place-items:center;font-size:15px;color:#76757D;background:#EFEEF1}
 
   /* Contact */
@@ -181,6 +186,8 @@
     .shot{position:relative;left:auto;top:auto;width:100%;max-width:518px;aspect-ratio:518/321;height:auto}
     .shot--jsk,.shot--bit{aspect-ratio:411/306;max-width:411px}
     .shot img.cover{width:103%;height:auto}
+    .shot--gov{top:auto;height:auto;aspect-ratio:3/2}
+    .shot--gov img.cover{width:100%;height:100%}
   }
   @media (max-width:720px){
     :root{--gutter:20px}
@@ -226,6 +233,7 @@
     <div class="shape" aria-hidden="true"></div>
     <div class="tabs" role="tablist" aria-label="Project fields">
       <button class="tab tab--cyber" role="tab" id="tab-coro" data-theme="coro" aria-controls="panel-coro" aria-selected="true" aria-label="Cybersecurity" title="Cybersecurity"><svg aria-hidden="true"><use href="#i-shield"/></svg></button>
+      <button class="tab tab--gov" role="tab" id="tab-gov" data-theme="gov" aria-controls="panel-gov" aria-selected="false" tabindex="-1" aria-label="GovTech" title="GovTech"><svg aria-hidden="true"><use href="#i-gov"/></svg></button>
       <button class="tab tab--field" role="tab" id="tab-well" data-theme="well" aria-controls="panel-well" aria-selected="false" tabindex="-1" aria-label="Field operations" title="Field operations"><svg aria-hidden="true"><use href="#i-tools"/></svg></button>
       <button class="tab tab--health" role="tab" id="tab-jsk" data-theme="jsk" aria-controls="panel-jsk" aria-selected="false" tabindex="-1" aria-label="Public health" title="Public health"><svg aria-hidden="true"><use href="#i-health"/></svg></button>
       <button class="tab tab--fin" role="tab" id="tab-bit" data-theme="bit" aria-controls="panel-bit" aria-selected="false" tabindex="-1" aria-label="Fintech" title="Fintech"><svg aria-hidden="true"><use href="#i-fin"/></svg></button>
@@ -241,6 +249,17 @@
           <a href="work/coro/">View case study →</a>
         </div>
         <div class="shot"><img class="cover" src="img/coro-actionboard.webp" alt="Coro Actionboard, the EDR-focused dashboard" width="533" height="395"></div>
+      </div>
+
+      <!-- Procurement Desk -->
+      <div class="panel" data-theme="gov" role="tabpanel" id="panel-gov" aria-labelledby="tab-gov" hidden>
+        <div class="copy">
+          <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-gov"/></svg></span><span class="row__tag">GovTech platform</span></div>
+          <h2>Procurement Desk</h2>
+          <p>High-stakes procurement, <span style="white-space:nowrap">made accessible.</span></p>
+          <a href="work/procurement-desk/">View case study →</a>
+        </div>
+        <div class="shot shot--gov"><img class="cover" src="img/pd-home.webp" alt="Procurement Desk home screen: an AI search bar, items that need action, supplier evaluation and requisitions by stage" width="1600" height="1067"></div>
       </div>
 
       <!-- WellCheck -->

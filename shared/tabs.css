@@ -5,6 +5,7 @@
 .sw--cyber .chip svg{width:37px;height:37px}
 .sw--fin .chip svg{width:38px;height:38px}
 .sw--cyber .chip{color:#B4748D;--ics:37px}
+.sw--gov .chip{color:#C57790}
 .sw--field .chip{color:#B37895}
 .sw--health .chip{color:#B4748D}
 .sw--fin .chip{color:#D2899C;--ics:38px}
@@ -13,6 +14,7 @@
 /* The current project: its own colors and a white icon, no stroke (a white ring left dark edges at the corners on light pages) */
 .sw.on .chip{opacity:1;transform:none;border-radius:16px;background:linear-gradient(to right,var(--chip-a) var(--chip-stop-a,0%),var(--chip-b) var(--chip-stop-b,100%));color:#fff}
 .sw--cyber{--chip-a:#262260;--chip-b:#614DA6;--chip-stop-a:91.041%;--chip-stop-b:131.52%}
+.sw--gov{--chip-a:#6F3A3F;--chip-b:#8C5350}
 .sw--field{--chip-a:#0946A5;--chip-b:#7091FF}
 .sw--health{--chip-a:#1B4A4D;--chip-b:#1F3C49}
 .sw--fin{--chip-a:#2EB3B8;--chip-b:#188087}
@@ -34,6 +36,7 @@
 .switch--light .sw:not(.on) .chip.is-cut::before,.switch--light .sw:not(.on) .chip:not(.is-cut){background:#76757D}
 
 @media (max-width:720px){
+  .switch .sw{width:104px} /* five squares: three and two in a row */
   .sw .chip{width:54px;height:54px;border-radius:15px}
   .sw.on .chip{border-radius:16px}
   .sw .chip svg,.sw--cyber .chip svg,.sw--fin .chip svg{width:30px;height:30px}

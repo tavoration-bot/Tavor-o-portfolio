@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurement Desk Case Study</title>
+<meta name="description" content="Preparing a requisition for approval in a government infrastructure company. A case study by Tavor Olivier, product designer.">
+<link rel="canonical" href="https://tavorolivier.com/work/procurement-desk/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tavor Olivier">
+<meta property="og:title" content="Procurement Desk case study — Tavor Olivier">
+<meta property="og:description" content="Preparing a requisition for approval in a government infrastructure company. A case study by Tavor Olivier, product designer.">
+<meta property="og:url" content="https://tavorolivier.com/work/procurement-desk/">
+<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../shared/case-fonts.css">
+<link rel="stylesheet" href="../../shared/header.css">
+<link rel="stylesheet" href="../../shared/tabs.css">
+<script src="../../shared/header.js"></script>
+<style>
+/* Light-only page. Same architecture as the WellCheck and Coro case studies; tokens keep their names and take the platform's burgundy. */
+:root {
+  --bg:#FAF7F6; --surface:#FFFFFF; --surface-strong:#EFE5E6; --text:#1F2329; --text-muted:#5C6068; --border:#E3D8D9;
+  --heading:#5E2431; --accent:#873647; --accent-hover:#6B2937; --accent-soft:#F6ECEE; --on-accent:#FFFFFF; --statement:#5A1B2D;
+  --font-heading:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --size-h1:48px; --size-h2:32px; --size-h3:22px; --size-body:17px; --size-small:14px; --size-eyebrow:12px;
+  --weight-regular:400; --weight-medium:500; --weight-bold:600; --weight-heading:500;
+  --leading-tight:1.2; --leading-body:1.6; --tracking-eyebrow:.08em;
+  --space-xs:4px; --space-s:8px; --space-m:16px; --space-l:32px; --space-xl:64px; --space-2xl:120px;
+  --container:1200px; --container-text:720px;
+  --radius-s:8px; --radius-m:12px; --radius-l:20px;
+  --shadow-card:0 2px 6px rgba(94,36,49,.06), 0 12px 40px rgba(94,36,49,.10);
+  --shadow-float:0 8px 32px rgba(94,36,49,.18);
+  --screen-frame:#DDD0D2;
+  --index:202px; /* On this page column (170) + its gap (32) */
+  color-scheme:light;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:var(--size-body); line-height:var(--leading-body); -webkit-font-smoothing:antialiased; overflow-x:clip; }
+.page { max-width:var(--container); margin:0 auto; padding-block:36px var(--space-xl);
+  padding-left:max(24px, env(safe-area-inset-left, 0px)); padding-right:max(24px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family:var(--font-heading); font-weight:var(--weight-heading); line-height:var(--leading-tight); color:var(--heading); margin:0; }
+h1 { font-size:var(--size-h1); letter-spacing:-.02em; }
+h2 { font-size:clamp(28px, 3.4vw, 40px); letter-spacing:-.01em; }
+h3 { font-size:var(--size-h3); }
+p { margin:0; }
+p, li, h1, h2, h3 { text-wrap:pretty; }
+.nb { white-space:nowrap; }
+.prose { display:grid; gap:var(--space-m); }
+.eyebrow { font-size:var(--size-eyebrow); letter-spacing:var(--tracking-eyebrow); text-transform:uppercase; font-weight:var(--weight-bold); color:var(--accent); }
+a { color:var(--accent); text-underline-offset:3px; }
+a:hover { color:var(--accent-hover); }
+a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+
+/* opening */
+.crumb { font-size:var(--size-small); color:var(--text-muted); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.crumb__field { display:inline-flex; gap:6px; align-items:center; }
+.crumb svg { width:16px; height:16px; fill:currentColor; flex:none; }
+.crumb a { color:var(--text); text-decoration:none; }
+.opening { display:grid; gap:10px; }
+.opening h1 { margin-top:12px; }
+.t-line { display:block; }
+.role { font-size:16px; color:var(--text-muted); }
+.chips { display:flex; flex-wrap:wrap; gap:var(--space-s); list-style:none; margin:4px 0 0; padding:0; }
+.chips li { font-size:13px; font-weight:var(--weight-medium); background:var(--surface-strong); border-radius:999px; padding:4px 12px; }
+.hero { margin-top:36px; }
+.shot { display:block; width:100%; height:auto; border:1px solid var(--screen-frame); border-radius:var(--radius-l); box-shadow:var(--shadow-card); background:var(--surface); }
+.sum { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:var(--space-xl); margin-top:56px; }
+.lede { font-size:20px; line-height:1.55; }
+.facts { margin:0; display:grid; align-content:start; }
+.facts div { border-top:1px solid var(--border); padding:14px 0 18px; }
+.facts dt { font-weight:var(--weight-bold); font-size:16px; line-height:1.4; }
+.facts dd { margin:4px 0 0; font-size:var(--size-small); line-height:1.5; color:var(--text-muted); text-wrap:pretty; }
+
+/* body: On this page + content */
+.body { display:grid; grid-template-columns:170px minmax(0,1fr); gap:32px; margin-top:64px; padding-top:48px; border-top:1.5px solid var(--border); }
+.index { position:sticky; top:calc(env(safe-area-inset-top, 0px) + 110px); align-self:start; z-index:1; }
+.index p { font-size:var(--size-eyebrow); letter-spacing:var(--tracking-eyebrow); text-transform:uppercase; font-weight:var(--weight-bold); color:var(--text-muted); margin:0 0 10px; }
+.index a { display:block; font-size:14px; color:var(--text-muted); text-decoration:none; padding:6px 0 6px 12px; border-left:2px solid var(--border); }
+.index a.sub { padding-left:24px; }
+.index a:hover { color:var(--text); }
+.index a.on { color:var(--accent); font-weight:var(--weight-bold); border-left-color:var(--accent); }
+.content { min-width:0; }
+.content section { scroll-margin-top:110px; }
+.content > section + section { margin-top:var(--space-2xl); }
+.chapter-head { display:grid; gap:var(--space-s); margin-bottom:var(--space-l); }
+.chapter-head > * { max-width:820px; }
+.chapter-head .lead { font-size:18px; line-height:1.6; color:var(--text-muted); max-width:720px; margin-top:var(--space-s); }
+.ruled { border-top:1px solid var(--border); padding-top:var(--space-l); }
+
+.three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--space-l); }
+.three h3 { font-size:19px; margin-bottom:10px; }
+.three p { font-size:15px; color:var(--text-muted); }
+.three--cards { gap:var(--space-m); }
+.three--cards article { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m); padding:24px; }
+
+/* statement */
+.statement { background:var(--statement); border-radius:52px; padding:32px 60px; width:fit-content; max-width:100%; margin-inline:auto; text-align:center; }
+.statement p { color:#fff; font-family:var(--font-heading); font-size:clamp(28px, 3.7vw, 44px); line-height:1.15; font-weight:var(--weight-heading); letter-spacing:-.02em; text-wrap:balance; }
+
+/* flow diagram: shapes and colours follow the Figma diagram */
+.flow__card { --d-bg:#E4DADB; --d-step:#F9EFF1; --d-step-line:#C39BA3; --d-pick:#A96E7B; --d-ai:#EEE9E6; --d-ai-line:#6E4B32; --d-who:#EBEAE4; --d-who-line:#9A9DA3; --d-end-line:#873647; --d-wire:#6B6F76; --d-label:#3E434A;
+  background:var(--d-bg); border-radius:var(--radius-l); padding:var(--space-l); }
+.flow__legend { display:flex; flex-wrap:wrap; gap:12px 28px; margin:0 0 var(--space-m); padding:0; list-style:none; }
+.flow__legend li { display:flex; align-items:center; gap:var(--space-s); font-size:var(--size-eyebrow); letter-spacing:var(--tracking-eyebrow); text-transform:uppercase; color:var(--d-label); font-weight:var(--weight-bold); }
+.swatch { width:20px; height:14px; border-radius:4px; flex:none; border:1px solid var(--d-step-line); background:var(--d-step); }
+.swatch--pick { background:var(--d-pick); border-color:var(--d-pick); }
+.swatch--ai { background:var(--d-ai); border-color:var(--d-ai-line); border-radius:0 0 5px 5px; }
+.swatch--who { background:var(--d-who); border-color:var(--d-who-line); border-radius:0 0 5px 5px; }
+.swatch--end { border-color:var(--d-end-line); border-radius:999px; }
+.flow__svg { width:100%; height:auto; display:block; overflow:visible; }
+.flow__svg text { font-family:var(--font-body); }
+.node { fill:var(--d-step); stroke:var(--d-step-line); }
+.node--pick { fill:var(--d-pick); stroke:var(--d-pick); }
+.node--end { stroke:var(--d-end-line); }
+.shelf { fill:var(--d-ai); stroke:var(--d-ai-line); }
+.shelf--who { fill:var(--d-who); stroke:var(--d-who-line); }
+.n-step { font-size:11.5px; letter-spacing:.07em; font-weight:600; fill:var(--text-muted); }
+.n-title { font-size:18.5px; font-weight:600; fill:var(--text); }
+.n-sub { font-size:14px; fill:var(--text-muted); }
+.n-shelf { font-size:13px; font-weight:500; fill:var(--text); }
+.shelf--who + .n-shelf { font-size:12.2px; }
+.on-pick text { fill:#fff; }
+.wire { fill:none; stroke:var(--d-wire); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.spark { fill:none; stroke:var(--d-ai-line); stroke-width:1.5; stroke-linejoin:round; }
+.flow__list { display:none; margin:0; padding:0; list-style:none; }
+.flow__list li { position:relative; padding:0 0 var(--space-m) 28px; }
+.flow__list li::before { content:""; position:absolute; left:4px; top:18px; width:10px; height:10px; border-radius:50%; background:var(--d-bg); border:2px solid var(--d-wire); }
+.flow__list li::after { content:""; position:absolute; left:8px; top:32px; bottom:-14px; width:1.5px; background:var(--d-step-line); }
+.flow__list li:last-child { padding-bottom:0; }
+.flow__list li:last-child::after { display:none; }
+.fstep { position:relative; z-index:1; border-radius:var(--radius-m); padding:12px 14px; background:var(--d-step); border:1px solid var(--d-step-line); }
+.fstep--pick { background:var(--d-pick); border-color:var(--d-pick); color:#fff; }
+.fstep--end { border-color:var(--d-end-line); border-radius:28px; padding-inline:22px; }
+.fstep__meta { font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; opacity:.8; }
+.fstep__title { font-size:16px; font-weight:600; }
+.fstep__sub { font-size:13px; opacity:.85; }
+.fshelf { margin-top:-12px; padding:20px 14px 9px; font-size:13px; line-height:1.4; font-weight:500; background:var(--d-ai); border:1px solid var(--d-ai-line); border-radius:0 0 var(--radius-m) var(--radius-m); }
+.fshelf--who { background:var(--d-who); border-color:var(--d-who-line); border-radius:0 0 28px 28px; margin-top:-28px; padding:36px 22px 11px; }
+
+/* screens */
+.moment + .moment, .flow + .moment { margin-top:var(--space-2xl); }
+.moment__copy { margin-bottom:var(--space-l); }
+.stepnum { font-size:var(--size-eyebrow); letter-spacing:var(--tracking-eyebrow); text-transform:uppercase; color:var(--text-muted); font-weight:var(--weight-bold); margin-bottom:var(--space-xs); }
+.moment__copy h3 { font-size:28px; }
+
+/* annotated screen (same component as the Coro and WellCheck case studies) */
+.ann { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 260px; column-gap:40px; align-items:start; }
+.ann--L { grid-template-columns:260px minmax(0,1fr); }
+.ann--both { grid-template-columns:258px minmax(0,1fr) 258px; column-gap:30px; }
+.ann__img { position:relative; min-width:0; }
+.ann__img img { display:block; width:100%; height:auto; border:1px solid var(--screen-frame); border-radius:var(--radius-m); box-shadow:var(--shadow-card); background:var(--surface); }
+.ann__dot { position:absolute; width:24px; height:24px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:12px; font-weight:700;
+  display:grid; place-items:center; transform:translate(-50%,-50%); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); z-index:2; }
+.ann__lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:1; }
+.ann__lines path { fill:none; stroke:var(--accent); stroke-width:1.5; stroke-dasharray:6 4; }
+.ann__col { position:relative; min-width:0; align-self:stretch; }
+/* Every screen spans the full page width; a screen with bubbles on both sides also uses the page margins */
+@media (min-width: 1101px) {
+  .flow__card, .ann { margin-left:calc(-1 * var(--index)); z-index:6; background-color:var(--bg); }
+  .flow__card { position:relative; background-color:var(--d-bg); box-shadow:var(--shadow-card); }
+  .ann { padding-block:8px; }
+  .ann--both { --w:min(100vw - 64px, 1440px); --p:min(100vw - 48px, 1152px); width:var(--w); margin-left:calc(-1 * var(--index) - (var(--w) - var(--p)) / 2); }
+}
+.bubble { position:absolute; left:0; right:0; top:0; background:var(--surface); border:1.5px solid var(--accent); border-radius:var(--radius-m); padding:14px; box-shadow:var(--shadow-float); }
+.bubble__k { display:flex; gap:8px; align-items:center; font-size:12px; line-height:1.35; color:var(--text-muted); font-weight:var(--weight-medium); }
+.bubble__n { flex:none; font-size:11px; width:18px; height:18px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-weight:700; display:inline-grid; place-items:center; }
+.bubble__t { font-weight:var(--weight-bold); font-size:15px; color:var(--accent); line-height:1.3; margin-top:7px; text-wrap:balance; }
+.bubble__d { font-size:13.5px; line-height:1.45; margin-top:4px; }
+.legend { display:none; list-style:none; margin:20px 0 0; padding:0; gap:20px 28px; }
+
+/* more work (same switch as the other case pages) */
+.sect { margin-top:88px; }
+.lbl { font-size:var(--size-eyebrow); letter-spacing:var(--tracking-eyebrow); text-transform:uppercase; font-weight:var(--weight-bold); color:var(--text-muted); margin:0 0 16px; text-align:center; }
+.switch { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; }
+.sw { display:flex; flex-direction:column; align-items:center; gap:6px; width:120px; text-align:center; text-decoration:none; color:#76757D; font-size:13px; line-height:20.8px; }
+.sw.on { color:var(--accent); font-weight:700; }
+.sw:not(.on):hover { color:var(--text); }
+.sw:focus-visible { outline:2px solid var(--text); outline-offset:4px; border-radius:12px; }
+
+/* hover zoom (from the Coro case study) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shot, .ann__img { transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; transform-origin:center; }
+  .shot { cursor:zoom-in; }
+  .shot:hover { transform:scale(1.08); box-shadow:var(--shadow-float); position:relative; z-index:3; }
+  .ann__img { cursor:zoom-in; }
+  .ann__img:hover { transform:scale(1.15); z-index:5; }
+  .ann__img:hover img { box-shadow:var(--shadow-float); }
+  .bubble, .ann__lines, .ann__dot { transition:opacity .25s ease; }
+  .ann__img:hover .ann__dot { opacity:0; }
+  .ann:has(.ann__img:hover) .ann__lines { opacity:0; }
+  .ann:has(.ann__img:hover) .bubble { opacity:.35; }
+}
+
+@media (max-width: 1100px) {
+  .body { grid-template-columns:minmax(0,1fr); }
+  .index { display:none; }
+  /* bubbles become a numbered list under each screen */
+  .ann, .ann--L, .ann--both { grid-template-columns:minmax(0,1fr); }
+  .ann__col, .ann__lines { display:none; }
+  .legend { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .legend li { display:grid; grid-template-columns:22px minmax(0,1fr); gap:10px; font-size:14px; line-height:1.5; }
+  .legend .bubble__n { width:20px; height:20px; }
+  .legend small { display:block; font-size:12px; color:var(--text-muted); }
+  .legend b { display:block; font-size:15px; line-height:1.35; color:var(--accent); margin:2px 0 3px; }
+}
+@media (max-width: 900px) {
+  .sum { grid-template-columns:minmax(0,1fr); gap:var(--space-l); }
+  .three { grid-template-columns:minmax(0,1fr); gap:28px; }
+  .three--cards { gap:var(--space-m); }
+  .flow__svg { display:none; }
+  .flow__list { display:block; }
+}
+@media (max-width: 767px) {
+  :root { --size-h1:34px; --size-h3:20px; --size-body:16px; --space-2xl:80px; --space-xl:40px; }
+  .page { padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+  .lede { font-size:18px; }
+  .statement { border-radius:44px; padding:24px 32px; }
+  .shot { border-radius:7px; }
+  .ann__img img { border-radius:7px; }
+  .ann__dot { width:18px; height:18px; font-size:10px; box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .legend { grid-template-columns:minmax(0,1fr); }
+  .moment__copy { margin-bottom:var(--space-m); }
+  .moment__copy h3 { font-size:24px; }
+  .flow__card { padding:20px var(--space-m); }
+  .flow__legend { gap:10px 18px; margin-bottom:20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<site-header current="procurement-desk" root="../../"></site-header>
+
+<main class="page" id="top">
+  <nav class="crumb" aria-label="Breadcrumb"><span class="crumb__field"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9 1.2 4.4c-.3.1-.4.4-.4.6v.9c0 .4.3.7.7.7h13c.4 0 .7-.3.7-.7V5c0-.2-.1-.5-.4-.6L8 .9Zm0 1.7 4.700 2.500H3.300L8 2.600ZM2.600 7.700h1.500v4.600H2.600V7.700Zm3.100 0h1.500v4.600H5.700V7.700Zm3.100 0h1.500v4.600H8.800V7.700Zm3.100 0h1.500v4.600h-1.500V7.700ZM1.500 13.400h13c.4 0 .7.3.7.700s-.3.800-.7.800h-13c-.4 0-.7-.4-.7-.8s.3-.7.7-.7Z"/></svg>GovTech</span><span aria-hidden="true">·</span><a href="../../">All work</a></nav>
+
+  <section class="opening" aria-labelledby="title">
+    <h1 id="title"><span class="t-line">Procurement Desk</span><span class="t-line">Preparing a requisition for approval</span></h1>
+    <p class="role">UX/UI Lead · Government infrastructure company · Internal platform</p>
+    <ul class="chips" aria-label="Tags"><li>Approval flow</li><li>AI-assisted</li><li>Enterprise</li></ul>
+  </section>
+
+  <div class="hero"><img class="shot" src="images/screen-1.png" width="1440" height="960" alt="Procurement Desk home screen: an AI search bar, three items that need action, supplier evaluation scores, requisitions by approval stage and upcoming dates"></div>
+
+  <section class="sum" aria-labelledby="h-sum">
+    <div class="prose">
+      <h2 class="eyebrow" id="h-sum" style="font-family:var(--font-body)">Summary</h2>
+      <p class="lede">Inside a government infrastructure company, engaging with external suppliers carries high financial and operational stakes. Budgets run up to billions of public money, and the people requesting it are accountable for how it is spent.</p>
+      <p>Every engagement starts with a requisition that sets out the requirements, costs and execution. Procurement Desk is the internal platform where employees prepare it and track it through weeks of approvals by managers, specialists and a committee. This case follows one mid-level requisition, from its first details to its submission.</p>
+      <p>While working on it, I identified another need that no one had raised: employees had no way to compare suppliers by past performance. I recognized it from my work at a larger government organization, and defined and designed a supplier evaluation platform that now serves the whole company.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Workflow and delivery</dt><dd>Established and led the company's UX workflow across in-house products and third-party systems, up to release</dd></div>
+      <div><dt>Product definition</dt><dd>Business needs analysis across a diverse organization, distilled into requirements and full specs</dd></div>
+      <div><dt>Information architecture</dt><dd>Strict procedures and dense data, structured into clear flows for a wide range of user types</dd></div>
+    </dl>
+  </section>
+
+  <div class="body">
+    <nav class="index" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#needs" class="on">The needs</a>
+      <a href="#flow">The flow</a>
+      <a href="#home" class="sub">Home</a>
+      <a href="#new-requisition" class="sub">New requisition</a>
+      <a href="#details" class="sub">Details</a>
+      <a href="#review" class="sub">Review</a>
+      <a href="#submitted" class="sub">Submitted</a>
+      <a href="#impact">Impact</a>
+    </nav>
+
+    <div class="content">
+      <section id="needs" aria-labelledby="h-needs">
+        <div class="chapter-head"><h2 id="h-needs">The needs the platform answers</h2></div>
+        <div class="three">
+          <article><h3>Meeting tight constraints</h3><p>Government procedures demand full compliance with strict rules and information security. The platform operates in a closed environment, bridging the internal organization and its external suppliers.</p></article>
+          <article><h3>Navigating <span class="nb">high-stakes</span> procedures</h3><p>With budgets this large, a wrong decision can affect the company's financial resources. The platform brings knowledge to where it is needed and helps employees use it correctly. With AI built in, it also eased the organization's concerns about using AI in critical work, building trust that reached beyond the platform.</p></article>
+          <article><h3>Unifying separate processes</h3><p>The platform brings scattered information and different processes together into one documented flow. Requirements, files and decisions are kept in one place, available to everyone involved and clear to users across the company.</p></article>
+        </div>
+      </section>
+
+      <section class="statement" aria-label="Guiding principle"><p>Make strict procedures simple to carry out.</p></section>
+
+      <section id="flow" aria-labelledby="h-flow">
+        <div class="chapter-head">
+          <p class="eyebrow">The flow</p>
+          <h2 id="h-flow">High-stakes procurement, made accessible</h2>
+          <p class="lead">The employees behind a requisition are rarely procurement experts. I designed the platform to connect the organization's knowledge, procedures and people, and to help employees from any field use them correctly.</p>
+        </div>
+        <div class="flow">
+          <div class="flow__card">
+            <ul class="flow__legend" aria-label="Legend">
+              <li><span class="swatch"></span>Employee's step</li>
+              <li><span class="swatch swatch--pick"></span>Employee's decision</li>
+              <li><span class="swatch swatch--ai"></span>AI support</li>
+              <li><span class="swatch swatch--who"></span>Approvers</li>
+              <li><span class="swatch swatch--end"></span>Outcome</li>
+            </ul>
+            <svg class="flow__svg" viewBox="0 0 1240 176" role="img" aria-label="Flow: Home, New requisition where AI suggests a category, Details where AI reviews documents, Review where AI checks before sending and must-fix items go back to Details, then Submitted, where the approval by manager, specialists and committee is tracked"></svg>
+            <ol class="flow__list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="moment" id="home" aria-labelledby="h-s1">
+        <div class="moment__copy"><p class="stepnum">Screen 1</p><h3 id="h-s1">Home</h3></div>
+        <div class="ann" data-screen="1"></div>
+      </section>
+      <section class="moment" id="new-requisition" aria-labelledby="h-s2">
+        <div class="moment__copy"><p class="stepnum">Screen 2</p><h3 id="h-s2">New requisition</h3></div>
+        <div class="ann" data-screen="2"></div>
+      </section>
+      <section class="moment" id="details" aria-labelledby="h-s3">
+        <div class="moment__copy"><p class="stepnum">Screen 3</p><h3 id="h-s3">Details &amp; documents</h3></div>
+        <div class="ann" data-screen="3"></div>
+      </section>
+      <section class="moment" id="review" aria-labelledby="h-s4">
+        <div class="moment__copy"><p class="stepnum">Screen 4</p><h3 id="h-s4">Review &amp; submit</h3></div>
+        <div class="ann" data-screen="4"></div>
+      </section>
+      <section class="moment" id="submitted" aria-labelledby="h-s5">
+        <div class="moment__copy"><p class="stepnum">Screen 5</p><h3 id="h-s5">Requisition submitted</h3></div>
+        <div class="ann" data-screen="5"></div>
+      </section>
+
+      <section id="impact" class="ruled" aria-labelledby="h-impact">
+        <div class="chapter-head">
+          <p class="eyebrow">Impact</p>
+          <h2 id="h-impact">One platform became the model for four more</h2>
+          <p class="lead">Once Procurement Desk was handed to development, the company chose it as the foundation for four more platforms. Each one brings separate applications and processes together for another division, and I am designing them now.</p>
+        </div>
+        <div class="three three--cards">
+          <article><h3>A shared way of working</h3><p>Three divisions defined the platform together, in one spec. Communication between them became easier, and it changed how they approach a process they share. It also showed the value of UX across the company.</p></article>
+          <article><h3>AI at the right moment</h3><p>The company was just starting to adopt AI, and concerns were high. The platform introduced it organically, in a few places where it was truly useful. It became a working example of how to do it right, to learn from and build on.</p></article>
+          <article><h3>Technology in more areas</h3><p>The platform changed how the company sees technology. The technology department now takes part in more areas, works with more divisions and includes new types of roles.</p></article>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="sect" aria-label="More work">
+    <p class="lbl">More work</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="sw-shield" viewBox="0 0 37 37"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.8814 36.819C18.2572 37.0601 18.7428 37.0601 19.1186 36.819C19.1186 36.819 23.0094 34.3452 26.4839 32.1333C30.155 29.7983 32.375 25.7514 32.375 21.4027V5.78123C32.375 5.19501 31.9356 4.70129 31.3517 4.63307C26.5359 4.06767 22.3272 2.82354 19.24 0.265915C18.8122 -0.0884756 18.1878 -0.0884756 17.76 0.265915C14.6728 2.82354 10.4641 4.06767 5.64829 4.63307C5.06439 4.70129 4.625 5.19501 4.625 5.78123V21.4027C4.625 25.7514 6.84497 29.7983 10.5161 32.1333C13.9906 34.3452 17.8814 36.819 17.8814 36.819ZM17.8294 32.7369L11.6029 28.4576C9.40606 26.9475 8.09375 24.4535 8.09375 21.7884V8.67185C8.09375 8.08795 8.52735 7.59596 9.11126 7.52427C12.5395 7.10051 15.54 6.25182 17.7369 4.33187C18.1763 3.95204 18.8237 3.95204 19.2631 4.33187C21.46 6.25182 24.4605 7.10051 27.8945 7.52427C28.4727 7.59596 28.9062 8.08795 28.9062 8.67185V21.7884C28.9062 24.4535 27.5939 26.9475 25.3971 28.4576L19.1706 32.7369L19.003 32.8386L18.7891 32.9173L18.5983 32.9485H18.4017L18.2109 32.9173L18.026 32.8514L17.8929 32.7814C17.8698 32.7675 17.8467 32.7525 17.8294 32.7369ZM18.5 30.3937L12.9153 26.5521C11.3428 25.4733 10.4062 23.6921 10.4062 21.7884V9.67894C13.5397 9.19794 16.3031 8.30359 18.5 6.68426C20.6969 8.30359 23.4603 9.19794 26.5938 9.67894V21.7884C26.5938 23.6921 25.6572 25.4733 24.0847 26.5521L18.5 30.3937Z" fill="currentColor"/></symbol><symbol id="sw-tools" viewBox="0 0 36 36"><path d="M12.0585 7.83246C12.2837 7.03849 12.3488 6.19566 12.2467 5.37511C12.0769 4.00859 11.472 2.7713 10.4977 1.79698C10.2432 1.54245 9.96356 1.30816 9.66663 1.10088C8.6355 0.380953 7.42198 0.000211053 6.15748 1.15901e-07C5.79572 -7.01966e-05 5.43164 0.0318517 5.07495 0.0949923C4.69948 0.161508 4.39812 0.415828 4.26902 0.775125C4.13937 1.13576 4.21003 1.52515 4.45802 1.81673L6.42495 4.12966L4.12973 6.42487L1.81688 4.45795C1.52515 4.20989 1.13569 4.1393 0.775055 4.26902C0.415688 4.39833 0.161438 4.69969 0.0949923 5.07495C0.0318517 5.43129 -7.01966e-05 5.79551 1.15901e-07 6.15741C0.000281366 7.42198 0.380953 8.6355 1.10088 9.66663C1.30795 9.96328 1.54216 10.2428 1.79698 10.4977C2.7713 11.472 4.00859 12.0769 5.37511 12.2467C6.19566 12.3488 7.03842 12.2837 7.83246 12.0585L12.531 16.757L16.757 12.531L12.0585 7.83246Z" fill="currentColor"/><path d="M23.9415 28.1676C23.7163 28.9616 23.6512 29.8044 23.7532 30.6249C23.9231 31.9915 24.5279 33.2288 25.5023 34.2031C25.7572 34.458 26.0367 34.6921 26.3334 34.8992C27.3646 35.6191 28.578 35.9998 29.8426 36.0001C30.2045 36.0001 30.5687 35.9682 30.9251 35.9051C31.3003 35.8385 31.6017 35.5844 31.731 35.225C31.8608 34.8644 31.7901 34.475 31.542 34.1833L29.5751 31.8704L31.8703 29.5752L34.1833 31.5421C34.4748 31.7901 34.8643 31.8608 35.2249 31.7311C35.5842 31.6019 35.8386 31.3006 35.905 30.9251C35.9681 30.5685 36.0001 30.2043 36 29.8427C35.9998 28.5781 35.619 27.3646 34.8991 26.3334C34.6918 26.0365 34.4576 25.7569 34.203 25.5023C33.2287 24.528 31.9914 23.9232 30.6249 23.7533C29.8043 23.6513 28.9616 23.7164 28.1675 23.9415L23.469 19.243L19.243 23.4691L23.9415 28.1676Z" fill="currentColor"/><path d="M35.6894 2.69549L33.3045 0.310628C32.9523 -0.0416373 32.4127 -0.10084 31.9925 0.166628L27.0701 3.29898C26.8289 3.45254 26.6583 3.70138 26.6022 3.98193L26.1805 6.0906L13.2908 18.9803L17.0197 22.7092L29.9093 9.81948L32.0181 9.39775C32.2986 9.34164 32.5474 9.17106 32.701 8.92975L35.8332 4.00759C36.1008 3.58733 36.0417 3.04775 35.6894 2.69549Z" fill="currentColor"/><path d="M17.6412 26.3138L9.68626 18.3588C9.27437 17.947 8.60661 17.947 8.19472 18.3588C7.78283 18.7707 7.78283 19.4385 8.19472 19.8504L8.44334 20.099L1.54217 27.0002C-0.513976 29.0563 -0.513976 32.4018 1.54217 34.4579C3.59832 36.5141 6.94379 36.5141 8.99994 34.4579L15.9011 27.5568L16.1497 27.8054C16.5616 28.2173 17.2294 28.2173 17.6413 27.8054C18.053 27.3935 18.053 26.7257 17.6412 26.3138ZM10.6104 26.8813L5.24335 32.2483C4.83146 32.6602 4.1637 32.6602 3.75181 32.2483C3.33992 31.8364 3.33992 31.1687 3.75181 30.7568L9.11884 25.3897C9.53073 24.9779 10.1985 24.9779 10.6104 25.3897C11.0222 25.8016 11.0222 26.4694 10.6104 26.8813Z" fill="currentColor"/></symbol><symbol id="sw-health" viewBox="0 0 36 36"><path d="M17.9898 4.74549C10.1429 -2.11775 0.165634 3.91249 0.00202879 12.0875C-0.0396633 14.1709 0.561744 16.2003 1.75886 18.0712H9.51824L10.8984 15.7709C11.2991 15.1031 12.2689 15.0816 12.6924 15.7474L15.6043 20.3232L19.849 11.3624C20.2191 10.5806 21.3223 10.5557 21.7306 11.3139L25.3691 18.0712H34.2207C40.7776 7.82326 27.8188 -3.85132 17.9898 4.74549Z" fill="currentColor"/><path d="M23.8107 19.6257L20.8623 14.1501L16.693 22.9519C16.3383 23.7007 15.295 23.7658 14.8502 23.0666L11.8291 18.3193L11.0197 19.6683C10.8291 19.986 10.4858 20.1803 10.1154 20.1803H3.42719C3.63684 20.3997 2.51945 19.2846 17.2459 33.9348C17.6572 34.344 18.3221 34.3441 18.7335 33.9348C33.2333 19.51 32.343 20.3993 32.5522 20.1803H24.7392C24.3512 20.1804 23.9946 19.9674 23.8107 19.6257Z" fill="currentColor"/></symbol><symbol id="sw-gov" viewBox="0 0 36 36"><path d="M33.165 10.1081L19.0688 2.52C18.405 2.16 17.6006 2.16 16.9369 2.52L2.83502 10.1081C2.46939 10.305 2.23877 10.6875 2.23877 11.1037V13.1681C2.23877 13.7925 2.74502 14.2987 3.36939 14.2987H32.6194C33.2438 14.2987 33.75 13.7925 33.75 13.1681V11.1037C33.75 10.6875 33.5194 10.305 33.1538 10.1081H33.165ZM18 11.3681C16.7456 11.3681 15.7275 10.35 15.7275 9.09562C15.7275 7.84125 16.7456 6.82312 18 6.82312C19.2544 6.82312 20.2725 7.84125 20.2725 9.09562C20.2725 10.35 19.2544 11.3681 18 11.3681Z" fill="currentColor"/><path d="M31.9781 30.0262H4.02188C3.04313 30.0262 2.25 30.8194 2.25 31.7981V33.1256C2.25 33.4687 2.52562 33.7444 2.86875 33.7444H33.1313C33.4744 33.7444 33.75 33.4687 33.75 33.1256V31.7981C33.75 30.8194 32.9569 30.0262 31.9781 30.0262Z" fill="currentColor"/><path d="M4.56189 15.4293V28.9012H7.97064V19.7718C7.97064 18.6074 8.91564 17.6624 10.08 17.6624C11.2444 17.6624 12.1894 18.6074 12.1894 19.7718V28.9012H15.8906V19.7718C15.8906 18.6074 16.8356 17.6624 18 17.6624C19.1644 17.6624 20.1094 18.6074 20.1094 19.7718V28.9012H23.8106V19.7718C23.8106 18.6074 24.7556 17.6624 25.92 17.6624C27.0844 17.6624 28.0294 18.6074 28.0294 19.7718V28.9012H31.4381V15.4293H4.56189Z" fill="currentColor"/></symbol><symbol id="sw-fin" viewBox="0 0 38 38"><path d="M35.2113 6.14685H2.78878C1.25103 6.14685 0 7.39788 0 8.93563V29.0645C0 30.6022 1.25103 31.8532 2.78878 31.8532H35.2112C36.749 31.8532 38 30.6022 38 29.0645V8.93563C38.0001 7.39788 36.749 6.14685 35.2113 6.14685ZM11.6892 22.8846H15.4562C15.9082 22.8846 16.2744 23.251 16.2744 23.7029C16.2744 24.1548 15.9081 24.5211 15.4562 24.5211H11.6892C11.2372 24.5211 10.8709 24.1548 10.8709 23.7029C10.8709 23.251 11.2373 22.8846 11.6892 22.8846ZM3.53876 14.677C3.53876 14.225 3.9051 13.8587 4.35702 13.8587H9.25903C9.71102 13.8587 10.0773 14.2251 10.0773 14.677V18.2212C10.0773 18.6731 9.71095 19.0394 9.25903 19.0394H4.35702C3.90503 19.0394 3.53876 18.6731 3.53876 18.2212V14.677ZM4.35702 22.8846H8.124C8.57599 22.8846 8.94226 23.251 8.94226 23.7029C8.94226 24.1548 8.57592 24.5211 8.124 24.5211H4.35702C3.90503 24.5211 3.53876 24.1548 3.53876 23.7029C3.53876 23.251 3.90518 22.8846 4.35702 22.8846ZM17.8051 28.1599H4.35702C3.90503 28.1599 3.53876 27.7935 3.53876 27.3416C3.53876 26.8897 3.9051 26.5233 4.35702 26.5233H17.8051C18.2571 26.5233 18.6234 26.8897 18.6234 27.3416C18.6234 27.7935 18.2571 28.1599 17.8051 28.1599ZM22.7883 24.5211H19.0213C18.5693 24.5211 18.2031 24.1548 18.2031 23.7029C18.2031 23.251 18.5694 22.8846 19.0213 22.8846H22.7883C23.2403 22.8846 23.6066 23.251 23.6066 23.7029C23.6066 24.1548 23.2403 24.5211 22.7883 24.5211ZM30.1205 24.5211H26.3535C25.9015 24.5211 25.5352 24.1548 25.5352 23.7029C25.5352 23.251 25.9016 22.8846 26.3535 22.8846H30.1205C30.5725 22.8846 30.9387 23.251 30.9387 23.7029C30.9387 24.1548 30.5723 24.5211 30.1205 24.5211ZM33.6431 12.5677H24.7584C24.3064 12.5677 23.9401 12.2014 23.9401 11.7495C23.9401 11.2976 24.3065 10.9312 24.7584 10.9312H33.6431C34.0951 10.9312 34.4613 11.2976 34.4613 11.7495C34.4613 12.2014 34.0949 12.5677 33.6431 12.5677Z" fill="currentColor"/></symbol></defs></svg>
+    <div class="switch switch--light">
+      <a class="sw sw--cyber" href="../coro/"><span class="chip"><svg aria-hidden="true"><use href="#sw-shield"/></svg></span>Cybersecurity</a>
+      <a class="sw sw--gov on" aria-current="page" href="#top"><span class="chip"><svg aria-hidden="true"><use href="#sw-gov"/></svg></span>GovTech</a>
+      <a class="sw sw--field" href="../wellcheck/"><span class="chip"><svg aria-hidden="true"><use href="#sw-tools"/></svg></span>Field operations</a>
+      <a class="sw sw--health" href="../just-say-know/"><span class="chip"><svg aria-hidden="true"><use href="#sw-health"/></svg></span>Public health</a>
+      <a class="sw sw--fin" href="../bit/"><span class="chip"><svg aria-hidden="true"><use href="#sw-fin"/></svg></span>Fintech</a>
+    </div>
+  </section>
+
+
+</main>
+
+<script>
+/* Flow diagram. One entry per screen; the wide drawing and the phone list are both built from it. */
+const STEPS = [
+  { t:'Home', s:'Start a requisition' },
+  { t:'New requisition', s:'Need, amount, supplier', ai:'AI suggests a category' },
+  { t:'Details', s:'Fill and attach', ai:'AI reviews documents' },
+  { t:'Review', s:'Fix or send', ai:'AI checks before sending', kind:'pick' },
+  { t:'Submitted', s:'Track the approval', who:'Manager, specialists, committee', kind:'end' }
+];
+function buildFlow(){
+  const W = 216, H = 96, GAP = 40, Y = 34;
+  const nodes = STEPS.map((p, i) => {
+    const x = i * (W + GAP), end = p.kind === 'end', tx = x + (end ? 33 : 17), r = end ? 32 : 8;
+    const shelf = p.ai || p.who ? `<rect class="shelf${p.who ? ' shelf--who' : ''}" x="${x + .5}" y="${Y + 40}" width="${W - 1}" height="99" rx="${end ? 32 : 8}"/>
+      <text class="n-shelf" x="${x + W / 2 + (p.ai ? 11 : 0)}" y="${Y + 122}" text-anchor="middle" data-spark="${p.ai ? 1 : ''}">${p.ai || p.who}</text>` : '';
+    const check = end ? `<circle cx="${x + 182}" cy="${Y + 48}" r="12" fill="#6B2937"/><path d="M${x + 177} ${Y + 48.4}l3.400 3.400 6.600-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : '';
+    const wire = i ? `<path class="wire" d="M${x - 36} ${Y + 48}H${x - 5}m-6-6 6 6-6 6"/>` : '';
+    return `${wire}${shelf}<g class="${p.kind === 'pick' ? 'on-pick' : ''}"><rect class="node${p.kind ? ' node--' + p.kind : ''}" x="${x + .5}" y="${Y + .5}" width="${W - 1}" height="${H - 1}" rx="${r}"/>
+      <text class="n-step" x="${tx}" y="${Y + 27}">SCREEN ${i + 1}</text><text class="n-title" x="${tx}" y="${Y + 53}">${p.t}</text><text class="n-sub" x="${tx}" y="${Y + 77}">${p.s}</text></g>${check}`;
+  }).join('');
+  const back = `<path class="wire" d="M840 ${Y}V8q0-2-2-2H658q-2 0-2 2V${Y - 4}m-6-6 6 6 6-6"/><text class="n-shelf" x="668" y="24">Must fix</text>`;
+  const svg = document.querySelector('.flow__svg');
+  svg.innerHTML = nodes + back;
+  const spark = () => {
+    svg.querySelectorAll('.spark').forEach(n => n.remove());
+    svg.querySelectorAll('[data-spark="1"]').forEach(t => {
+      const b = t.getBBox(); if (!b.width) return;
+      t.insertAdjacentHTML('afterend', `<path class="spark" transform="translate(${b.x - 21} ${b.y + b.height / 2 - 6})" d="M6 0 7.700 4.300 12 6 7.700 7.700 6 12 4.300 7.700 0 6 4.300 4.300Z"/>`);
+    });
+  };
+  spark();
+  if (document.fonts) document.fonts.ready.then(spark);
+  document.querySelector('.flow__list').innerHTML = STEPS.map((p, i) => `<li><div class="fstep${p.kind ? ' fstep--' + p.kind : ''}"><p class="fstep__meta">Screen ${i + 1}</p><p class="fstep__title">${p.t}</p><p class="fstep__sub">${p.s}</p></div>${p.ai || p.who ? `<div class="fshelf${p.who ? ' fshelf--who' : ''}">${p.ai || p.who}</div>` : ''}</li>`).join('');
+}
+buildFlow();
+
+/* Annotated screens, same component as the Coro and WellCheck case studies: a dot at x/y (pixels of the 1440-wide screen),
+   a bubble in the column on its side, and a dashed line that joins them. Dots sit on the edge of the part they
+   describe, at a height where the line crosses no text. k = the need, t = title, d = text. Below 1100px: numbered list. */
+const SCREENS = {
+  1: { h:960, alt:'Home screen: AI search bar, items that need action, supplier evaluation, requisitions by stage, upcoming dates and links to related systems', notes:[
+    { x:-6, y:640, side:'left', k:'Meeting tight constraints', t:"Integrates the organization's internal systems", d:'Procurement information is sensitive and stays within a closed environment. The platform links employees directly to the data they need in other internal systems.' },
+    { x:1418, y:170, k:'Navigating <span class="nb">high-stakes</span> procedures', t:'Knowledge used correctly', d:'The AI assistant provides an additional source of knowledge to act correctly. It is available on every screen, so questions can be answered as soon as they come up.' },
+    { x:1418, y:374, k:'Informing the next choice', t:'Performance data within reach', d:'Supplier evaluation is a companion product, added beyond the original scope to learn from past engagements. Ratings from across the company appear here, with direct access to the full product.' },
+    { x:1418, y:106, k:'Unifying separate processes', t:'A shared, adaptable process', d:'The platform adjusts to a wide range of users and requests. It makes knowledge and actions beyond their usual field accessible and easy to follow.' },
+    { x:262, y:398, side:'left', k:'Handling the unexpected', t:'Built-in communication', d:"Some details are noticed only by experienced reviewers. Their comments are documented and added to the requester's tasks, so issues are caught during the process, in time to correct them." } ]},
+  2: { h:988, alt:'New requisition screen: a free-text description, six categories, amount, supplier, and a side panel with the approval route and committee dates', notes:[
+    { x:266, y:440, side:'left', k:'Starting without expertise', t:'Choices anyone can recognize', d:'The needs of the whole organization are narrowed into a few broad categories. Examples in each one show what it includes, so the choice stays simple and nothing is hidden.' },
+    { x:266, y:253, side:'left', k:'Turning a need into a requisition', t:'Plain words are enough to start', d:'A short description leads to a suggested category, a supplier and a similar requisition to build on. Every suggestion is optional and can be changed.' },
+    { x:1390, y:328, k:'Knowing what to expect', t:'The approval route, visible from the start', d:'The committee meets only every two months, so its next date and the last day to submit for it are known from the first step. Who reviews the requisition is clear as well, and the route follows the choices made.' } ]},
+  3: { h:960, alt:'Details and documents screen: requisition details, four required documents with their status, one marked as an outdated template', notes:[
+    { x:264, y:510, side:'left', k:'Meeting every requirement', t:'A thorough review of every document', d:'The documents required for this requisition are gathered in one place, making it easy to see that nothing is missing. AI also reviews the content of each one and marks any file that requires action.' } ]},
+  4: { h:960, alt:'Review screen: one item that must be fixed and one to check, above a summary of the requisition', notes:[
+    { x:264, y:181, side:'left', k:'Working within strict rules', t:'Policy and practice, upheld before submission', d:'The whole requisition is compared with company policy and with what is usual for its category. A policy requirement has to be met, while an unusual detail can be kept if there is a reason for it.' } ]},
+  5: { h:960, alt:'Confirmation screen: requisition REQ-2318 submitted, the approval timeline, and a message that notifications will follow', notes:[
+    { x:1056, y:570, k:'Staying informed throughout the process', t:'Always in the loop, on or off the platform', d:'Approval can take weeks. Notifications arrive only when a requisition moves forward or needs a response, and its full progress can be tracked at any time.' } ]}
+};
+function buildScreen(el){
+  const id = el.dataset.screen, s = SCREENS[id];
+  const isLeft = n => n.side === 'left';
+  const hasL = s.notes.some(isLeft), hasR = s.notes.some(n => !isLeft(n));
+  el.classList.add(hasL && hasR ? 'ann--both' : hasL ? 'ann--L' : 'ann--R');
+  const bubble = (n, i) => `<div class="bubble" data-i="${i}"><p class="bubble__k"><span class="bubble__n">${i + 1}</span><span>${n.k}</span></p><p class="bubble__t">${n.t}</p><p class="bubble__d">${n.d}</p></div>`;
+  const col = (side, test) => `<div class="ann__col ann__col--${side}">${s.notes.map((n, i) => test(n) ? bubble(n, i) : '').join('')}</div>`;
+  const dots = s.notes.map((n, i) => `<span class="ann__dot" data-i="${i}" style="left:${n.x / 14.4}%;top:${n.y / s.h * 100}%" aria-hidden="true">${i + 1}</span>`).join('');
+  const legend = s.notes.map((n, i) => `<li><span class="bubble__n">${i + 1}</span><div><small>${n.k}</small><b>${n.t}</b>${n.d}</div></li>`).join('');
+  el.innerHTML = `${hasL ? col('left', isLeft) : ''}<div class="ann__img"><img src="images/screen-${id}.png" width="1440" height="${s.h}" alt="${s.alt}">${dots}</div>${hasR ? col('right', n => !isLeft(n)) : ''}<ol class="legend">${legend}</ol><svg class="ann__lines" aria-hidden="true"></svg>`;
+}
+/* Bubbles sit level with their dots. Where they would overlap, they are spread around that height and kept near the screen. */
+function placeBubbles(el){
+  const img = el.querySelector('.ann__img'), H = img.offsetHeight, GAP = 14;
+  el.querySelectorAll('.ann__col').forEach(col => {
+    const bs = [...col.querySelectorAll('.bubble')].map(b => {
+      const dot = el.querySelector(`.ann__dot[data-i="${b.dataset.i}"]`);
+      return { b, h:b.offsetHeight, y:parseFloat(dot.style.top) / 100 * H };
+    }).sort((a, b) => a.y - b.y);
+    let bottom = -Infinity;
+    bs.forEach(o => { o.top = Math.max(o.y - o.h / 2, bottom + GAP, 0); bottom = o.top + o.h; });
+    let limit = Math.max(H, bs.reduce((sum, o) => sum + o.h + GAP, -GAP));
+    [...bs].reverse().forEach(o => { o.top = Math.min(o.top, limit - o.h); limit = o.top - GAP; });
+    bs.forEach(o => { o.b.style.top = o.top + 'px'; });
+    col.style.minHeight = bs.length ? bs[bs.length - 1].top + bs[bs.length - 1].h + 'px' : '';
+  });
+}
+function drawLines(el){
+  const svg = el.querySelector('.ann__lines');
+  if (getComputedStyle(svg).display === 'none') return;
+  placeBubbles(el);
+  const img = el.querySelector('.ann__img'), out = [];
+  ['left', 'right'].forEach(side => {
+    const col = el.querySelector('.ann__col--' + side); if (!col) return;
+    const isLeft = side === 'left', edge = isLeft ? col.offsetLeft + col.offsetWidth : col.offsetLeft;
+    const bs = [...col.querySelectorAll('.bubble')].sort((a, b) => a.offsetTop - b.offsetTop);
+    bs.forEach((b, i) => {
+      const d = el.querySelector(`.ann__dot[data-i="${b.dataset.i}"]`);
+      const x1 = img.offsetLeft + d.offsetLeft, y1 = img.offsetTop + d.offsetTop;
+      const top = col.offsetTop + b.offsetTop, y2 = Math.min(Math.max(y1, top + 23), top + b.offsetHeight - 23);
+      const lane = 8 + (bs.length > 1 ? 14 * i / (bs.length - 1) : 4); /* one lane per bubble, so lines never overlap */
+      const mx = isLeft ? edge + lane : edge - lane;
+      out.push(`<path d="M${x1} ${y1}H${mx}V${y2}H${edge}"/>`);
+    });
+  });
+  svg.innerHTML = out.join('');
+}
+/* No orphans: bind the last two words of every text block with a non-breaking space */
+function noOrphans(root){
+  root.querySelectorAll('p:not(.bubble__t):not(.bubble__k), dd, h2, h3, .legend div').forEach(el => {
+    const last = el.lastChild;
+    if (last && last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/\s+(\S+)\s*$/, '\u00A0$1');
+  });
+}
+const anns = [...document.querySelectorAll('.ann')];
+anns.forEach(buildScreen);
+noOrphans(document.querySelector('main'));
+const redraw = () => anns.forEach(drawLines);
+const ro = new ResizeObserver(redraw);
+anns.forEach(el => ro.observe(el));
+if (document.fonts) document.fonts.ready.then(redraw);
+redraw();
+
+/* On this page: highlight the section in view */
+const links = [...document.querySelectorAll('.index a')];
+const marks = links.map(a => document.querySelector(a.getAttribute('href')));
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) links.forEach((l, j) => l.classList.toggle('on', marks[j] === e.target)); });
+}, { rootMargin:'-30% 0px -60% 0px' });
+marks.forEach(s => io.observe(s));
+</script>
+<script src="../../shared/tabs.js"></script>
+</body>
+</html>
