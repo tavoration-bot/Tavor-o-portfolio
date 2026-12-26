@@ -37,7 +37,7 @@
 .site-header .site-logo .nl2 path,
 .site-header .site-logo .nl2 rect{fill:var(--sh-ink)}
 .site-header .site-logo .nl2-line,.site-header .site-logo .nl2-stem{visibility:hidden}
-.site-header .site-logo .nl2-line path{fill:none;stroke:var(--sh-ink);stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}
+.site-header .site-logo .nl2-line path,.site-header .site-logo .nl2-mono path,.site-header .site-logo .nl2-stem path{fill:none;stroke:var(--sh-ink);stroke-width:var(--lw,7.5);stroke-linecap:round;stroke-linejoin:round}
 /* 0-1.86s: the line draws the T's top bar and then runs round the far O; the T shows only its stem (it ends inside the bar).
    From 1.86s the one-piece monogram (.nl2-mono, moved by header.js while the O slides back) takes over. */
 .site-logo.anim .nl2-line,.site-logo.anim .nl2-stem{animation:nl2LineVis 1.86s linear 1 backwards}
@@ -57,7 +57,7 @@
 @keyframes nl2Slide{from{transform:translateX(var(--sx));visibility:visible}to{transform:translateX(0);visibility:visible}}
 @keyframes nl2Rise{from{transform:translateY(5px);visibility:visible}to{transform:none;visibility:visible}}
 @media(max-width:720px){
-  .site-header .site-logo{width:153.5px;height:24.9px;margin:0}
+  .site-header .site-logo{width:138px;height:22.4px;margin:0}
 }
 /* keep the logo crisp at any zoom: plain vector paint, no raster layer */
 .site-header .site-logo .nl2{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
@@ -146,3 +146,14 @@
   --lg-wash-top:rgba(255,255,255,.55);--lg-wash-bot:rgba(255,255,255,.28);--lg-bri:1.02;
   --lg-shadow:0 8px 24px rgba(40,50,80,.14),0 1px 4px rgba(40,50,80,.10);
 }
+
+/* A home page card opening into its case study (see header.js and teaser.js). The first screen of each case is named case-screen. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+}
+::view-transition-group(case-screen){animation-duration:.72s;animation-timing-function:cubic-bezier(.65,0,.2,1)}
+::view-transition-old(case-screen),::view-transition-new(case-screen){width:100%;height:100%;object-fit:cover;object-position:top;mix-blend-mode:normal}
+::view-transition-old(case-screen){animation:none}   /* the card's screen travels whole; the page's own screen fades in over it at the end */
+::view-transition-new(case-screen){animation:caseScreenIn .28s ease-out .44s both}
+@keyframes caseScreenIn{from{opacity:0}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}

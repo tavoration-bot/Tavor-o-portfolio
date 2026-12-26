@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* grows out of the home page card */
+.hero figure:nth-child(2) { view-transition-name:case-screen; }
+</style>
 <title>WellCheck Case Study</title>
 <meta name="description" content="A field app for water facilities. A case study by Tavor Olivier, product designer.">
 <link rel="canonical" href="https://tavorolivier.com/work/wellcheck/">
@@ -10,15 +12,15 @@
 <meta property="og:title" content="WellCheck case study — Tavor Olivier">
 <meta property="og:description" content="A field app for water facilities. A case study by Tavor Olivier, product designer.">
 <meta property="og:url" content="https://tavorolivier.com/work/wellcheck/">
-<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v2.jpg">
+<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tavor Olivier, Senior Product Designer">
+<meta property="og:image:alt" content="Tavor Olivier, Senior Product Designer &amp; Builder">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../shared/case-fonts.css">
-<link rel="stylesheet" href="../../shared/header.css">
+<link rel="stylesheet" href="../../shared/header.css?v=20261226">
 <link rel="stylesheet" href="../../shared/tabs.css">
-<script src="../../shared/header.js"></script>
+<script src="../../shared/header.js?v=20261226"></script>
 <style>
 /* Light-only page. Structure from Tavor Portfolio Wireframes (nav, breadcrumb, opening, On this page, More work, contact).
    Tokens = the Coro case study's names (Portfolio foundations), with WellCheck values. Change values, keep names. */
@@ -286,7 +288,10 @@ p, li, h1, h2, h3, .bubble__t, .bubble__d, .bubble__i { text-wrap:pretty; }
 @media (max-width: 767px) {
   :root { --size-h1:34px; --size-h2:26px; --size-h3:20px; --size-body:16px; --space-2xl:80px; --space-xl:40px; }
   .page { padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
-  .hero figure:nth-child(1), .hero figure:nth-child(3) { display:none; }
+  /* the same three screens as on a computer, in a row that swipes sideways and opens on the home screen */
+  .hero { justify-content:safe center; gap:16px; padding-inline:16px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .hero::-webkit-scrollbar { display:none; }
+  .hero figure:nth-child(n) { flex:0 0 min(74%, 280px); scroll-snap-align:center; }
   .sum, .split, .moment__copy, .cards { grid-template-columns:minmax(0,1fr); gap:var(--space-m); }
   .cards--4 { grid-template-columns:minmax(min-content,1fr); }
   .prow { grid-template-columns:minmax(0,1fr); gap:8px; }
@@ -312,9 +317,9 @@ p, li, h1, h2, h3, .bubble__t, .bubble__d, .bubble__i { text-wrap:pretty; }
   </section>
 
   <div class="hero">
-    <figure><img src="img/02-facility.png" width="375" height="853" alt="Facility screen: current facility by location, and the other facilities in the block"></figure>
-    <figure><img src="img/01-home.png" width="375" height="853" alt="WellCheck home screen: today's facilities, unsent reports and eight modules"></figure>
-    <figure><img src="img/07-sent.png" width="375" height="608" alt="Confirmation that the report was sent"></figure>
+    <figure><img src="img/02-facility.webp" width="375" height="853" alt="Facility screen: current facility by location, and the other facilities in the block"></figure>
+    <figure><img src="img/01-home.webp" width="375" height="853" alt="WellCheck home screen: today's facilities, unsent reports and eight modules"></figure>
+    <figure><img src="img/07-sent.webp" width="375" height="608" alt="Confirmation that the report was sent"></figure>
   </div>
 
   <div class="sum">
@@ -525,11 +530,11 @@ p, li, h1, h2, h3, .bubble__t, .bubble__d, .bubble__i { text-wrap:pretty; }
    Annotated screens, same component as the Coro case study: dots on the image at x/y (% of the image),
    bubbles in a side column at height `by` (or y); a dashed elbow line joins them. Phones: numbered legend. */
 const SCREENS = {
-  facility: { src:'img/02-facility.png', w:375, h:853, alt:'Facility screen: current facility by location, and the other facilities in the block', notes:[
+  facility: { src:'img/02-facility.webp', w:375, h:853, alt:'Facility screen: current facility by location, and the other facilities in the block', notes:[
     { x:1, y:22, side:'left', t:'Where you are', d:'The current facility comes first, found by location, with the rest of the block below.', i:'Start intake in one tap.' } ]},
-  sent: { src:'img/07-sent.png', w:375, h:608, alt:'Confirmation: report sent, notification number, date, documents saved', notes:[
+  sent: { src:'img/07-sent.webp', w:375, h:608, alt:'Confirmation: report sent, notification number, date, documents saved', notes:[
     { x:99, y:68, t:'Sent, with a record', d:'The notification number, the date and the saved documents confirm the report went through.', i:'No need to send it twice.' } ]},
-  home: { src:'img/01-home.png', w:375, h:853, alt:'WellCheck home screen', notes:[
+  home: { src:'img/01-home.webp', w:375, h:853, alt:'WellCheck home screen', notes:[
     { x:99, y:32.5, t:'Today at a glance', d:"The inspector's facilities for the day, how many are done, and which reports are still waiting to send.", i:'The day, in one look.' },
     { x:1, y:64, side:'left', t:'The whole job, one screen', d:'Eight modules cover the daily field work, from meter readings to chemical deliveries.', i:'Every field task starts here.' } ]},
   delivery: { src:'img/03-delivery.png', w:375, h:859, alt:'Step 1, delivery details', notes:[
@@ -538,7 +543,7 @@ const SCREENS = {
   driver: { src:'img/04-driver.png', w:375, h:910, alt:'Step 2, driver check with a driver missing from the approved list', notes:[
     { x:99, y:33.4, t:'Search, then flag', d:'A driver missing from the approved list is stated plainly.', i:'No guessing at the truck.' },
     { x:1, y:57, side:'left', t:'Only when needed', d:"Licenses and safety officer approval open only for a driver who isn't listed.", i:'Short when the driver is approved.' } ]},
-  checks: { src:'img/05-checks.png', w:375, h:1088, alt:'Step 3, pre-entry checks with a partial match', notes:[
+  checks: { src:'img/05-checks.webp', w:375, h:1088, alt:'Step 3, pre-entry checks with a partial match', notes:[
     { x:1, y:22, side:'left', t:'One tap per check', d:'Full, partial or no match, as one segmented choice.', i:'One tap, even with gloves on.' },
     { x:1, y:33.8, side:'left', t:'Partial needs a name', d:"A partial match can't move on without a safety officer's approval.", i:"A deviation can't pass quietly." } ]},
   stop: { src:'img/05a-stop.png', w:375, h:853, alt:'Stop sheet: intake rejected', notes:[
@@ -601,6 +606,10 @@ function noOrphans(root){
     if (last) last.nodeValue = last.nodeValue.replace(/\s+(\S+)\s*$/, ' $1');
   });
 }
+/* phone: the row of screens opens on the home screen, in the middle */
+const heroRow = document.querySelector('.hero');
+const centerHero = () => { heroRow.scrollLeft = (heroRow.scrollWidth - heroRow.clientWidth) / 2; };
+centerHero(); window.addEventListener('load', centerHero);
 const anns = [...document.querySelectorAll('.ann')];
 anns.forEach(buildScreen);
 noOrphans(document.querySelector('.content'));
@@ -621,5 +630,6 @@ if ('IntersectionObserver' in window) {
 }
 </script>
 
+<span id="case-ready" hidden></span>
 <script src="../../shared/tabs.js"></script>
 </body></html>

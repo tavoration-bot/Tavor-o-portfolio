@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tavor Olivier — Product Designer</title>
+<title>Tavor Olivier — Senior Product Designer &amp; Builder</title>
 <link rel="canonical" href="https://tavorolivier.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tavor Olivier">
-<meta property="og:title" content="Tavor Olivier — Product Designer">
-<meta property="og:description" content="A senior product designer working inside hard-to-crack domains like cybersecurity and high-stakes systems. Complexity is where I do my best work.">
+<meta property="og:title" content="Tavor Olivier — Senior Product Designer &amp; Builder">
+<meta property="og:description" content="A senior product designer &amp; builder, working inside hard-to-crack domains like cybersecurity and high-stakes systems.">
 <meta property="og:url" content="https://tavorolivier.com/">
-<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v2.jpg">
+<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tavor Olivier, Senior Product Designer">
+<meta property="og:image:alt" content="Tavor Olivier, Senior Product Designer &amp; Builder">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="A senior product designer working inside hard-to-crack domains like cybersecurity and high-stakes systems. Complexity is where I do my best work.">
+<meta name="description" content="A senior product designer &amp; builder, working inside hard-to-crack domains like cybersecurity and high-stakes systems.">
 <link rel="stylesheet" href="shared/fonts.css">
-<link rel="stylesheet" href="shared/header.css">
-<script src="shared/header.js"></script>
+<link rel="stylesheet" href="shared/header.css?v=20261226">
+<script src="shared/header.js?v=20261226"></script>
 <style>
   :root{
     --font-heading:"IBM Plex Sans",system-ui,sans-serif;
@@ -66,7 +66,6 @@
 
   /* Hero */
   .hero{flex:1;display:flex;flex-direction:column;align-items:center;padding:138px var(--gutter) 40px}
-  .hero__name{font-family:var(--font-heading);font-size:64px;line-height:72px;font-weight:500;text-align:center}
   .hero__lede{
     margin-top:4px;max-width:1040px;padding-bottom:24px;
     font-family:var(--font-body);font-weight:400;font-size:36px;line-height:50px;letter-spacing:0;text-align:center;
@@ -194,7 +193,6 @@
     /* phone: the screenshot is small, so its corners are rounded less (about 2% of its width, as on desktop) */
     .shot:not(.shot--jsk):not(.shot--bit){border-radius:6px}
     .hero{padding:138px var(--gutter) 56px}
-    .hero__name{font-size:44px;line-height:52px}
     .hero__lede{font-size:22px;line-height:32px;letter-spacing:.01em}
     .tab{width:54px;height:54px;border-radius:15px}
     .tab svg,.tab--cyber svg,.tab--fin svg{width:30px;height:30px}
@@ -209,6 +207,7 @@
     .tab{transition:none}
   }
 </style>
+<link rel="stylesheet" href="teaser.css?v=20261226">
 </head>
 <body>
 
@@ -225,8 +224,7 @@
 <site-header current="home" root=""></site-header>
 
 <main class="hero" id="work">
-  <p class="hero__name">Hi, I'm Tavor</p>
-  <h1 class="hero__lede"><span class="hero__line">A senior product designer working inside hard-to-crack domains like cybersecurity and high-stakes systems.</span> <span class="hero__line">Complexity is where I do my best&nbsp;work.</span></h1>
+  <h1 class="hero__lede"><span class="hero__line">A senior product designer &amp;&nbsp;builder, working inside hard-to-crack domains like cybersecurity and high-stakes&nbsp;systems.</span></h1>
 
   <section class="work" aria-label="Selected work">
     <!-- TAB ANIMATION: card color layer -->
@@ -241,69 +239,112 @@
 
     <div class="card">
       <!-- Coro -->
-      <div class="panel" data-theme="coro" role="tabpanel" id="panel-coro" aria-labelledby="tab-coro">
+      <div class="panel tz" data-theme="coro" role="tabpanel" id="panel-coro" aria-labelledby="tab-coro">
         <div class="copy">
           <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="row__tag">Cybersecurity SaaS</span></div>
           <h2>Coro</h2>
           <p>EDR and an AI agent for IT teams.</p>
-          <a href="work/coro/">View case study →</a>
+          <a class="go" href="work/coro/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
         </div>
-        <div class="shot"><img class="cover" src="img/coro-actionboard.webp" alt="Coro Actionboard, the EDR-focused dashboard" width="533" height="395"></div>
+        <div class="shot"><a class="open" href="work/coro/" tabindex="-1" aria-hidden="true"></a><img class="screen" src="img/coro-screen.webp" alt="Coro Actionboard dashboard with the Coro AI panel open on the top security gap" width="1440" height="1066"><div class="press"></div><div class="veil"></div><div class="scrim"></div></div>
+        <div class="pop" aria-hidden="true"><div class="v v1">
+          <header><svg viewBox="0 0 20 23" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" x2="1"><stop stop-color="#5a4bb4"/><stop offset="1" stop-color="#3a8be8"/></linearGradient><linearGradient id="cg2" x1="0" x2="1"><stop stop-color="#4a72d8"/><stop offset="1" stop-color="#4c3aa8"/></linearGradient><linearGradient id="cg3" x1="0" x2="1"><stop stop-color="#3a8be8"/><stop offset="1" stop-color="#5560cc"/></linearGradient><linearGradient id="cg4" x1="0" x2="1"><stop stop-color="#4a3a9c"/><stop offset="1" stop-color="#241c5c"/></linearGradient></defs><path fill="url(#cg1)" d="M9 0 0 5v5.2c4.6-.9 7.5-2.700 8.300-6.200z"/><path fill="url(#cg2)" d="M11 0l9 5v5H11z"/><path fill="url(#cg3)" d="M0 13h9v10l-9-5z"/><path fill="url(#cg4)" d="M20 12.800V18l-9 5 1.500-5.800c.7-2.500 3.900-3.500 7.500-4.400z"/></svg>Coro AI<svg class="x" viewBox="0 0 14 14" stroke="#6d6c80" stroke-width="1.600" stroke-linecap="round"><path d="M1 1l12 12M13 1 1 13"/></svg></header>
+          <div class="pop__in">
+            <div class="sum"><div class="sum__h"><svg viewBox="0 0 20 23" aria-hidden="true"><path fill="#8d7be0" d="M9 0 0 5v5.2c4.6-.9 7.5-2.700 8.300-6.200z"/><path fill="#8d7be0" d="M11 0l9 5v5H11z"/><path fill="#8d7be0" d="M0 13h9v10l-9-5z"/><path fill="#8d7be0" d="M20 12.800V18l-9 5 1.500-5.800c.7-2.500 3.900-3.500 7.500-4.400z"/></svg>CORO AI SUMMARY <span class="crit">CRITICAL</span></div><span class="ln">Coro AI detected an active credential-theft attack chain across</span><span class="ln">3 devices: a scheduled task named "malware" achieving</span><span class="ln">persistence, a registry Run-key modification, and lsass.exe</span><span class="ln">activity consistent with credential dumping. This is a</span><span class="ln">confirmed threat, immediate investigation is recommended.</span><span class="src">Based on EDR telemetry correlated across 3 devices in real time · Updated just now</span></div>
+            <div class="gap"><svg class="bug" viewBox="0 0 24 27" fill="none" stroke="#5d58a6" stroke-width="1.100" stroke-linejoin="round" aria-hidden="true"><path d="M12 .8 23 7v13L12 26.200 1 20V7z"/><path d="M9.500 2.300V7m5-4.700V7M8.300 10V8.800a3.700 3.700 0 0 1 7.400 0V10M8 10h8v7a4 4 0 0 1-8 0zM12 12v8.500M1 9.500l3.500 1.300H8m15-1.300-3.500 1.300H16M1 14.200h7m15 0h-7M1 19l3-2.200h4m15 2.200-3-2.200h-4"/></svg><div><b>Persistence — Credential Access</b><small>Registry Run-key modification + lsass.exe access across 3 devices</small></div><span class="crit">CRITICAL</span><svg class="go" viewBox="0 0 7 12" fill="none" stroke="#7a6ad6" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l5 5-5 5"/></svg></div>
+          </div>
+        </div><div class="v v2"><header><svg class="bug" viewBox="0 0 24 27" fill="none" stroke="#5d58a6" stroke-width="1.100" stroke-linejoin="round" aria-hidden="true"><path d="M12 .8 23 7v13L12 26.200 1 20V7z"/><path d="M9.500 2.300V7m5-4.700V7M8.300 10V8.800a3.700 3.700 0 0 1 7.400 0V10M8 10h8v7a4 4 0 0 1-8 0zM12 12v8.500M1 9.500l3.500 1.300H8m15-1.300-3.500 1.300H16M1 14.200h7m15 0h-7M1 19l3-2.200h4m15 2.200-3-2.200h-4"/></svg>Persistence — Credential<span class="crit">CRITICAL</span></header><div class="acts"><h4>Recommended Actions</h4><div class="act"><div class="box"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.300 8.700 13.500 14.700 7"/></svg></div><div><em>CONTAIN</em><b>Isolate All 3 Affected Devices</b></div></div><div class="act"><div class="box"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.300 8.700 13.500 14.700 7"/></svg></div><div><em>ERADICATE</em><b>Terminate Process &amp; Remove Persistence</b></div></div><div class="act"><div class="box"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.300 8.700 13.500 14.700 7"/></svg></div><div><em>RECOVER</em><b>Force Credential Reset for Affected Accounts</b></div></div><div class="apply">Apply Selected Actions</div></div></div></div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
+        <div class="cursor" aria-hidden="true"><b></b></div>
       </div>
 
       <!-- Procurement Desk -->
-      <div class="panel" data-theme="gov" role="tabpanel" id="panel-gov" aria-labelledby="tab-gov" hidden>
+      <div class="panel tz" data-theme="gov" role="tabpanel" id="panel-gov" aria-labelledby="tab-gov" hidden>
         <div class="copy">
           <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-gov"/></svg></span><span class="row__tag">GovTech platform</span></div>
           <h2>Procurement Desk</h2>
           <p>High-stakes procurement, <span style="white-space:nowrap">made accessible.</span></p>
-          <a href="work/procurement-desk/">View case study →</a>
+          <a class="go" href="work/procurement-desk/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
         </div>
-        <div class="shot shot--gov"><img class="cover" src="img/pd-home.webp" alt="Procurement Desk home screen: an AI search bar, items that need action, supplier evaluation and requisitions by stage" width="1600" height="1067"></div>
+        <div class="shot shot--gov"><a class="open" href="work/procurement-desk/" tabindex="-1" aria-hidden="true"></a><img loading="lazy" class="screen" src="img/pd-screen.webp" alt="Procurement Desk home screen: an AI search bar, items that need action, supplier evaluation and requisitions by stage" width="1600" height="1184"><div class="press"></div><div class="veil"></div></div>
+        <div class="pop pd" aria-hidden="true"><div class="v v1">
+          <header>What do you need?</header>
+          <div class="pd__in">
+            <div class="ask"><div class="ask__h"><svg class="star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.500 9.900 6.100 14.500 8 9.900 9.900 8 14.500 6.100 9.900 1.500 8 6.100 6.100z"/></svg>Describe it</div><div class="ask__f"><span class="typed"></span><span class="caret"></span></div><div class="ask__b">Suggest</div></div>
+            <div class="or">Or pick a category</div>
+            <div class="cats"><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5V3.500h4V5h3.500v8h-11V5zM2.500 8.500h11"/></svg><b>Services</b></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 3h12v3H2zM3 6h10v7H3zM6.500 8.500h3"/></svg><b>Goods</b></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12h12M3.500 12V10a4.500 4.500 0 0 1 9 0v2M6.700 5.700V8.500M9.300 5.700V8.500"/></svg><b>Construction</b><i><svg class="star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.500 9.900 6.100 14.500 8 9.900 9.900 8 14.500 6.100 9.900 1.500 8 6.100 6.100z"/></svg>AI</i></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 2a4.200 4.200 0 0 0-2.200 7.800V11h4.400V9.800A4.200 4.200 0 0 0 8 2zM6.500 13.500h3"/></svg><b>Consulting</b></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 3h12v8H2zM6 13.500h4M8 11v2.500"/></svg><b>IT &amp; software</b></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.500 6.500 8 3.500l6.500 3L8 9.500zM4 8v3c2 1.700 6 1.700 8 0V8"/></svg><b>Training &amp; courses</b></div></div>
+          </div></div>
+          <div class="v v2"><header>Approval route</header>
+          <div class="pd__in">
+            <div class="chips"><span>Construction</span><span>₪3.2M</span><span>Tarvek Engineering</span></div>
+            <div class="route"><div class="rail"><i></i><i></i></div><div class="stp"><div class="node"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8.500 14.500l4 4 7.500-8.500"/></svg></div><div><b>Division approval</b><small>Division head</small></div></div><div class="stp"><div class="node"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8.500 14.500l4 4 7.500-8.500"/></svg></div><div><b>Specialist review</b><small>In parallel</small><div class="revs"><span>Budget<i></i></span><span>Supplier<i></i></span><span>Legal<i></i></span></div></div></div><div class="stp"><div class="node"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8.500 14.500l4 4 7.500-8.500"/></svg></div><div><b>Committee approval</b><small>every 2 months</small></div></div></div>
+          </div></div>
+        </div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
+        <div class="cursor" aria-hidden="true"><b></b></div>
       </div>
 
       <!-- WellCheck -->
-      <div class="panel" data-theme="well" role="tabpanel" id="panel-well" aria-labelledby="tab-well" hidden>
+      <div class="panel tz ph" data-theme="well" role="tabpanel" id="panel-well" aria-labelledby="tab-well" hidden>
         <div class="copy">
           <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><span class="row__tag">Field operations app</span></div>
           <h2>WellCheck</h2>
           <p>A field app for water facilities.</p>
-          <a href="work/wellcheck/">View case study →</a>
+          <a class="go" href="work/wellcheck/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
         </div>
-        <div class="shot shot--well">
-          <img src="img/wc-facility.webp" alt="WellCheck facility screen" style="left:8.11%;top:35.36%;width:25.1%" width="375" height="853">
-          <img src="img/wc-home.webp" alt="WellCheck home screen" style="left:38.22%;top:17.29%;width:25.68%" width="375" height="853">
-          <img src="img/wc-sent.webp" alt="WellCheck report sent confirmation" style="left:68.92%;top:35.36%;width:25.68%" width="375" height="608">
+        <div class="shot shot--phones"><a class="open" href="work/wellcheck/" tabindex="-1" aria-hidden="true"></a>
+          <img loading="lazy" class="side side--l" src="img/wc-t-facility.webp" alt="WellCheck facility screen" width="375" height="853">
+          <img loading="lazy" class="side side--r" src="img/wc-t-sent.webp" alt="WellCheck report sent confirmation" width="375" height="608">
         </div>
+        <div class="phone"><div class="phone__s">
+          <div class="scr"><img loading="lazy" src="img/wc-t-home.webp" alt="WellCheck home screen: today's facilities and unsent reports" width="375" height="853"></div>
+          <div class="scr"><img loading="lazy" src="img/wc-t-facility.webp" alt="" width="375" height="853"></div>
+          <div class="scr chk" dir="rtl" lang="he" aria-hidden="true"><img loading="lazy" src="img/wc-t-checks.webp" alt="" width="375" height="152"><i class="bar"></i><i class="bar"></i><i class="bar"></i><div class="q"><p>התאמה בין החומר לשילוט על המשאית <em>*</em></p><div class="seg"><span class="pick">מלאה</span><span>חלקית</span><span>אין התאמה</span></div></div><div class="q"><p>התאמה בין שטר מטען לשילוט על המשאית <em>*</em></p><div class="seg"><span class="pick">מלאה</span><span>חלקית</span><span>אין התאמה</span></div></div><div class="q"><p>תעודת אנליזה <em>*</em></p><div class="seg"><span class="pick">התקבלה</span><span>לא התקבלה</span></div></div><div class="nav"><b>חזור</b><b class="fwd">הבא</b></div></div>
+          <div class="scr sent"><img loading="lazy" src="img/wc-t-sent.webp" alt="" width="375" height="608"><div class="shield"></div></div>
+          <div class="tap"><b></b></div>
+        </div></div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
       </div>
 
       <!-- Just say Know -->
-      <div class="panel" data-theme="jsk" role="tabpanel" id="panel-jsk" aria-labelledby="tab-jsk" hidden>
+      <div class="panel tz ph" data-theme="jsk" role="tabpanel" id="panel-jsk" aria-labelledby="tab-jsk" hidden>
         <div class="copy">
           <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-health"/></svg></span><span class="row__tag">Harm-reduction platform</span></div>
           <h2>Just say Know</h2>
           <p>Harm-reduction app made with ILSAM.</p>
-          <a href="work/just-say-know/">View case study →</a>
+          <a class="go" href="work/just-say-know/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
         </div>
-        <div class="shot shot--jsk">
-          <img src="img/jsk-mood-full.webp" alt="Just say Know mood check-in screen, cropped to its lower part" style="left:-1.2%;top:-59.68%;width:50%" width="400" height="863">
-          <img src="img/jsk-substances-full.webp" alt="Just say Know all-substances screen" style="left:55.2%;top:10.75%;width:50%" width="400" height="863">
+        <div class="shot shot--phones"><a class="open" href="work/just-say-know/" tabindex="-1" aria-hidden="true"></a>
+          <img loading="lazy" class="side side--l" src="img/jsk-t-rules.webp" alt="Just say Know: ten rules of thumb, each with its own icon" width="560" height="1208">
+          <img loading="lazy" class="side side--r" src="img/jsk-t-staff.webp" alt="Just say Know: what safe-space staff see at an event" width="560" height="1208">
         </div>
+        <div class="phone"><div class="phone__s">
+          <div class="scr mood"><div class="roll"><img loading="lazy" src="img/jsk-t-mood.webp" alt="Just say Know mood check-in: how are you today?" width="375" height="809"><i class="c1"></i><i class="c2"></i><i class="line"></i><p dir="rtl" lang="he" aria-hidden="true"><span></span><u></u></p><i class="next"></i></div><img loading="lazy" class="mnav" src="img/jsk-t-nav.webp" alt=""></div>
+          <div class="tap"><b></b></div>
+        </div></div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
       </div>
 
 
       <!-- Bit -->
-      <div class="panel" data-theme="bit" role="tabpanel" id="panel-bit" aria-labelledby="tab-bit" hidden>
+      <div class="panel tz ph" data-theme="bit" role="tabpanel" id="panel-bit" aria-labelledby="tab-bit" hidden>
         <div class="copy">
           <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-fin"/></svg></span><span class="row__tag">Concept · two new features</span></div>
-          <img class="bitmark" src="img/bit-wordmark.webp" alt="Bit" width="480" height="264">
+          <img loading="lazy" class="bitmark" src="img/bit-wordmark.webp" alt="Bit" width="480" height="264">
           <p>Making money transfers safer.</p>
-          <a href="work/bit/">View case study →</a>
+          <a class="go" href="work/bit/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
         </div>
-        <div class="shot shot--bit">
-          <img src="img/bit-transfer.webp" alt="Bit transfer-in-process screen" style="left:2.8%;top:10.75%;width:50%" width="500" height="1079">
-          <img src="img/bit-number-check.webp" alt="Bit number-check screen" style="left:57.6%;top:3.23%;width:50.5%" width="505" height="1081">
+        <div class="shot shot--phones"><a class="open" href="work/bit/" tabindex="-1" aria-hidden="true"></a>
+          <img loading="lazy" class="side side--l" src="img/bit-t-side-l.webp" alt="Bit number check result: who the phone number belongs to" width="520" height="1127">
+          <img loading="lazy" class="side side--r" src="img/bit-t-side-r.webp" alt="Bit transfer in process, with ten minutes to change it" width="520" height="1127">
         </div>
+        <div class="phone"><div class="phone__s">
+          <div class="scr"><img loading="lazy" src="img/bit-t-number.webp" alt="Bit transfer screen with a verify button under the typed phone number" width="375" height="680"><i class="press1"></i></div>
+          <div class="scr"><img loading="lazy" src="img/bit-t-result.webp" alt="" width="375" height="680"><img loading="lazy" class="banner" src="img/bit-t-banner.webp" alt=""><i class="press2"></i></div>
+          <div class="scr"><img loading="lazy" src="img/bit-t-process.webp" alt="" width="375" height="680"><i class="ring"></i><b class="clock" aria-hidden="true">09:59</b></div>
+          <div class="tap"><b></b></div>
+        </div></div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
       </div>
     </div>
 
@@ -320,6 +361,7 @@
 
 
 
+<script src="teaser.js?v=20261226"></script>
 <script>
 (function(){
   [].forEach.call(document.querySelectorAll('.tab'),function(t){
@@ -425,7 +467,7 @@
     if(sw)sw.layer.style.opacity=sine(sw.ms/COLOR);
   }
 
-  function show(i){panels.forEach(function(p,k){p.hidden=k!==i;});}
+  function show(i){var was=panels.findIndex(function(p){return !p.hidden;});panels.forEach(function(p,k){p.hidden=k!==i;});if(was!==i)window.cardTeasers.reset();}
   function mark(){tabs.forEach(function(b,k){var on=k===cur;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});}
   function addLayer(i,opacity){
     var layer=document.createElement('div');
@@ -445,10 +487,11 @@
     }
     render();
     if((started&&t<OPEN_END)||sw)raf=requestAnimationFrame(frame);
+    else window.cardTeasers.start(panels[cur]);
   }
   function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame);}}
   function begin(){if(started)return;started=true;t=-150;run();}
-  function finish(){started=true;t=OPEN_END;sw=null;show(cur);onlyLayer(cur);render();}
+  function finish(){started=true;t=OPEN_END;sw=null;show(cur);onlyLayer(cur);render();window.cardTeasers.start(panels[cur]);}
 
   function select(i,focus){
     if(focus)tabs[i].focus();

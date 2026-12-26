@@ -9,15 +9,15 @@
 <meta property="og:title" content="Just say Know case study — Tavor Olivier">
 <meta property="og:description" content="Harm-reduction app made with ILSAM. A case study by Tavor Olivier, product designer.">
 <meta property="og:url" content="https://tavorolivier.com/work/just-say-know/">
-<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v2.jpg">
+<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tavor Olivier, Senior Product Designer">
+<meta property="og:image:alt" content="Tavor Olivier, Senior Product Designer &amp; Builder">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../shared/case-fonts.css">
-<link rel="stylesheet" href="../../shared/header.css">
+<link rel="stylesheet" href="../../shared/header.css?v=20261226">
 <link rel="stylesheet" href="../../shared/tabs.css">
-<script src="../../shared/header.js"></script>
+<script src="../../shared/header.js?v=20261226"></script>
 <style>
 /* Just say Know: dark page in the app's Sea glass palette (board "CS style board (Claude)", Figma node 5804:2546).
    Same architecture as the Coro and WellCheck pages: one 1200px column, tokens as CSS variables.
@@ -329,11 +329,10 @@ p, li, h1, h2, h3, .bubble__t, .bubble__d, .bubble__i, .legend b, .legend span, 
   .page { padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
   .split, .moment__copy, .impact, .bridge { grid-template-columns:1fr; gap:var(--space-m); }
   .bridge { padding:var(--space-l) var(--space-m); }
-  .hero__panel { grid-template-columns:minmax(0,1fr); padding:var(--space-l) var(--space-m) var(--space-l); }
-  .hero__panel > :nth-child(1), .hero__panel > :nth-child(3) { display:none; }
-  .hero__panel .slot { border-radius:var(--radius-phone); border-bottom:1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent); max-width:260px; margin-inline:auto; }
-  .hero__panel .hero__shot { max-width:260px; margin-inline:auto; }
-  .hero__panel > :nth-child(2) { margin-bottom:0; }
+  /* the same three screens as on a computer, in the same order, in a row that swipes sideways */
+  .hero__panel { display:flex; justify-content:safe center; gap:var(--space-m); padding:var(--space-l) var(--space-m); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--space-m); scrollbar-width:none; }
+  .hero__panel::-webkit-scrollbar { display:none; }
+  .hero__panel > :nth-child(n) { flex:0 0 min(74%, 260px); min-width:0; margin:0; transform:none; scroll-snap-align:start; }
   .ann, .ann--L, .ann--L.ann--noR, .ann-pair .ann, .ann-pair .ann--L.ann--noR { grid-template-columns:minmax(0,1fr); justify-items:center; }
   .ann__img { width:100%; max-width:var(--img-max); }
   .ann__img--scroll { margin-bottom:56px; } /* room for the "This screen scrolls" caption, which hangs below the screen */
@@ -354,6 +353,8 @@ p, li, h1, h2, h3, .bubble__t, .bubble__d, .bubble__i, .legend b, .legend span, 
 @media (max-width:980px) { .ui { padding:var(--space-l) 28px 36px; } }
 @media (max-width:640px) { .ui__row--3, .ui__row--2 { grid-template-columns:minmax(0,1fr); } .ui { padding:28px 16px 28px; } .ui__grid { gap:20px; } .ui__row { gap:20px; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; } }
+/* grows out of the home page card */
+.hero__panel > :nth-child(1) { view-transition-name:case-screen; }
 </style>
 </head>
 <body>
@@ -911,5 +912,6 @@ window.addEventListener('resize', redraw);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
 redraw();
 </script>
+<span id="case-ready" hidden></span>
 <script src="../../shared/tabs.js"></script>
 </body></html>

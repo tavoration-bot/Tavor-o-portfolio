@@ -69,18 +69,17 @@
      The T, the bar and the O are one path (.nl2-mono), so their joins have no seam: separate shapes that share an edge
      paint it twice and show a step. While the O slides back (3.35-4.0s) that path is rebuilt each frame, timed from the
      letters' own CSS animation so both move together. */
-  var LOGO_O="C27.1498 0 38.3529 11.5 38.3529 25.7 L38.3529 52.0513 C38.3529 63.1624 37.4978 71.453 35.7875 76.9231 C34.1627 82.2222 31.8966 85.7265 28.9892 87.4359 C26.1672 89.1453 22.8322 90 18.9841 90 C15.307 90 12.0574 89.1453 9.23549 87.4359 C6.41354 85.7265 4.14742 82.2222 2.43715 76.9231 C0.812388 71.453 0 63.2479 0 52.3077 L0 23.485 A3.785 3.785 0 0 1 7.56966 23.485 L7.56966 56.6667 C7.56966 64.0476 8.05885 69.6307 9.0372 73.4158 C10.0156 77.0116 11.3497 79.4719 13.0396 80.7967 C14.8184 81.9323 16.864 82.5 19.1765 82.5 C21.4889 82.5 23.4901 81.9323 25.18 80.7967 C26.9588 79.4719 28.3374 77.0116 29.3158 73.4158 C30.2941 69.6307 30.7833 64.0476 30.7833 56.6667 L30.7833 25.7 C30.7833 15.266 22.931 7.5 12.6161 7.5";
-  var LOGO_HEAD='M3.74172 0 L',LOGO_TAIL=' L47.6751 7.49999 L47.6751 86.25 C47.6751 88.3211 46.0082 90 43.952 90 C41.8958 90 40.2289 88.3211 40.2289 86.25 L40.2289 7.49999 L3.74172 7.49999 C-1.24724 7.49999 -1.24724 0 3.74172 0 Z';
-  /* the monogram path with the O moved x units right of its resting place */
-  function monoPath(x){
-    var ox=72.647+x,cmd='',i=0;
-    var o=LOGO_O.replace(/[A-Za-z]|-?[\d.]+/g,function(t){
-      if(/[A-Za-z]/.test(t)){cmd=t;i=0;return t}
-      var v=+t,shift=(cmd==='A')?(i%7===5):(i%2===0);i++;
-      return shift?+(v+ox).toFixed(4):t;
-    });
-    return LOGO_HEAD+(+(ox+12.6161).toFixed(4))+' 0 '+o+LOGO_TAIL;
+  /* the monogram is drawn as one line, so its weight is one number. LOGO_W: 7.5 is the first design (2px on screen). */
+  var LOGO_W=6,LOGO_O=[85.263,3.75, 97.687,3.75,107.215,13.383,107.215,25.7, 107.215,38.876, 107.215,63.605,106.543,70.542,105.199,75.169, 103.897,79.617,102.075,82.599,99.732,84.116, 97.476,85.539,94.808,86.25,91.727,86.25, 88.733,86.25,86.085,85.539,83.785,84.116, 81.529,82.599,79.729,79.617,78.384,75.169, 77.083,70.542,76.432,63.648,76.432,54.487, 76.432,23.485];
+  function ly(y){return +(LOGO_W/2+(y-3.75)*(90-LOGO_W)/82.5).toFixed(3)}   /* top and bottom edges stay put at every weight */
+  /* the T's bar running on into the O, with the O moved x units right of its resting place */
+  function barAndO(x){
+    var p=LOGO_O.map(function(v,k){return k%2?ly(v):+(v+x).toFixed(3)}),n=0;
+    function take(c){var a=p.slice(n,n+c);n+=c;return a.join(' ')}
+    return 'M'+LOGO_W/2+' '+ly(3.75)+' L'+take(2)+' C'+take(6)+' L'+take(2)+' C'+take(6)+' C'+take(6)+' C'+take(6)+' C'+take(6)+' C'+take(6)+' C'+take(6)+' L'+take(2);
   }
+  function stemPath(){return 'M43.952 '+ly(3.75)+' V'+ly(86.25)}
+  function monoPath(x){return barAndO(x)+' '+stemPath()}
   /* CSS ease-in-out, cubic-bezier(.42,0,.58,1) */
   function easeInOut(p){
     var lo=0,hi=1,t=p;
@@ -90,7 +89,18 @@
   function initLogo(header,onHome){
     var logo=header.querySelector('#site-logo');
     if(!logo)return;
-    var mono=logo.querySelector('.nl2-mono path'),clock=logo.querySelector('.nl2-x'),rest=mono&&mono.getAttribute('d'),raf=0;
+    var mono=logo.querySelector('.nl2-mono path'),clock=logo.querySelector('.nl2-x'),rest,raf=0;
+    function weight(w){
+      LOGO_W=w;logo.style.setProperty('--lw',w);rest=monoPath(0);
+      if(mono)mono.setAttribute('d',rest);
+      logo.querySelector('.nl2-stem path').setAttribute('d',stemPath());
+      logo.querySelector('.nl2-line').setAttribute('transform','translate(25 102)');
+      logo.querySelector('.nl2-line path').setAttribute('d',barAndO(180));
+    }
+    /* a step lighter on phones, where the logo is also smaller (header.css) */
+    var phone=window.matchMedia('(max-width:720px)');
+    function fit(){weight(phone.matches?5:6)}
+    fit();phone.addEventListener('change',fit);
     var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function follow(){
       var t0=performance.now(),seen=false;cancelAnimationFrame(raf);
@@ -110,6 +120,16 @@
     if(onHome)logo.addEventListener('click',function(e){e.preventDefault();if(!still)play();});
     if(!still)play();
   }
+
+  /* From a home page card into its case study: the screen in the card grows into the first screen of the case (view transition).
+     teaser.js marks that click; every other move between pages stays a plain one. Browsers without the feature just open the page. */
+  window.addEventListener('pageswap',function(e){if(e.viewTransition&&!document.documentElement.hasAttribute('data-zoom'))e.viewTransition.skipTransition()});
+  try{
+    if(sessionStorage.getItem('case-zoom')){
+      sessionStorage.removeItem('case-zoom');
+      if(window.CSSViewTransitionRule){var hold=document.createElement('link');hold.rel='expect';hold.href='#case-ready';hold.setAttribute('blocking','render');document.head.appendChild(hold)}   /* first paint waits for the hero, on this visit only */
+    }
+  }catch(e){}
 
   customElements.define('site-header',class extends HTMLElement{
     connectedCallback(){

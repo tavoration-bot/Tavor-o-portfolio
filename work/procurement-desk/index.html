@@ -14,14 +14,14 @@
 <meta property="og:title" content="Procurement Desk case study — Tavor Olivier">
 <meta property="og:description" content="Preparing a requisition for approval in a government infrastructure company. A case study by Tavor Olivier, product designer.">
 <meta property="og:url" content="https://tavorolivier.com/work/procurement-desk/">
-<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v2.jpg">
+<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../shared/case-fonts.css">
-<link rel="stylesheet" href="../../shared/header.css">
+<link rel="stylesheet" href="../../shared/header.css?v=20261226">
 <link rel="stylesheet" href="../../shared/tabs.css">
-<script src="../../shared/header.js"></script>
+<script src="../../shared/header.js?v=20261226"></script>
 <style>
 /* Light-only page. Same architecture as the WellCheck and Coro case studies; tokens keep their names and take the platform's burgundy. */
 :root {
@@ -255,6 +255,8 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 }
 @media print { .lang--float { display:none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+/* grows out of the home page card */
+.hero .shot { view-transition-name:case-screen; }
 </style>
 </head>
 <body>
@@ -270,7 +272,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
   </section>
 
   <div class="langbar"><p>Also in Hebrew, as used in the company</p><button type="button" class="lang" aria-label="Show the screens in Hebrew" title="Show the screens in Hebrew"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6569 2.34315C12.1459 0.832142 10.1369 0 7.99998 0C5.86308 0 3.85415 0.832142 2.34315 2.34315C0.832142 3.85415 0 5.86312 0 7.99998C0 10.1369 0.832142 12.1458 2.34315 13.6568C3.85415 15.1678 5.86312 16 7.99998 16C10.1369 16 12.1458 15.1678 13.6568 13.6568C15.1678 12.1458 16 10.1369 16 7.99998C16 5.86312 15.1679 3.85415 13.6569 2.34315ZM14.3822 4.97679H11.5768C11.4021 4.05818 11.1469 3.21238 10.8192 2.48258C10.6079 2.01203 10.3722 1.60363 10.1168 1.26148C11.9996 1.85422 13.5448 3.21597 14.3822 4.97679ZM15.0625 7.99998C15.0625 8.72572 14.9525 9.42624 14.7482 10.0857H11.7238C11.8077 9.41408 11.851 8.71397 11.851 7.99998C11.851 7.286 11.8077 6.58588 11.7238 5.91424H14.7482C14.9525 6.57376 15.0625 7.27428 15.0625 7.99998ZM7.99998 15.0625C7.30243 15.0625 6.58657 14.3594 6.03596 13.1334C5.75793 12.5143 5.53662 11.8004 5.37784 11.0232H10.6221C10.4633 11.8004 10.242 12.5143 9.96398 13.1334C9.41343 14.3594 8.69757 15.0625 7.99998 15.0625ZM5.22085 10.0857C5.13232 9.41852 5.08647 8.71769 5.08647 7.99998C5.08647 7.28228 5.13232 6.58145 5.22085 5.91424H10.7792C10.8677 6.58145 10.9135 7.28228 10.9135 7.99998C10.9135 8.71769 10.8677 9.41852 10.7792 10.0857H5.22085ZM0.937484 7.99998C0.937484 7.27425 1.04751 6.57373 1.25179 5.91424H4.27624C4.19233 6.58588 4.14902 7.286 4.14902 7.99998C4.14902 8.71397 4.19233 9.41408 4.27624 10.0857H1.25179C1.04751 9.42624 0.937484 8.72572 0.937484 7.99998ZM7.99998 0.937484C8.69753 0.937484 9.4134 1.64063 9.96401 2.86664C10.242 3.48572 10.4633 4.19958 10.6221 4.97679H5.37787C5.53665 4.19958 5.75796 3.48572 6.03599 2.86664C6.58657 1.64063 7.30243 0.937484 7.99998 0.937484ZM5.88321 1.26148C5.62781 1.60363 5.39209 2.01203 5.18078 2.48258C4.85304 3.21238 4.59783 4.05818 4.4232 4.97679H1.61775C2.45521 3.21597 4.00034 1.85422 5.88321 1.26148ZM1.61775 11.0232H4.4232C4.59783 11.9418 4.85304 12.7876 5.18078 13.5174C5.39209 13.988 5.62781 14.3964 5.88321 14.7385C4.00034 14.1458 2.45521 12.784 1.61775 11.0232ZM10.1168 14.7385C10.3722 14.3964 10.6079 13.988 10.8192 13.5174C11.147 12.7876 11.4022 11.9418 11.5768 11.0232H14.3822C13.5448 12.784 11.9996 14.1458 10.1168 14.7385Z"/></svg><span lang="he">עברית</span></button></div>
-  <div class="hero"><img class="shot" src="images/screen-1.png" width="1440" height="960" alt="Procurement Desk home screen: an AI search bar, three items that need action, supplier evaluation scores, requisitions by approval stage and upcoming dates"></div>
+  <div class="hero"><img class="shot" src="images/screen-1.png" width="1440" height="960" alt="Procurement Desk home screen: an AI search bar, three items that need action, supplier evaluation scores, requisitions by approval stage and upcoming dates"><span id="case-ready" hidden></span></div>
 
   <section class="sum" aria-labelledby="h-sum">
     <div class="prose">
