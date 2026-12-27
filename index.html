@@ -86,7 +86,7 @@
   html[data-line] .site-nav>a,html[data-line] .site-nav__btn{transition:transform .18s ease,color .35s}
   .frame__border{transition:none}
   /* The tab's ring is drawn the same way as the card's line (a vector stroke), so both curve alike. */
-  .tab[aria-selected="true"]::after,.tab.is-leaving::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:var(--ln);
+  .tab[aria-selected="true"]::after,.tab.is-leaving::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ln);
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='0.75' y='0.75' width='62.5' height='62.5' rx='15.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='0.75' y='0.75' width='62.5' height='62.5' rx='15.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/100% 100% no-repeat}
   @media (max-width:720px){.tab[aria-selected="true"]::after,.tab.is-leaving::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect x='0.75' y='0.75' width='52.5' height='52.5' rx='15.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect x='0.75' y='0.75' width='52.5' height='52.5' rx='15.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E")}}
   /* Standard screens need 1.5px for the curves to read as one even line. Sharp screens (phones, Retina) draw 1px evenly. */
@@ -108,7 +108,6 @@
   .tab[aria-selected="true"],.tab.is-leaving{
     opacity:1;transform:none;border-radius:16px;
     background:linear-gradient(to right,var(--card-a) var(--stop-a,0%),var(--card-b) var(--stop-b,100%));
-    border:1px solid transparent;background-origin:border-box;
     color:var(--ln)!important;
   }
   .tab:focus-visible{outline:3px solid var(--white);outline-offset:3px}
@@ -419,7 +418,7 @@
   function measure(){
     var w=work.getBoundingClientRect(),tr=tabsEl.getBoundingClientRect(),cr=card.getBoundingClientRect();
     var xs=tabs.map(function(b){return Math.floor(tr.left+b.offsetLeft+b.offsetWidth/2)+.5-w.left;});
-    var L=Math.floor(cr.left)+.5-w.left,R=Math.ceil(cr.right)-.5-w.left,T=Math.floor(cr.top)+.5-w.top,Z=Math.ceil(cr.bottom)-.5-w.top,B=tr.bottom-w.top;
+    var L=Math.floor(cr.left)+.5-w.left,R=Math.ceil(cr.right)-.5-w.left,T=Math.floor(cr.top)+.5-w.top,Z=Math.ceil(cr.bottom)-.5-w.top,dpr=window.devicePixelRatio||1,B=Math.round(tr.bottom*dpr)/dpr-w.top;
     var radius=parseFloat(getComputedStyle(card).borderTopLeftRadius)||32;
     radius=Math.max(8,Math.min(radius,xs[0]-30-L,R-30-xs[xs.length-1]));
     /* Half-width of the neck where it meets a tab: never wider than the flat part of the tab's bottom edge (smaller on phones). */
@@ -456,7 +455,7 @@
 
     /* Full width while it touches a tab, with a 3px overlap that hides the seam. To move, it narrows to a thin
        line with a little circle at its end, and widens again once the circle reaches the new tab. */
-    var d=connection(),w=cl((d-.4)/.6),y=B+6*(1-cl(d/.4)),lip=d<=.4?0:cl((d-.4)/.2),a=1+(g.a-1)*w;
+    var d=connection(),w=cl((d-.4)/.6),y=B+6*(1-cl(d/.4)),lip=d<=.4?0:(window.devicePixelRatio<1.5?2:1.25)*cl((d-.4)/.2),a=1+(g.a-1)*w;
     var rd=4*(1-cl((d-.4)/.3));
     attrs(clip[0],{x:c-20,y:B-9,width:40,height:Math.max(0,tip-B+9)});
     attrs(clip[1],{x:c-1,y:B+19,width:right.h?right.h+1:0,height:21});
