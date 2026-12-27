@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Tavor Olivier, Senior Product Designer &amp; Builder">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="A senior product designer &amp; builder, working inside hard-to-crack domains like cybersecurity and high-stakes systems.">
-<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/fonts.css?v=20261227">
 <link rel="stylesheet" href="../shared/header.css?v=20261226">
 <script src="../shared/header.js?v=20261226"></script>
 <style>
@@ -58,25 +58,25 @@
   .portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:.9}
   .intro__text{flex:1;min-width:0;max-width:679px;display:flex;flex-direction:column;gap:20px}
   .eyebrow{font-weight:500;font-size:13px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-  .intro__text h1{font-family:var(--font-heading);font-weight:500;font-size:64px;line-height:72px;color:var(--soft)}
-  .intro__text .name-line{font-family:var(--font-heading);font-weight:500;font-size:30px;line-height:40px;color:var(--soft)}
+  .intro__text h1{font-family:var(--font-heading);font-weight:400;font-size:64px;line-height:72px;color:var(--soft)}
+  .intro__text .name-line{font-family:var(--font-heading);font-weight:400;font-size:30px;line-height:40px;color:var(--soft)}
   .statement{display:flex;gap:24px;padding:4px 0}
-  .statement::before{content:"";flex:none;width:4px;background:var(--soft)}
-  .statement p{font-family:var(--font-heading);font-weight:400;font-size:28px;line-height:40px;color:var(--soft)}
-  .intro__text .about-last{font-family:var(--font-heading);font-weight:400;font-size:28px;line-height:40px;color:var(--soft);max-width:634px}
+  .statement::before{content:"";flex:none;width:1px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.5) 28%,rgba(255,255,255,.42) 65%,rgba(255,255,255,.65))}
+  .statement p{font-family:var(--font-heading);font-weight:300;font-size:28px;line-height:40px;color:var(--soft)}
+  .intro__text .about-last{font-family:var(--font-heading);font-weight:300;font-size:28px;line-height:40px;color:var(--soft);max-width:634px}
 
   /* How I work (Figma 52:2919) */
-  .how{padding:87px var(--gutter) 222px calc(var(--gutter) - 4px);display:flex;flex-direction:column;gap:16px}
+  .how{--side:clamp(24px,calc((100vw - 1312px) / 2),var(--gutter));padding:87px var(--side) 222px;display:flex;flex-direction:column;gap:16px}
   .how .eyebrow{color:var(--white)}
-  .how__cols{display:grid;grid-template-columns:repeat(3,minmax(0,400px));gap:16px}
+  .how__cols{display:grid;grid-template-columns:repeat(3,minmax(min-content,1fr));gap:16px;max-width:1412px}
   .how__card{
-    display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:20px;
+    display:flex;flex-direction:column;gap:18px;padding:28px 22px;border-radius:20px;
     background:rgba(84,84,92,.6);border:1.5px solid #76757D;
     -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
   }
-  .how__card h3{font-family:var(--font-heading);font-weight:500;font-size:26px;line-height:32px;color:#fff}
+  .how__card h3{font-family:var(--font-heading);font-weight:500;font-size:26px;line-height:32px;color:#fff;white-space:nowrap}
   .how__card--code h3{font-weight:700}
-  .how__card p{font-size:17px;line-height:26px;color:var(--soft);padding-right:5px}
+  .how__card p{font-size:17px;line-height:26px;color:var(--soft);padding-right:5px;width:0;min-width:100%}
   .how__card--code p{padding-right:0}
 
 
@@ -87,8 +87,11 @@
     .intro{flex-direction:column;align-items:flex-start;gap:40px;padding-right:var(--gutter)}
     .portrait{width:100%;max-width:565px}
     .intro__text{max-width:none;width:100%}
-    .how{padding-left:var(--gutter)}
-    .how__cols{grid-template-columns:1fr}
+    .how{padding-left:var(--gutter);padding-right:var(--gutter)}
+  }
+  /* three columns need about 1280px for the one-line titles; below that the cards stack */
+  @media (max-width:1279px){
+    .how__cols{grid-template-columns:minmax(0,880px)}
   }
   @media (max-width:720px){
     :root{--gutter:20px}
@@ -97,7 +100,8 @@
     .intro__text .name-line{font-size:22px;line-height:32px}
     .statement p,.intro__text .about-last{font-size:20px;line-height:30px}
     .how{padding-top:64px;padding-bottom:64px}
-    .how__card{padding:24px}
+    .how__card{padding:24px 20px}
+    .how__card h3{font-size:min(22px,calc((100vw - 86px) / 15.1))}
   }
 </style>
 </head>
