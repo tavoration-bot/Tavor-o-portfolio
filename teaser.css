@@ -180,7 +180,7 @@
 .mood .line{left:254.800px;top:485.600px;width:57.700px;height:29.800px;background-image:url("img/jsk-t-line.webp");opacity:0}
 .mood p{position:absolute;right:71px;top:486px;height:28px;margin:0;display:flex;align-items:center;font:400 20px/28px "Assistant He",Arial,sans-serif;color:#eefaf6;white-space:pre}
 .mood u{width:1.5px;height:21px;margin-right:2px;background:#8fd6c2;text-decoration:none;opacity:0}
-.mood .next{left:22.100px;top:670.200px;width:96.150px;height:38.460px;background-image:url("img/jsk-t-next.webp")}
+.mood .next{left:22.100px;top:670.200px;width:96.150px;height:38.460px;background-image:url("img/jsk-t-next.webp?v=20261227")}
 .mood .mnav{position:absolute;left:0;bottom:0;width:375px;height:auto}
 
 @supports (overflow:clip){html,body{overflow-x:clip}}   /* the panel never adds a sideways scroll on a phone */
