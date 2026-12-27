@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-line="coro" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,6 +73,32 @@
 
   .hero__line{display:block;text-wrap:balance}
 
+  /* Frame line: one soft fade of white into each project's color (bright at the top, quieter in the middle, back up at the bottom),
+     the same language as the header's rim. The colors are opaque, so curves and straight runs look the same.
+     --ln is the top of the fade (connector, tab ring, selected icon); --ink is the header's text on this page. */
+  html[data-line="coro"]{--ln:#c9c8d7;--ln-28:#9290b0;--ln-65:#817fa3;--ln-end:#b3b2c7;--ink:#d4d3df}
+  html[data-line="gov"]{--ln:#dccecf;--ln-28:#b89ea0;--ln-65:#ad8e90;--ln-end:#cebbbc;--ink:#e3d8d9}
+  html[data-line="well"]{--ln:#ccd7ef;--ln-28:#98afdf;--ln-65:#88a2da;--ln-end:#b7c7e9;--ink:#d6dff2}
+  html[data-line="jsk"]{--ln:#c3cacb;--ln-28:#889696;--ln-65:#748586;--ln-end:#abb5b6;--ink:#cfd5d5}
+  html[data-line="bit"]{--ln:#c5dee0;--ln-28:#8bbec1;--ln-65:#78b3b7;--ln-end:#aed1d4;--ink:#d1e5e6}
+  html[data-line] .site-header{--sh-ink:var(--ink)}
+  html[data-line] .site-header .site-logo path,html[data-line] .site-header .site-logo rect{transition:fill .35s,stroke .35s}
+  html[data-line] .site-nav>a,html[data-line] .site-nav__btn{transition:transform .18s ease,color .35s}
+  .frame__border{transition:none}
+  /* A 1px curve looks broken on standard screens, so the corners alone are drawn a little wider to read as one even line. */
+  .frame__corners{transition:opacity .25s}
+  .tab[aria-selected="true"]::after,.tab.is-leaving::after{
+    content:"";position:absolute;inset:-1px;pointer-events:none;
+    --arc:transparent 14.25px,var(--ln) 14.75px,var(--ln) 15.75px,transparent 16.25px;
+    background:radial-gradient(circle at 100% 100%,var(--arc)) 0 0,radial-gradient(circle at 0 100%,var(--arc)) 100% 0,
+      radial-gradient(circle at 100% 0,var(--arc)) 0 100%,radial-gradient(circle at 0 0,var(--arc)) 100% 100%;
+    background-size:16px 16px;background-repeat:no-repeat;
+  }
+  /* Sharp (high density) screens draw the 1px curve evenly by themselves. */
+  @media (min-resolution:1.5dppx){.frame__corners,.tab::after{display:none}}
+  .frame stop{transition:stop-color .35s}
+  .frame__neck,.frame__dot{fill:var(--ln);transition:fill .35s}
+
   /* Tabs + card */
   .work{position:relative;width:min(920px,100%);display:flex;flex-direction:column;align-items:center;gap:36px}
   .tabs{position:relative;z-index:2;display:flex;gap:8px}
@@ -86,8 +112,8 @@
   .tab[aria-selected="true"],.tab.is-leaving{
     opacity:1;transform:none;border-radius:16px;
     background:linear-gradient(to right,var(--card-a) var(--stop-a,0%),var(--card-b) var(--stop-b,100%));
-    box-shadow:inset 0 0 0 2px var(--white);
-    color:var(--white)!important;
+    border:1px solid var(--ln);background-origin:border-box;
+    color:var(--ln)!important;
   }
   .tab:focus-visible{outline:3px solid var(--white);outline-offset:3px}
   .tab--cyber{color:#B4748D}.tab--field{color:#B37895}.tab--health{color:#B4748D}.tab--gov{color:#C57790}.tab--fin{color:#D2899C}
@@ -106,7 +132,7 @@
   .tab--cyber{--ics:37px}.tab--fin{--ics:38px}
 
   .card{
-    position:relative;width:100%;height:389px;border-radius:32px;border:2px solid var(--white);
+    position:relative;width:100%;height:389px;border-radius:32px;border:1px solid var(--ln);
     background:linear-gradient(to right,var(--card-a) var(--stop-a,0%),var(--card-b) var(--stop-b,100%));
   }
   .panel{position:absolute;inset:0}
@@ -207,7 +233,7 @@
     .tab{transition:none}
   }
 </style>
-<link rel="stylesheet" href="teaser.css?v=20261227">
+<link rel="stylesheet" href="teaser.css?v=20261228">
 </head>
 <body>
 
@@ -350,10 +376,10 @@
 
     <!-- TAB ANIMATION: connector and border -->
     <svg class="frame" aria-hidden="true" focusable="false">
-      <defs><clipPath id="neckClip"><rect/><rect/><rect/></clipPath></defs>
-      <path class="frame__border" fill="none" stroke="#fff" stroke-width="2"/>
-      <path class="frame__neck" fill="#fff" clip-path="url(#neckClip)"/>
-      <circle class="frame__dot" r="0" fill="#fff"/>
+      <defs><linearGradient id="frameLine" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" style="stop-color:var(--ln)"/><stop offset=".28" style="stop-color:var(--ln-28)"/><stop offset=".65" style="stop-color:var(--ln-65)"/><stop offset="1" style="stop-color:var(--ln-end)"/></linearGradient><clipPath id="neckClip"><rect/><rect/><rect/></clipPath></defs>
+      <path class="frame__border" fill="none" stroke="url(#frameLine)" stroke-width="1"/>
+      <path class="frame__corners" fill="none" stroke="url(#frameLine)" stroke-width="1.5"/><path class="frame__neck" clip-path="url(#neckClip)"/>
+      <circle class="frame__dot" r="0"/>
     </svg>
   </section>
 </main>
@@ -384,7 +410,7 @@
   var work=document.querySelector('.work'),tabsEl=work.querySelector('.tabs'),card=work.querySelector('.card');
   var tabs=[].slice.call(work.querySelectorAll('[role="tab"]'));
   var panels=tabs.map(function(b){return document.getElementById(b.getAttribute('aria-controls'));});
-  var shape=work.querySelector('.shape'),border=work.querySelector('.frame__border'),neck=work.querySelector('.frame__neck'),dot=work.querySelector('.frame__dot');
+  var shape=work.querySelector('.shape'),border=work.querySelector('.frame__border'),corners=work.querySelector('.frame__corners'),neck=work.querySelector('.frame__neck'),dot=work.querySelector('.frame__dot');
   var clip=work.querySelectorAll('#neckClip rect');
   var still=window.matchMedia('(prefers-reduced-motion: reduce)');
   var cur=0,t=0,started=false,sw=null,raf=0,last=0,g=null;
@@ -396,8 +422,8 @@
 
   function measure(){
     var w=work.getBoundingClientRect(),tr=tabsEl.getBoundingClientRect(),cr=card.getBoundingClientRect();
-    var xs=tabs.map(function(b){return tr.left-w.left+b.offsetLeft+b.offsetWidth/2;});
-    var L=cr.left-w.left+1,R=cr.right-w.left-1,T=cr.top-w.top+1,Z=cr.bottom-w.top-1,B=tr.bottom-w.top;
+    var xs=tabs.map(function(b){return Math.floor(tr.left+b.offsetLeft+b.offsetWidth/2)+.5-w.left;});
+    var L=Math.floor(cr.left)+.5-w.left,R=Math.ceil(cr.right)-.5-w.left,T=Math.floor(cr.top)+.5-w.top,Z=Math.ceil(cr.bottom)-.5-w.top,B=tr.bottom-w.top;
     var radius=parseFloat(getComputedStyle(card).borderTopLeftRadius)||32;
     radius=Math.max(8,Math.min(radius,xs[0]-30-L,R-30-xs[xs.length-1]));
     /* Half-width of the neck where it meets a tab: never wider than the flat part of the tab's bottom edge (smaller on phones). */
@@ -434,7 +460,7 @@
 
     /* Full width while it touches a tab, with a 3px overlap that hides the seam. To move, it narrows to a thin
        line with a little circle at its end, and widens again once the circle reaches the new tab. */
-    var d=connection(),w=cl((d-.4)/.6),y=B+6*(1-cl(d/.4)),lip=d<=.4?0:3*cl((d-.4)/.2),a=1+(g.a-1)*w;
+    var d=connection(),w=cl((d-.4)/.6),y=B+6*(1-cl(d/.4)),lip=d<=.4?0:cl((d-.4)/.2),a=1+(g.a-1)*w;
     var rd=4*(1-cl((d-.4)/.3));
     attrs(clip[0],{x:c-20,y:B-9,width:40,height:Math.max(0,tip-B+9)});
     attrs(clip[1],{x:c-1,y:B+19,width:right.h?right.h+1:0,height:21});
@@ -444,16 +470,21 @@
     var held=sw&&sw.leave!==null&&sw.ms<SLIDE*.35&&d>.15?sw.leave:-1;
     tabs.forEach(function(b,i){b.classList.toggle('is-leaving',i===held&&i!==cur);});
     neck.setAttribute('d',
-      'M'+(c-a)+' '+(y-lip)+'H'+(c+a)+'V'+y+'C'+(c+1+5*w)+' '+y+' '+(c+1)+' '+(y+3*w)+' '+(c+1)+' '+(y+9*w)+'V'+(B+20.5)+'H'+(c-1)+'V'+(y+9*w)+'C'+(c-1)+' '+(y+3*w)+' '+(c-1-5*w)+' '+y+' '+(c-a)+' '+y+'Z'+
-      'M'+(c-1)+' '+(B+20)+'H'+(c+1)+'C'+(c+1)+' '+(T-8)+' '+(c+13)+' '+(T-1)+' '+(c+30)+' '+(T-1)+'V'+(T+1)+'C'+(c+12)+' '+(T+1)+' '+(c-1)+' '+(T-7)+' '+(c-1)+' '+(B+20)+'Z'+
-      'M'+(c-1)+' '+(B+20)+'H'+(c+1)+'C'+(c+1)+' '+(T-7)+' '+(c-12)+' '+(T+1)+' '+(c-30)+' '+(T+1)+'V'+(T-1)+'C'+(c-13)+' '+(T-1)+' '+(c-1)+' '+(T-8)+' '+(c-1)+' '+(B+20)+'Z');
+      'M'+(c-a)+' '+(y-lip)+'H'+(c+a)+'V'+y+'C'+(c+.5+5*w)+' '+y+' '+(c+.5)+' '+(y+3*w)+' '+(c+.5)+' '+(y+9*w)+'V'+(B+20.5)+'H'+(c-.5)+'V'+(y+9*w)+'C'+(c-.5)+' '+(y+3*w)+' '+(c-.5-5*w)+' '+y+' '+(c-a)+' '+y+'Z'+
+      'M'+(c-.5)+' '+(B+20)+'H'+(c+.5)+'C'+(c+.5)+' '+(T-8.25)+' '+(c+13)+' '+(T-.5)+' '+(c+30)+' '+(T-.5)+'V'+(T+.5)+'C'+(c+12)+' '+(T+.5)+' '+(c-.5)+' '+(T-7.25)+' '+(c-.5)+' '+(B+20)+'Z'+
+      'M'+(c-.5)+' '+(B+20)+'H'+(c+.5)+'C'+(c+.5)+' '+(T-7.25)+' '+(c-12)+' '+(T+.5)+' '+(c-30)+' '+(T+.5)+'V'+(T-.5)+'C'+(c-13)+' '+(T-.5)+' '+(c-.5)+' '+(T-8.25)+' '+(c-.5)+' '+(B+20)+'Z');
 
     function outline(ox,oy){
       return 'H'+(R-r-ox)+'A'+r+' '+r+' 0 0 1 '+(R-ox)+' '+(T+r-oy)+'V'+(Z-r-oy)+'A'+r+' '+r+' 0 0 1 '+(R-r-ox)+' '+(Z-oy)+
              'H'+(L+r-ox)+'A'+r+' '+r+' 0 0 1 '+(L-ox)+' '+(Z-r-oy)+'V'+(T+r-oy)+'A'+r+' '+r+' 0 0 1 '+(L+r-ox)+' '+(T-oy)+'H';
     }
+    var grad=border.ownerSVGElement.querySelector('#frameLine');attrs(grad,{y1:T,y2:Z});
     border.setAttribute('d','M'+(c+29)+' '+T+outline(0,0)+(c-29));
     border.style.strokeDasharray=k>=1?'none':right.a+' '+Math.max(0,total-right.a-left.a)+' '+left.a+' 99999';
+
+    function arc(x,y,x2,y2){return 'M'+x+' '+y+'A'+r+' '+r+' 0 0 1 '+x2+' '+y2;}
+    corners.setAttribute('d',arc(R-r,T,R,T+r)+arc(R,Z-r,R-r,Z)+arc(L+r,Z,L,Z-r)+arc(L,T+r,L+r,T));
+    corners.style.opacity=k>=1?1:0;
 
     /* Card color: one shape that includes the connector triangle, so both fill together. */
     var ox=L-1,oy=B+19,x=c-ox;
@@ -468,7 +499,7 @@
   }
 
   function show(i){var was=panels.findIndex(function(p){return !p.hidden;});panels.forEach(function(p,k){p.hidden=k!==i;});if(was!==i)window.cardTeasers.reset();}
-  function mark(){tabs.forEach(function(b,k){var on=k===cur;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});}
+  function mark(){document.documentElement.dataset.line=tabs[cur].dataset.theme;tabs.forEach(function(b,k){var on=k===cur;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});}
   function addLayer(i,opacity){
     var layer=document.createElement('div');
     layer.className='bg bg--'+tabs[i].dataset.theme;layer.style.opacity=opacity;

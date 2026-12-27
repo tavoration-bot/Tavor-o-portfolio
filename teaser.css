@@ -6,7 +6,7 @@
 
 /* the card sits above its border drawing, so the panel can hang over the bottom line */
 .work .card{z-index:2!important}
-.copy a.go{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 15px;white-space:nowrap;border:1.5px solid rgba(255,255,255,.9);border-radius:99px;color:#fff;font-weight:500;font-size:14px;line-height:20px;transition:background-color .2s,color .2s}
+.copy a.go{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 15px;white-space:nowrap;border:0;border-radius:99px;background:rgba(255,255,255,.6);color:var(--card-a);font-weight:600;font-size:14px;line-height:20px;transition:background-color .2s,color .2s}
 .copy a.go svg{width:14px;height:14px;transition:transform .2s}
 .copy a.go:hover,.panel:has(.open:hover) a.go{opacity:1;background:#fff;color:var(--card-a)}
 .copy a.go:hover svg,.panel:has(.open:hover) a.go svg{transform:translateX(3px)}
