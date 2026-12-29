@@ -59,11 +59,13 @@
   .intro__text{flex:1;min-width:0;max-width:679px;display:flex;flex-direction:column;gap:20px}
   .eyebrow{font-weight:500;font-size:13px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
   .intro__text h1{font-family:var(--font-heading);font-weight:400;font-size:64px;line-height:72px;color:var(--soft)}
-  .intro__text .name-line{font-family:var(--font-heading);font-weight:400;font-size:30px;line-height:40px;color:var(--soft)}
+  /* Manrope SemiBold for the name line: the variable file, used at weight 600 only */
+  @font-face{font-family:"Manrope";font-weight:600;font-style:normal;font-display:swap;src:url("../shared/fonts/Manrope-Variable-latin.woff2") format("woff2")}
+  .intro__text .name-line{font-family:var(--font-body);font-weight:600;font-size:31px;line-height:42px;color:var(--soft)}
   .statement{display:flex;gap:24px;padding:4px 0}
   .statement::before{content:"";flex:none;width:1px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.5) 28%,rgba(255,255,255,.42) 65%,rgba(255,255,255,.65))}
-  .statement p{font-family:var(--font-heading);font-weight:300;font-size:28px;line-height:40px;color:var(--soft)}
-  .intro__text .about-last{font-family:var(--font-heading);font-weight:300;font-size:28px;line-height:40px;color:var(--soft);max-width:634px}
+  .statement p{font-family:var(--font-body);font-weight:400;font-size:29px;line-height:42px;color:var(--soft)}
+  .intro__text .about-last{font-family:var(--font-body);font-weight:400;font-size:29px;line-height:42px;color:var(--soft);max-width:634px}
 
   /* How I work (Figma 52:2919) */
   .how{--side:clamp(24px,calc((100vw - 1312px) / 2),var(--gutter));padding:87px var(--side) 222px;display:flex;flex-direction:column;gap:16px}
@@ -76,7 +78,7 @@
   }
   .how__card h3{font-family:var(--font-heading);font-weight:500;font-size:26px;line-height:32px;color:#fff;white-space:nowrap}
   .how__card--code h3{font-weight:700}
-  .how__card p{font-size:17px;line-height:26px;color:var(--soft);padding-right:5px;width:0;min-width:100%}
+  .how__card p{font-size:19px;line-height:29px;color:var(--soft);padding-right:5px;width:0;min-width:100%}
   .how__card--code p{padding-right:0}
 
 
@@ -97,8 +99,8 @@
     :root{--gutter:20px}
     .intro{padding-top:32px}
     .intro__text h1{font-size:44px;line-height:52px}
-    .intro__text .name-line{font-size:22px;line-height:32px}
-    .statement p,.intro__text .about-last{font-size:20px;line-height:30px}
+    .intro__text .name-line{font-size:23px;line-height:33px}
+    .statement p,.intro__text .about-last{font-size:21px;line-height:32px}
     .how{padding-top:64px;padding-bottom:64px}
     .how__card{padding:24px 20px}
     .how__card h3{font-size:min(22px,calc((100vw - 86px) / 15.1))}
@@ -121,7 +123,7 @@
       <div class="statement">
         <p>I'm drawn to building products for experts and making them work for the people who actually have to use them. I find what the product really needs and shape it into tools people navigate with confidence.</p>
       </div>
-      <p class="about-last">My foundation is visual design and art direction. For six years I've been a product designer, and I was Coro's first in-house one. Cybersecurity is where I've gone deepest, alongside public-sector systems and medical work.</p>
+      <p class="about-last">My foundation is visual design and art direction. For six years I've been a product designer, and I was Coro's first <span style="white-space:nowrap">in-house</span> one. Cybersecurity is where I've gone deepest, alongside <span style="white-space:nowrap">public-sector</span> systems and medical work.</p>
     </div>
   </section>
 
@@ -130,7 +132,7 @@
     <div class="how__cols">
       <article class="how__card how__card--code">
         <h3>Design-true vibe coding</h3>
-        <p>Today I work in Claude Code, and I know how to get good results from it, so a design moves from the design file into the product's code the way I designed it. I design knowing the end result is code: working with front-end developers taught me what a design needs in order to be built, and I carry that into every screen.</p>
+        <p>Today I work in Claude Code, and I know how to get good results from it, so a design moves from the design file into the product's code the way I designed it. I design knowing the end result is code: working with <span style="white-space:nowrap">front-end</span> developers taught me what a design needs in order to be built, and I carry that into every screen.</p>
       </article>
       <article class="how__card">
         <h3>Bringing UX into the organization</h3>
