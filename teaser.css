@@ -21,7 +21,7 @@
   /* the heading is a centered column, as on a phone: field, name, one sentence */
   .copy{left:48px;top:22px;width:var(--ww);transform:none;align-items:center;gap:0}
   .copy h2{font-size:32px;line-height:40px;margin-top:4px}
-  .copy .bitmark{width:73px;height:40px;margin:4px 0 0}
+  .copy .bitmark{width:62px;height:34px;margin:10px 0 0}
   .copy p{text-align:center}
   /* a small button, centered under the window; the panel may cover it for a moment while the teaser plays */
   .copy a.go{position:absolute;left:50%;top:calc(var(--wh) + 126px);transform:translateX(-50%)}
