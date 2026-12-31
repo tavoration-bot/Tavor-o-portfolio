@@ -1,0 +1,51 @@
+/* מראה בהיר לעמוד הבית ול-About: רקע כחלחל עם עיגולים, טקסט וגלולה. קו הלשוניות והכרטיס לא משתנה */
+html[data-light]{background:#d8daf3}
+html[data-light] body{background:none;color:#5a5963;--soft:#3a3940}
+html[data-light] body::before{display:none}
+.bg-circles{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:-1;pointer-events:none}
+.bg-circles circle{transform-box:fill-box;transform-origin:center}
+.bg-circles .s0{stop-color:#eeeffd}
+.bg-circles .s1{stop-color:#d8daf3}
+.bg-circles .c1{animation:bg-d1 15.6s ease-in-out infinite alternate}
+.bg-circles .c2{animation:bg-d2 20.4s ease-in-out -9s infinite alternate}
+.bg-circles .c3{animation:bg-d3 18s ease-in-out -17s infinite alternate}
+@keyframes bg-d1{to{transform:translate(82px,-43px) scale(1.048)}}
+@keyframes bg-d2{to{transform:translate(-67px,-58px) scale(1.06)}}
+@keyframes bg-d3{to{transform:translate(-48px,53px) scale(1.043)}}
+@media (prefers-reduced-motion:reduce){.bg-circles circle{animation:none!important}}
+
+/* גלולה עליונה */
+html[data-light] body .site-header.site-header{--sh-ink:#5a5963!important;--lg-wash-top:rgba(226,227,248,.30)!important;--lg-wash-bot:rgba(216,218,243,.14)!important;--lg-blur:8px!important;--lg-sat:1.7!important;--lg-bri:1.02!important;--lg-shadow:0 8px 24px rgba(50,50,110,.10),0 1px 4px rgba(50,50,110,.06)!important}
+html[data-light] body .site-header.site-header.is-scrolled{--lg-wash-top:rgba(226,227,248,.82)!important;--lg-wash-bot:rgba(218,220,244,.74)!important;--lg-blur:26px!important}
+html[data-light] body .site-header.site-header a,html[data-light] body .site-header.site-header button{color:var(--sh-ink)!important}
+html[data-light] a:focus-visible{outline-color:#232228}
+html[data-light] .contact{background:rgba(255,255,255,.75);box-shadow:0 6px 24px rgba(40,40,70,.08)}
+
+/* לשוניות */
+html[data-light] .card{color:#fff}
+html[data-light] .tab{transition:opacity .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent}
+html[data-light] .tab:not([aria-selected="true"]):not(.is-leaving){color:#8a8898;opacity:1}
+html[data-light] .tab:not([aria-selected="true"]):not(.is-leaving)::before{background:#babde6;box-shadow:none}
+html[data-light] .tab:not([aria-selected="true"]):not(.is-leaving):hover::before{background:#c9c8d7}
+html[data-light] .tab[aria-selected="true"],html[data-light] .tab.is-leaving{color:#fff!important}
+
+/* טקסט הפתיחה בעמוד הבית */
+html[data-light] .hero__lede{display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:32px}
+html[data-light] .hero__lede,html[data-light] .hero__lede *{color:#262260}
+html[data-light] .hero__lede .hero__line:first-child{font-family:var(--font-heading);font-weight:400;font-size:31px;line-height:40px;letter-spacing:-.005em}
+html[data-light] .hero__lede .hero__line+.hero__line{font-family:var(--font-body);font-weight:300;font-size:23px;line-height:36px;max-width:670px;opacity:.92;text-wrap:balance}
+@media (max-width:720px){
+  html[data-light] .hero__lede .hero__line:first-child{font-size:24px;line-height:32px}
+  html[data-light] .hero__lede .hero__line+.hero__line{font-size:19px;line-height:30px;max-width:350px}
+}
+
+/* About */
+html[data-light] .intro__text{max-width:600px}
+html[data-light] .intro__text,html[data-light] .intro__text h1,html[data-light] .intro__text p,html[data-light] .how h3,html[data-light] .how p,html[data-light] .eyebrow{color:#5a5963!important}
+html[data-light] .intro__text .name-line,html[data-light] .statement p,html[data-light] .intro__text .about-last,html[data-light] .how__card p{font-size:21px!important;line-height:33px!important}
+html[data-light] .statement p,html[data-light] .intro__text .about-last,html[data-light] .how__card p{font-weight:300}
+html[data-light] .statement::before{background:#b4b2bf}
+html[data-light] .how__card{background:rgba(255,255,255,.75);border-color:#dddce3}
+@media (max-width:720px){
+  html[data-light] .intro__text .name-line,html[data-light] .statement p,html[data-light] .intro__text .about-last,html[data-light] .how__card p{font-size:18px!important;line-height:28px!important}
+}

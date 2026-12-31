@@ -1,0 +1,8 @@
+/* גלולה עליונה בעמודי הקייס: זכוכית שקופה בגוון הפרויקט, טקסט בצבע הפרויקט */
+html[data-case] body .site-header.site-header{--sh-ink:var(--pill-ink)!important;--sh-fg:var(--pill-ink)!important;--lg-wash-top:rgba(var(--pill-tint),var(--pill-a1))!important;--lg-wash-bot:rgba(var(--pill-tint),var(--pill-a2))!important;--lg-blur:12px!important;--lg-bri:1!important;--lg-sat:1.4!important;--lg-shadow:0 6px 20px rgba(10,14,40,.10)!important}
+html[data-case] body .site-header.site-header.is-scrolled{--lg-wash-top:rgba(var(--pill-scroll),var(--pill-s1))!important;--lg-wash-bot:rgba(var(--pill-scroll),var(--pill-s2))!important;--lg-blur:26px!important}
+html[data-case="coro"]{--pill-ink:#d3e8ff;--pill-tint:40,96,220;--pill-a1:.10;--pill-a2:.04;--pill-scroll:24,40,92;--pill-s1:.66;--pill-s2:.56}
+html[data-case="just-say-know"]{--pill-ink:#b4ead9;--pill-tint:40,140,128;--pill-a1:.07;--pill-a2:.02;--pill-scroll:20,62,62;--pill-s1:.64;--pill-s2:.54}
+html[data-case="wellcheck"]{--pill-ink:#0946a5;--pill-tint:20,90,210;--pill-a1:.12;--pill-a2:.06;--pill-scroll:222,232,252;--pill-s1:.78;--pill-s2:.70}
+html[data-case="procurement-desk"]{--pill-ink:#5e2a30;--pill-tint:196,112,116;--pill-a1:.28;--pill-a2:.18;--pill-scroll:196,112,116;--pill-s1:.46;--pill-s2:.38}
+html[data-case="bit"]{--pill-ink:#0d5a60;--pill-tint:60,194,200;--pill-a1:.28;--pill-a2:.18;--pill-scroll:60,194,200;--pill-s1:.46;--pill-s2:.38}
