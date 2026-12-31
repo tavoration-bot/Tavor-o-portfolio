@@ -49,3 +49,6 @@ html[data-light] .how__card{background:rgba(255,255,255,.75);border-color:#dddce
 @media (max-width:720px){
   html[data-light] .intro__text .name-line,html[data-light] .statement p,html[data-light] .intro__text .about-last,html[data-light] .how__card p{font-size:18px!important;line-height:28px!important}
 }
+
+/* קו לבן לכל הלשוניות, הצוואר והכרטיסים. הציור עצמו לא משתנה */
+html[data-light][data-line]{--ln:#fff;--ln-28:#fff;--ln-65:#fff;--ln-end:#fff}
