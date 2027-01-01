@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html data-light data-line="coro" lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavor Olivier — Senior Product Designer &amp; Builder</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tavor Olivier">
+<meta property="og:title" content="Tavor Olivier — Senior Product Designer &amp; Builder">
+<meta property="og:description" content="Senior product designer &amp; builder. I love puzzling out products with no obvious answer, and I'm wired for cybersecurity, high-stakes systems, and other hard-to-crack domains.">
+<meta property="og:url" content="https://tavorolivier.com/">
+<meta property="og:image" content="https://tavorolivier.com/shared/social/card-home-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tavor Olivier, Senior Product Designer &amp; Builder">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Senior product designer &amp; builder. I love puzzling out products with no obvious answer, and I'm wired for cybersecurity, high-stakes systems, and other hard-to-crack domains.">
+<link rel="stylesheet" href="shared/fonts.css?v=20261227">
+<link rel="stylesheet" href="shared/header.css?v=20261226">
+<script src="shared/header.js?v=20261226"></script>
+<style>
+  :root{
+    --font-heading:"IBM Plex Sans",system-ui,sans-serif;
+    --font-body:"Manrope",system-ui,sans-serif;
+    --font-nav:"Instrument Sans","Manrope",system-ui,sans-serif;
+    --white:#fff;
+    --card-a:#262260;
+    --card-b:#614DA6;
+    --tag:#5D5A98;
+    --tag-bg:#5D5A98;
+    --tag-text:#CFCDD2;
+    --shot-bg:#fff;
+    --desc:#DEDEDE;
+    --shadow:#2D2A75;
+    --gutter:100px;
+  }
+  /* Each project card takes the colors of its own app. Set on each tab and panel. */
+  .work [data-theme="coro"]{--stop-a:91.041%;--stop-b:131.52%}
+  .work [data-theme="gov"]{--card-a:#6F3A3F;--card-b:#8C5350;--tag:#935E5C;--tag-bg:#935E5C;--tag-text:#fff;--desc:rgba(246,236,238,.88);--shadow:rgba(48,12,23,.6);--shot-bg:#EDE1E3}
+  .work [data-theme="well"]{--card-a:#0946A5;--card-b:#7091FF;--tag:#1B4494;--tag-bg:rgba(33,55,114,.45);--shot-bg:rgba(169,187,245,.4)}
+  .work [data-theme="jsk"]{--card-a:#1B4A4D;--card-b:#1F3C49;--tag:#29585B;--tag-bg:rgba(15,47,52,.45);--tag-text:#E6F6F1;--desc:rgba(230,246,241,.85);--shadow:rgba(15,47,52,.55)}
+  .work [data-theme="bit"]{--card-a:#2EB3B8;--card-b:#188087;--tag:#256476;--tag-bg:rgba(14,40,62,.45);--tag-text:#E6F6F1;--desc:rgba(230,246,241,.85);--shadow:rgba(14,40,62,.45)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100vh;
+    font-family:var(--font-body);
+    color:var(--white);
+    background-color:#161415;
+    display:flex;flex-direction:column;
+  }
+  /* Background (Figma 68:75): shown at design size, centered; larger windows scale it up */
+  body::before{
+    content:"";position:fixed;z-index:-1;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
+    width:max(1760px,100vw);height:max(1173px,100vh);
+    background:#161415 url("img/home-bg-dark-lines.webp") center/cover no-repeat;
+  }
+  @media (max-width:720px){body::before{width:100vw;height:100vh;height:100lvh}}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+
+  /* Hero */
+  .hero{flex:1;display:flex;flex-direction:column;align-items:center;padding:138px var(--gutter) 40px}
+  .hero__lede{
+    margin-top:4px;max-width:1040px;padding-bottom:24px;
+    font-family:var(--font-body);font-weight:300;font-size:36px;line-height:50px;letter-spacing:0;text-align:center;
+  }
+
+  .hero__line{display:block;text-wrap:balance}
+
+  /* Frame line: one soft fade of white into each project's color (bright at the top, quieter in the middle, back up at the bottom),
+     the same language as the header's rim. The colors are opaque, so curves and straight runs look the same.
+     --ln is the top of the fade (connector, tab ring, selected icon); --ink is the header's text on this page. */
+  html[data-line="coro"]{--ln:#c9c8d7;--ln-28:#9290b0;--ln-65:#817fa3;--ln-end:#b3b2c7;--ink:#d4d3df}
+  html[data-line="gov"]{--ln:#dccecf;--ln-28:#b89ea0;--ln-65:#ad8e90;--ln-end:#cebbbc;--ink:#e3d8d9}
+  html[data-line="well"]{--ln:#ccd7ef;--ln-28:#98afdf;--ln-65:#88a2da;--ln-end:#b7c7e9;--ink:#d6dff2}
+  html[data-line="jsk"]{--ln:#c3cacb;--ln-28:#889696;--ln-65:#748586;--ln-end:#abb5b6;--ink:#cfd5d5}
+  html[data-line="bit"]{--ln:#c5dee0;--ln-28:#8bbec1;--ln-65:#78b3b7;--ln-end:#aed1d4;--ink:#d1e5e6}
+  html[data-line] .site-header{--sh-ink:var(--ink)}
+  html[data-line] .site-header .site-logo path,html[data-line] .site-header .site-logo rect{transition:fill .35s,stroke .35s}
+  html[data-line] .site-nav>a,html[data-line] .site-nav__btn{transition:transform .18s ease,color .35s}
+  .frame__border{transition:none}
+  /* The tab's ring is drawn the same way as the card's line (a vector stroke), so both curve alike. */
+  .tab[aria-selected="true"]::after,.tab.is-leaving::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ln);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='0.75' y='0.75' width='62.5' height='62.5' rx='15.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='0.75' y='0.75' width='62.5' height='62.5' rx='15.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  @media (max-width:720px){.tab[aria-selected="true"]::after,.tab.is-leaving::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect x='0.75' y='0.75' width='52.5' height='52.5' rx='15.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect x='0.75' y='0.75' width='52.5' height='52.5' rx='15.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E")}}
+  /* Standard screens need 1.5px for the curves to read as one even line. Sharp screens (phones, Retina) draw 1px evenly. */
+  @media (min-resolution:1.5dppx){.frame__border{stroke-width:1}.tab[aria-selected="true"]::after,.tab.is-leaving::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='0.5' y='0.5' width='63' height='63' rx='15.5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='0.5' y='0.5' width='63' height='63' rx='15.5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E")}}
+  @media (min-resolution:1.5dppx) and (max-width:720px){.tab[aria-selected="true"]::after,.tab.is-leaving::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect x='0.5' y='0.5' width='53' height='53' rx='15.5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect x='0.5' y='0.5' width='53' height='53' rx='15.5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E")}}
+  .frame stop{transition:stop-color .35s}
+  .frame__neck,.frame__dot{fill:var(--ln);transition:fill .35s}
+
+  /* Tabs + card */
+  .work{position:relative;width:min(920px,100%);display:flex;flex-direction:column;align-items:center;gap:36px}
+  .tabs{position:relative;z-index:2;display:flex;gap:8px}
+  .tab{
+    position:relative;width:64px;height:64px;display:grid;place-items:center;
+    border-radius:18px;background:rgba(255,255,255,.7);opacity:.8;
+    transition:opacity .2s ease,transform .2s ease,background-color .2s ease;
+  }
+  .tab svg{width:36px;height:36px;display:block}
+  .tab:hover{opacity:1;transform:translateY(-2px)}
+  .tab[aria-selected="true"],.tab.is-leaving{
+    opacity:1;transform:none;border-radius:16px;
+    background:none;
+    color:var(--ln)!important;
+  }
+  /* The fill stops half a pixel inside the white ring, so its dark edge never shows around the line. */
+  .tab[aria-selected="true"]::before,.tab.is-leaving::before{
+    content:"";position:absolute;inset:.5px;border-radius:15.5px;z-index:-1;
+    background:linear-gradient(to right,var(--card-a) var(--stop-a,0%),var(--card-b) var(--stop-b,100%));
+  }
+  .tab:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+  .tab--cyber{color:#B4748D}.tab--field{color:#B37895}.tab--health{color:#B4748D}.tab--gov{color:#C57790}.tab--fin{color:#D2899C}
+  .tab--cyber svg{width:37px;height:37px}.tab--fin svg{width:38px;height:38px}
+  /* Cut-out icons: the tab is a translucent plate with the icon shape punched out, so whatever is behind the tab shows through. */
+  .tab:not([aria-selected="true"]):not(.is-leaving){background:none}
+  .tab:not([aria-selected="true"]):not(.is-leaving)::before{
+    content:"";position:absolute;inset:0;border-radius:18px;background:rgba(255,255,255,.7);
+    -webkit-mask-image:var(--ic),linear-gradient(#000,#000);mask-image:var(--ic),linear-gradient(#000,#000);
+    -webkit-mask-size:var(--ics,36px) var(--ics,36px),100% 100%;mask-size:var(--ics,36px) var(--ics,36px),100% 100%;
+    -webkit-mask-position:center,0 0;mask-position:center,0 0;
+    -webkit-mask-repeat:no-repeat,no-repeat;mask-repeat:no-repeat,no-repeat;
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+  .tab:not([aria-selected="true"]):not(.is-leaving) svg{opacity:0}
+  .tab--cyber{--ics:37px}.tab--fin{--ics:38px}
+
+  .card{
+    position:relative;width:100%;height:389px;border-radius:32px;border:1px solid var(--ln);
+    background:linear-gradient(to right,var(--card-a) var(--stop-a,0%),var(--card-b) var(--stop-b,100%));
+  }
+  .panel{position:absolute;inset:0}
+  .panel[hidden]{display:none}
+
+  /* TAB ANIMATION: styles (start) */
+  .shape{position:absolute;z-index:0;display:none;pointer-events:none}
+  .shape .bg{position:absolute;inset:0}
+  .frame{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;display:none;overflow:visible;pointer-events:none}
+  .work.is-live .shape,.work.is-live .frame{display:block}
+  .work.is-live .card{z-index:1;border-color:transparent;background:none;touch-action:pan-y}
+  .bg--coro{background:linear-gradient(to right,#262260 91.041%,#614DA6 131.52%)}
+  .bg--gov{background:linear-gradient(to right,#6F3A3F 38%,#8C5350 118%)}
+  .bg--well{background:linear-gradient(to right,#0946A5,#7091FF)}
+  .bg--jsk{background:url("img/jsk-card-bg-dark.webp") center/cover no-repeat,linear-gradient(to bottom,#1B4A4D 40.87%,#1F3C49 107.39%)}
+  .bg--bit{background:radial-gradient(ellipse 32.4% 53.1% at 86% 100.9%,rgba(46,179,184,.18) 99.6%,rgba(46,179,184,0) 100%),radial-gradient(ellipse 23.4% 44.2% at 6.8% 109.7%,rgba(46,179,184,.12) 99.6%,rgba(46,179,184,0) 100%),linear-gradient(to bottom,#2EB3B8 0%,#188087 107.39%)}
+  /* TAB ANIMATION: styles (end) */
+
+  .copy{position:absolute;left:48px;top:50%;transform:translateY(-50%);width:340px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+  .row{display:flex;align-items:center;gap:10px}
+  .row__icon{width:26px;height:26px;border-radius:6px;background:var(--tag);display:grid;place-items:center;color:#fff}
+  .row__icon svg{width:16px;height:16px;display:block}
+  .row__tag{background:var(--tag-bg);color:var(--tag-text);border-radius:8px;padding:4px 10px;font-size:13px;line-height:18px;font-weight:400;white-space:nowrap}
+  .copy h2{font-family:var(--font-heading);font-weight:500;font-size:44px;line-height:52px;letter-spacing:0}
+  .copy p{font-size:17px;line-height:23px;color:var(--desc)}
+  .copy a{display:inline-block;font-weight:500;font-size:16px;line-height:22px;padding-bottom:4px;border-bottom:1.5px solid var(--white);text-decoration:none}
+  .copy a:hover{opacity:.85}
+  .copy a:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:2px}
+
+  .shot{
+    position:absolute;left:375px;top:32px;width:518px;height:321px;overflow:hidden;
+    border-radius:12px;background:var(--shot-bg);
+    box-shadow:0 0 0 1px var(--white),0 0 18px var(--shadow);
+  }
+  .shot img.cover{position:absolute;left:0;top:0;width:533px;height:395px;display:block;max-width:none}
+  .shot--soft{background:#EFEEF1}
+  .shot--jsk{left:476px;top:41px;width:411px;height:306px;border-radius:20px;background:rgba(230,246,241,.55)}
+  .shot--jsk img{position:absolute;display:block;height:auto;border-radius:15px}
+  .shot--well img{position:absolute;display:block;height:auto}
+  /* the middle screen file has square corners; the side screens have them built in (31px of 375x853) */
+  .shot--well img[src$="wc-home.webp"]{border-radius:8.3% / 3.6%}
+  .work .panel[data-theme="bit"] .row__icon{color:#E6F6F1}
+  .copy .bitmark{display:block;width:110px;height:60.5px;margin:-4px 0 -2px}
+  /* תגית השדה: אותו רקע לאייקון ולשם. coro ו-gov כבר אחידים */
+  .work .panel[data-theme="well"] .row__icon{background:rgba(33,55,114,.45)}
+  .work .panel[data-theme="jsk"] .row__tag{background:#29585B}
+  .work .panel[data-theme="bit"] .row__icon,.work .panel[data-theme="bit"] .row__tag{background:rgba(14,40,62,.22)}
+  .shot--bit{left:476px;top:41px;width:411px;height:306px;border-radius:20px;background:rgba(230,246,241,.55)}
+  .shot--bit img{position:absolute;display:block;height:auto}
+  /* Procurement Desk: the whole 3:2 screen, not cropped */
+  .shot--gov{top:20px;height:345px}
+  .shot--gov img.cover{width:100%;height:100%}
+  .soon{position:absolute;inset:8px;border:1.5px dashed #CFCDD2;border-radius:10px;display:grid;place-items:center;font-size:15px;color:#76757D;background:#EFEEF1}
+
+  /* Contact */
+  .contact-wrap{padding:30px var(--gutter) 60px}
+  .contact{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    min-height:64px;padding:8px 56px;border-radius:59px;
+    background:rgba(239,238,241,.09);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .contact h2{font-family:var(--font-heading);font-weight:300;font-size:32px;line-height:48px}
+  .contact ul{display:flex;gap:36px;list-style:none}
+  .contact a{font-size:18px;line-height:25px;text-decoration:none}
+  .contact a:hover{text-decoration:underline;text-underline-offset:5px}
+
+  a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+
+  /* Tablet and phone */
+  @media (max-width:1100px){
+    :root{--gutter:40px}
+    .hero__lede{font-size:30px;line-height:42px}
+  }
+  @media (max-width:980px){
+    .card{height:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+    .panel{position:relative;inset:auto;grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:36px 28px 32px}
+    .panel[hidden]{display:flex;visibility:hidden}
+    .copy{position:static;transform:none;width:100%}
+    .shot{position:relative;left:auto;top:auto;width:100%;max-width:518px;aspect-ratio:518/321;height:auto}
+    .shot--jsk,.shot--bit{aspect-ratio:411/306;max-width:411px}
+    .shot img.cover{width:103%;height:auto}
+    .shot--gov{top:auto;height:auto;aspect-ratio:3/2}
+    .shot--gov img.cover{width:100%;height:100%}
+  }
+  @media (max-width:720px){
+    :root{--gutter:20px}
+    /* phone: the screenshot is small, so its corners are rounded less (about 2% of its width, as on desktop) */
+    .shot:not(.shot--jsk):not(.shot--bit){border-radius:6px}
+    .hero{padding:138px var(--gutter) 56px}
+    .hero__lede{font-size:22px;line-height:32px;letter-spacing:.01em}
+    .tab{width:54px;height:54px;border-radius:15px}
+    .tab svg,.tab--cyber svg,.tab--fin svg{width:30px;height:30px}
+    .tabs{gap:6px}
+    .card{border-radius:24px}
+    .copy h2{font-size:36px;line-height:44px}
+    .contact{flex-direction:column;align-items:flex-start;border-radius:32px;padding:20px 24px;gap:8px}
+    .contact h2{font-size:24px;line-height:34px}
+    .contact-wrap{padding:16px var(--gutter) 32px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .tab{transition:none}
+  }
+</style>
+<link rel="stylesheet" href="teaser.css?v=20261231">
+<link rel="stylesheet" href="shared/light.css?v=8">
+<script src="shared/stripes-preview.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 37 37"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.8814 36.819C18.2572 37.0601 18.7428 37.0601 19.1186 36.819C19.1186 36.819 23.0094 34.3452 26.4839 32.1333C30.155 29.7983 32.375 25.7514 32.375 21.4027V5.78123C32.375 5.19501 31.9356 4.70129 31.3517 4.63307C26.5359 4.06767 22.3272 2.82354 19.24 0.265915C18.8122 -0.0884756 18.1878 -0.0884756 17.76 0.265915C14.6728 2.82354 10.4641 4.06767 5.64829 4.63307C5.06439 4.70129 4.625 5.19501 4.625 5.78123V21.4027C4.625 25.7514 6.84497 29.7983 10.5161 32.1333C13.9906 34.3452 17.8814 36.819 17.8814 36.819ZM17.8294 32.7369L11.6029 28.4576C9.40606 26.9475 8.09375 24.4535 8.09375 21.7884V8.67185C8.09375 8.08795 8.52735 7.59596 9.11126 7.52427C12.5395 7.10051 15.54 6.25182 17.7369 4.33187C18.1763 3.95204 18.8237 3.95204 19.2631 4.33187C21.46 6.25182 24.4605 7.10051 27.8945 7.52427C28.4727 7.59596 28.9062 8.08795 28.9062 8.67185V21.7884C28.9062 24.4535 27.5939 26.9475 25.3971 28.4576L19.1706 32.7369L19.003 32.8386L18.7891 32.9173L18.5983 32.9485H18.4017L18.2109 32.9173L18.026 32.8514L17.8929 32.7814C17.8698 32.7675 17.8467 32.7525 17.8294 32.7369ZM18.5 30.3937L12.9153 26.5521C11.3428 25.4733 10.4062 23.6921 10.4062 21.7884V9.67894C13.5397 9.19794 16.3031 8.30359 18.5 6.68426C20.6969 8.30359 23.4603 9.19794 26.5938 9.67894V21.7884C26.5938 23.6921 25.6572 25.4733 24.0847 26.5521L18.5 30.3937Z" fill="currentColor"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 36 36"><path d="M12.0585 7.83246C12.2837 7.03849 12.3488 6.19566 12.2467 5.37511C12.0769 4.00859 11.472 2.7713 10.4977 1.79698C10.2432 1.54245 9.96356 1.30816 9.66663 1.10088C8.6355 0.380953 7.42198 0.000211053 6.15748 1.15901e-07C5.79572 -7.01966e-05 5.43164 0.0318517 5.07495 0.0949923C4.69948 0.161508 4.39812 0.415828 4.26902 0.775125C4.13937 1.13576 4.21003 1.52515 4.45802 1.81673L6.42495 4.12966L4.12973 6.42487L1.81688 4.45795C1.52515 4.20989 1.13569 4.1393 0.775055 4.26902C0.415688 4.39833 0.161438 4.69969 0.0949923 5.07495C0.0318517 5.43129 -7.01966e-05 5.79551 1.15901e-07 6.15741C0.000281366 7.42198 0.380953 8.6355 1.10088 9.66663C1.30795 9.96328 1.54216 10.2428 1.79698 10.4977C2.7713 11.472 4.00859 12.0769 5.37511 12.2467C6.19566 12.3488 7.03842 12.2837 7.83246 12.0585L12.531 16.757L16.757 12.531L12.0585 7.83246Z" fill="currentColor"/><path d="M23.9415 28.1676C23.7163 28.9616 23.6512 29.8044 23.7532 30.6249C23.9231 31.9915 24.5279 33.2288 25.5023 34.2031C25.7572 34.458 26.0367 34.6921 26.3334 34.8992C27.3646 35.6191 28.578 35.9998 29.8426 36.0001C30.2045 36.0001 30.5687 35.9682 30.9251 35.9051C31.3003 35.8385 31.6017 35.5844 31.731 35.225C31.8608 34.8644 31.7901 34.475 31.542 34.1833L29.5751 31.8704L31.8703 29.5752L34.1833 31.5421C34.4748 31.7901 34.8643 31.8608 35.2249 31.7311C35.5842 31.6019 35.8386 31.3006 35.905 30.9251C35.9681 30.5685 36.0001 30.2043 36 29.8427C35.9998 28.5781 35.619 27.3646 34.8991 26.3334C34.6918 26.0365 34.4576 25.7569 34.203 25.5023C33.2287 24.528 31.9914 23.9232 30.6249 23.7533C29.8043 23.6513 28.9616 23.7164 28.1675 23.9415L23.469 19.243L19.243 23.4691L23.9415 28.1676Z" fill="currentColor"/><path d="M35.6894 2.69549L33.3045 0.310628C32.9523 -0.0416373 32.4127 -0.10084 31.9925 0.166628L27.0701 3.29898C26.8289 3.45254 26.6583 3.70138 26.6022 3.98193L26.1805 6.0906L13.2908 18.9803L17.0197 22.7092L29.9093 9.81948L32.0181 9.39775C32.2986 9.34164 32.5474 9.17106 32.701 8.92975L35.8332 4.00759C36.1008 3.58733 36.0417 3.04775 35.6894 2.69549Z" fill="currentColor"/><path d="M17.6412 26.3138L9.68626 18.3588C9.27437 17.947 8.60661 17.947 8.19472 18.3588C7.78283 18.7707 7.78283 19.4385 8.19472 19.8504L8.44334 20.099L1.54217 27.0002C-0.513976 29.0563 -0.513976 32.4018 1.54217 34.4579C3.59832 36.5141 6.94379 36.5141 8.99994 34.4579L15.9011 27.5568L16.1497 27.8054C16.5616 28.2173 17.2294 28.2173 17.6413 27.8054C18.053 27.3935 18.053 26.7257 17.6412 26.3138ZM10.6104 26.8813L5.24335 32.2483C4.83146 32.6602 4.1637 32.6602 3.75181 32.2483C3.33992 31.8364 3.33992 31.1687 3.75181 30.7568L9.11884 25.3897C9.53073 24.9779 10.1985 24.9779 10.6104 25.3897C11.0222 25.8016 11.0222 26.4694 10.6104 26.8813Z" fill="currentColor"/></symbol>
+    <symbol id="i-health" viewBox="0 0 36 36"><path d="M17.9898 4.74549C10.1429 -2.11775 0.165634 3.91249 0.00202879 12.0875C-0.0396633 14.1709 0.561744 16.2003 1.75886 18.0712H9.51824L10.8984 15.7709C11.2991 15.1031 12.2689 15.0816 12.6924 15.7474L15.6043 20.3232L19.849 11.3624C20.2191 10.5806 21.3223 10.5557 21.7306 11.3139L25.3691 18.0712H34.2207C40.7776 7.82326 27.8188 -3.85132 17.9898 4.74549Z" fill="currentColor"/><path d="M23.8107 19.6257L20.8623 14.1501L16.693 22.9519C16.3383 23.7007 15.295 23.7658 14.8502 23.0666L11.8291 18.3193L11.0197 19.6683C10.8291 19.986 10.4858 20.1803 10.1154 20.1803H3.42719C3.63684 20.3997 2.51945 19.2846 17.2459 33.9348C17.6572 34.344 18.3221 34.3441 18.7335 33.9348C33.2333 19.51 32.343 20.3993 32.5522 20.1803H24.7392C24.3512 20.1804 23.9946 19.9674 23.8107 19.6257Z" fill="currentColor"/></symbol>
+    <symbol id="i-gov" viewBox="0 0 36 36"><path d="M33.165 10.1081L19.0688 2.52C18.405 2.16 17.6006 2.16 16.9369 2.52L2.83502 10.1081C2.46939 10.305 2.23877 10.6875 2.23877 11.1037V13.1681C2.23877 13.7925 2.74502 14.2987 3.36939 14.2987H32.6194C33.2438 14.2987 33.75 13.7925 33.75 13.1681V11.1037C33.75 10.6875 33.5194 10.305 33.1538 10.1081H33.165ZM18 11.3681C16.7456 11.3681 15.7275 10.35 15.7275 9.09562C15.7275 7.84125 16.7456 6.82312 18 6.82312C19.2544 6.82312 20.2725 7.84125 20.2725 9.09562C20.2725 10.35 19.2544 11.3681 18 11.3681Z" fill="currentColor"/><path d="M31.9781 30.0262H4.02188C3.04313 30.0262 2.25 30.8194 2.25 31.7981V33.1256C2.25 33.4687 2.52562 33.7444 2.86875 33.7444H33.1313C33.4744 33.7444 33.75 33.4687 33.75 33.1256V31.7981C33.75 30.8194 32.9569 30.0262 31.9781 30.0262Z" fill="currentColor"/><path d="M4.56189 15.4293V28.9012H7.97064V19.7718C7.97064 18.6074 8.91564 17.6624 10.08 17.6624C11.2444 17.6624 12.1894 18.6074 12.1894 19.7718V28.9012H15.8906V19.7718C15.8906 18.6074 16.8356 17.6624 18 17.6624C19.1644 17.6624 20.1094 18.6074 20.1094 19.7718V28.9012H23.8106V19.7718C23.8106 18.6074 24.7556 17.6624 25.92 17.6624C27.0844 17.6624 28.0294 18.6074 28.0294 19.7718V28.9012H31.4381V15.4293H4.56189Z" fill="currentColor"/></symbol>
+    <symbol id="i-fin" viewBox="0 0 38 38"><path d="M35.2113 6.14685H2.78878C1.25103 6.14685 0 7.39788 0 8.93563V29.0645C0 30.6022 1.25103 31.8532 2.78878 31.8532H35.2112C36.749 31.8532 38 30.6022 38 29.0645V8.93563C38.0001 7.39788 36.749 6.14685 35.2113 6.14685ZM11.6892 22.8846H15.4562C15.9082 22.8846 16.2744 23.251 16.2744 23.7029C16.2744 24.1548 15.9081 24.5211 15.4562 24.5211H11.6892C11.2372 24.5211 10.8709 24.1548 10.8709 23.7029C10.8709 23.251 11.2373 22.8846 11.6892 22.8846ZM3.53876 14.677C3.53876 14.225 3.9051 13.8587 4.35702 13.8587H9.25903C9.71102 13.8587 10.0773 14.2251 10.0773 14.677V18.2212C10.0773 18.6731 9.71095 19.0394 9.25903 19.0394H4.35702C3.90503 19.0394 3.53876 18.6731 3.53876 18.2212V14.677ZM4.35702 22.8846H8.124C8.57599 22.8846 8.94226 23.251 8.94226 23.7029C8.94226 24.1548 8.57592 24.5211 8.124 24.5211H4.35702C3.90503 24.5211 3.53876 24.1548 3.53876 23.7029C3.53876 23.251 3.90518 22.8846 4.35702 22.8846ZM17.8051 28.1599H4.35702C3.90503 28.1599 3.53876 27.7935 3.53876 27.3416C3.53876 26.8897 3.9051 26.5233 4.35702 26.5233H17.8051C18.2571 26.5233 18.6234 26.8897 18.6234 27.3416C18.6234 27.7935 18.2571 28.1599 17.8051 28.1599ZM22.7883 24.5211H19.0213C18.5693 24.5211 18.2031 24.1548 18.2031 23.7029C18.2031 23.251 18.5694 22.8846 19.0213 22.8846H22.7883C23.2403 22.8846 23.6066 23.251 23.6066 23.7029C23.6066 24.1548 23.2403 24.5211 22.7883 24.5211ZM30.1205 24.5211H26.3535C25.9015 24.5211 25.5352 24.1548 25.5352 23.7029C25.5352 23.251 25.9016 22.8846 26.3535 22.8846H30.1205C30.5725 22.8846 30.9387 23.251 30.9387 23.7029C30.9387 24.1548 30.5723 24.5211 30.1205 24.5211ZM33.6431 12.5677H24.7584C24.3064 12.5677 23.9401 12.2014 23.9401 11.7495C23.9401 11.2976 24.3065 10.9312 24.7584 10.9312H33.6431C34.0951 10.9312 34.4613 11.2976 34.4613 11.7495C34.4613 12.2014 34.0949 12.5677 33.6431 12.5677Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<site-header current="home" root=""></site-header>
+
+<main class="hero" id="work">
+  <h1 class="hero__lede"><span class="hero__line">A senior product designer &amp;&nbsp;builder</span><span class="hero__line">I love puzzling out products with no obvious answer, and I'm wired for&nbsp;cybersecurity, <span style="white-space:nowrap">high-stakes</span>&nbsp;systems, and&nbsp;other <span style="white-space:nowrap">hard-to-crack</span>&nbsp;domains.</span></h1>
+
+  <section class="work" aria-label="Selected work">
+    <!-- TAB ANIMATION: card color layer -->
+    <div class="shape" aria-hidden="true"></div>
+    <div class="tabs" role="tablist" aria-label="Project fields">
+      <button class="tab tab--cyber" role="tab" id="tab-coro" data-theme="coro" aria-controls="panel-coro" aria-selected="true" aria-label="Cybersecurity" title="Cybersecurity"><svg aria-hidden="true"><use href="#i-shield"/></svg></button>
+      <button class="tab tab--gov" role="tab" id="tab-gov" data-theme="gov" aria-controls="panel-gov" aria-selected="false" tabindex="-1" aria-label="GovTech" title="GovTech"><svg aria-hidden="true"><use href="#i-gov"/></svg></button>
+      <button class="tab tab--field" role="tab" id="tab-well" data-theme="well" aria-controls="panel-well" aria-selected="false" tabindex="-1" aria-label="Field operations" title="Field operations"><svg aria-hidden="true"><use href="#i-tools"/></svg></button>
+      <button class="tab tab--health" role="tab" id="tab-jsk" data-theme="jsk" aria-controls="panel-jsk" aria-selected="false" tabindex="-1" aria-label="Public health" title="Public health"><svg aria-hidden="true"><use href="#i-health"/></svg></button>
+      <button class="tab tab--fin" role="tab" id="tab-bit" data-theme="bit" aria-controls="panel-bit" aria-selected="false" tabindex="-1" aria-label="Fintech" title="Fintech"><svg aria-hidden="true"><use href="#i-fin"/></svg></button>
+    </div>
+
+    <div class="card">
+      <!-- Coro -->
+      <div class="panel tz" data-theme="coro" role="tabpanel" id="panel-coro" aria-labelledby="tab-coro">
+        <div class="copy">
+          <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="row__tag">Cybersecurity SaaS</span></div>
+          <h2>Coro</h2>
+          <p>EDR and an AI agent for IT teams.</p>
+          <a class="go" href="work/coro/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
+        </div>
+        <div class="shot"><a class="open" href="work/coro/" tabindex="-1" aria-hidden="true"></a><img class="screen" src="img/coro-screen.webp" alt="Coro Actionboard dashboard with the Coro AI panel open on the top security gap" width="1440" height="1066"><div class="press"></div><div class="veil"></div><div class="scrim"></div></div>
+        <div class="pop" aria-hidden="true"><div class="v v1">
+          <header><svg viewBox="0 0 20 23" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" x2="1"><stop stop-color="#5a4bb4"/><stop offset="1" stop-color="#3a8be8"/></linearGradient><linearGradient id="cg2" x1="0" x2="1"><stop stop-color="#4a72d8"/><stop offset="1" stop-color="#4c3aa8"/></linearGradient><linearGradient id="cg3" x1="0" x2="1"><stop stop-color="#3a8be8"/><stop offset="1" stop-color="#5560cc"/></linearGradient><linearGradient id="cg4" x1="0" x2="1"><stop stop-color="#4a3a9c"/><stop offset="1" stop-color="#241c5c"/></linearGradient></defs><path fill="url(#cg1)" d="M9 0 0 5v5.2c4.6-.9 7.5-2.700 8.300-6.200z"/><path fill="url(#cg2)" d="M11 0l9 5v5H11z"/><path fill="url(#cg3)" d="M0 13h9v10l-9-5z"/><path fill="url(#cg4)" d="M20 12.800V18l-9 5 1.500-5.800c.7-2.500 3.900-3.500 7.500-4.400z"/></svg>Coro AI<svg class="x" viewBox="0 0 14 14" stroke="#6d6c80" stroke-width="1.600" stroke-linecap="round"><path d="M1 1l12 12M13 1 1 13"/></svg></header>
+          <div class="pop__in">
+            <div class="sum"><div class="sum__h"><svg viewBox="0 0 20 23" aria-hidden="true"><path fill="#8d7be0" d="M9 0 0 5v5.2c4.6-.9 7.5-2.700 8.300-6.200z"/><path fill="#8d7be0" d="M11 0l9 5v5H11z"/><path fill="#8d7be0" d="M0 13h9v10l-9-5z"/><path fill="#8d7be0" d="M20 12.800V18l-9 5 1.500-5.800c.7-2.500 3.900-3.500 7.500-4.400z"/></svg>CORO AI SUMMARY <span class="crit">CRITICAL</span></div><span class="ln">Coro AI detected an active credential-theft attack chain across</span><span class="ln">3 devices: a scheduled task named "malware" achieving</span><span class="ln">persistence, a registry Run-key modification, and lsass.exe</span><span class="ln">activity consistent with credential dumping. This is a</span><span class="ln">confirmed threat, immediate investigation is recommended.</span><span class="src">Based on EDR telemetry correlated across 3 devices in real time · Updated just now</span></div>
+            <div class="gap"><svg class="bug" viewBox="0 0 24 27" fill="none" stroke="#5d58a6" stroke-width="1.100" stroke-linejoin="round" aria-hidden="true"><path d="M12 .8 23 7v13L12 26.200 1 20V7z"/><path d="M9.500 2.300V7m5-4.700V7M8.300 10V8.800a3.700 3.700 0 0 1 7.400 0V10M8 10h8v7a4 4 0 0 1-8 0zM12 12v8.500M1 9.500l3.500 1.300H8m15-1.300-3.500 1.300H16M1 14.200h7m15 0h-7M1 19l3-2.200h4m15 2.200-3-2.200h-4"/></svg><div><b>Persistence — Credential Access</b><small>Registry Run-key modification + lsass.exe access across 3 devices</small></div><span class="crit">CRITICAL</span><svg class="go" viewBox="0 0 7 12" fill="none" stroke="#7a6ad6" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l5 5-5 5"/></svg></div>
+          </div>
+        </div><div class="v v2"><header><svg class="bug" viewBox="0 0 24 27" fill="none" stroke="#5d58a6" stroke-width="1.100" stroke-linejoin="round" aria-hidden="true"><path d="M12 .8 23 7v13L12 26.200 1 20V7z"/><path d="M9.500 2.300V7m5-4.700V7M8.300 10V8.800a3.700 3.700 0 0 1 7.400 0V10M8 10h8v7a4 4 0 0 1-8 0zM12 12v8.500M1 9.500l3.500 1.300H8m15-1.300-3.500 1.300H16M1 14.200h7m15 0h-7M1 19l3-2.200h4m15 2.200-3-2.200h-4"/></svg>Persistence — Credential<span class="crit">CRITICAL</span></header><div class="acts"><h4>Recommended Actions</h4><div class="act"><div class="box"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.300 8.700 13.500 14.700 7"/></svg></div><div><em>CONTAIN</em><b>Isolate All 3 Affected Devices</b></div></div><div class="act"><div class="box"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.300 8.700 13.500 14.700 7"/></svg></div><div><em>ERADICATE</em><b>Terminate Process &amp; Remove Persistence</b></div></div><div class="act"><div class="box"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.300 8.700 13.500 14.700 7"/></svg></div><div><em>RECOVER</em><b>Force Credential Reset for Affected Accounts</b></div></div><div class="apply">Apply Selected Actions</div></div></div></div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
+        <div class="cursor" aria-hidden="true"><b></b></div>
+      </div>
+
+      <!-- Procurement Desk -->
+      <div class="panel tz" data-theme="gov" role="tabpanel" id="panel-gov" aria-labelledby="tab-gov" hidden>
+        <div class="copy">
+          <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-gov"/></svg></span><span class="row__tag">GovTech platform</span></div>
+          <h2>Procurement Desk</h2>
+          <p>High-stakes procurement, <span style="white-space:nowrap">made accessible.</span></p>
+          <a class="go" href="work/procurement-desk/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
+        </div>
+        <div class="shot shot--gov"><a class="open" href="work/procurement-desk/" tabindex="-1" aria-hidden="true"></a><img loading="lazy" class="screen" src="img/pd-screen.webp" alt="Procurement Desk home screen: an AI search bar, items that need action, supplier evaluation and requisitions by stage" width="1600" height="1184"><div class="press"></div><div class="veil"></div></div>
+        <div class="pop pd" aria-hidden="true"><div class="v v1">
+          <header>What do you need?</header>
+          <div class="pd__in">
+            <div class="ask"><div class="ask__h"><svg class="star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.500 9.900 6.100 14.500 8 9.900 9.900 8 14.500 6.100 9.900 1.500 8 6.100 6.100z"/></svg>Describe it</div><div class="ask__f"><span class="typed"></span><span class="caret"></span></div><div class="ask__b">Suggest</div></div>
+            <div class="or">Or pick a category</div>
+            <div class="cats"><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5V3.500h4V5h3.500v8h-11V5zM2.500 8.500h11"/></svg><b>Services</b></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 3h12v3H2zM3 6h10v7H3zM6.500 8.500h3"/></svg><b>Goods</b></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12h12M3.500 12V10a4.500 4.500 0 0 1 9 0v2M6.700 5.700V8.500M9.300 5.700V8.500"/></svg><b>Construction</b><i><svg class="star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.500 9.900 6.100 14.500 8 9.900 9.900 8 14.500 6.100 9.900 1.500 8 6.100 6.100z"/></svg>AI</i></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 2a4.200 4.200 0 0 0-2.200 7.800V11h4.400V9.800A4.200 4.200 0 0 0 8 2zM6.500 13.500h3"/></svg><b>Consulting</b></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 3h12v8H2zM6 13.500h4M8 11v2.500"/></svg><b>IT &amp; software</b></div><div class="cat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.500 6.500 8 3.500l6.500 3L8 9.500zM4 8v3c2 1.700 6 1.700 8 0V8"/></svg><b>Training &amp; courses</b></div></div>
+          </div></div>
+          <div class="v v2"><header>Approval route</header>
+          <div class="pd__in">
+            <div class="chips"><span>Construction</span><span>₪3.2M</span><span>Tarvek Engineering</span></div>
+            <div class="route"><div class="rail"><i></i><i></i></div><div class="stp"><div class="node"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8.500 14.500l4 4 7.500-8.500"/></svg></div><div><b>Division approval</b><small>Division head</small></div></div><div class="stp"><div class="node"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8.500 14.500l4 4 7.500-8.500"/></svg></div><div><b>Specialist review</b><small>In parallel</small><div class="revs"><span>Budget<i></i></span><span>Supplier<i></i></span><span>Legal<i></i></span></div></div></div><div class="stp"><div class="node"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8.500 14.500l4 4 7.500-8.500"/></svg></div><div><b>Committee approval</b><small>every 2 months</small></div></div></div>
+          </div></div>
+        </div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
+        <div class="cursor" aria-hidden="true"><b></b></div>
+      </div>
+
+      <!-- WellCheck -->
+      <div class="panel tz ph" data-theme="well" role="tabpanel" id="panel-well" aria-labelledby="tab-well" hidden>
+        <div class="copy">
+          <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><span class="row__tag">Field operations app</span></div>
+          <h2>WellCheck</h2>
+          <p>A field app for water facilities.</p>
+          <a class="go" href="work/wellcheck/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
+        </div>
+        <div class="shot shot--phones"><a class="open" href="work/wellcheck/" tabindex="-1" aria-hidden="true"></a>
+          <img loading="lazy" class="side side--l" src="img/wc-t-facility.webp" alt="WellCheck facility screen" width="375" height="853">
+          <img loading="lazy" class="side side--r" src="img/wc-t-sent.webp" alt="WellCheck report sent confirmation" width="375" height="608">
+        </div>
+        <div class="phone"><div class="phone__s">
+          <div class="scr"><img loading="lazy" src="img/wc-t-home.webp" alt="WellCheck home screen: today's facilities and unsent reports" width="375" height="853"></div>
+          <div class="scr"><img loading="lazy" src="img/wc-t-facility.webp" alt="" width="375" height="853"></div>
+          <div class="scr chk" dir="rtl" lang="he" aria-hidden="true"><img loading="lazy" src="img/wc-t-checks.webp" alt="" width="375" height="152"><i class="bar"></i><i class="bar"></i><i class="bar"></i><div class="q"><p>התאמה בין החומר לשילוט על המשאית <em>*</em></p><div class="seg"><span class="pick">מלאה</span><span>חלקית</span><span>אין התאמה</span></div></div><div class="q"><p>התאמה בין שטר מטען לשילוט על המשאית <em>*</em></p><div class="seg"><span class="pick">מלאה</span><span>חלקית</span><span>אין התאמה</span></div></div><div class="q"><p>תעודת אנליזה <em>*</em></p><div class="seg"><span class="pick">התקבלה</span><span>לא התקבלה</span></div></div><div class="nav"><b>חזור</b><b class="fwd">הבא</b></div></div>
+          <div class="scr sent"><img loading="lazy" src="img/wc-t-sent.webp" alt="" width="375" height="608"><div class="shield"></div></div>
+          <div class="tap"><b></b></div>
+        </div></div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
+      </div>
+
+      <!-- Just say Know -->
+      <div class="panel tz ph" data-theme="jsk" role="tabpanel" id="panel-jsk" aria-labelledby="tab-jsk" hidden>
+        <div class="copy">
+          <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-health"/></svg></span><span class="row__tag">Harm-reduction platform</span></div>
+          <h2>Just say Know</h2>
+          <p>Harm-reduction app made with ILSAM.</p>
+          <a class="go" href="work/just-say-know/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
+        </div>
+        <div class="shot shot--phones"><a class="open" href="work/just-say-know/" tabindex="-1" aria-hidden="true"></a>
+          <img loading="lazy" class="side side--l" src="img/jsk-t-rules.webp" alt="Just say Know: ten rules of thumb, each with its own icon" width="560" height="1208">
+          <img loading="lazy" class="side side--r" src="img/jsk-t-staff.webp" alt="Just say Know: what safe-space staff see at an event" width="560" height="1208">
+        </div>
+        <div class="phone"><div class="phone__s">
+          <div class="scr mood"><div class="roll"><img loading="lazy" src="img/jsk-t-mood.webp" alt="Just say Know mood check-in: how are you today?" width="375" height="809"><i class="c1"></i><i class="c2"></i><i class="line"></i><p dir="rtl" lang="he" aria-hidden="true"><span></span><u></u></p><i class="next"></i></div><img loading="lazy" class="mnav" src="img/jsk-t-nav.webp" alt=""></div>
+          <div class="tap"><b></b></div>
+        </div></div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
+      </div>
+
+
+      <!-- Bit -->
+      <div class="panel tz ph" data-theme="bit" role="tabpanel" id="panel-bit" aria-labelledby="tab-bit" hidden>
+        <div class="copy">
+          <div class="row"><span class="row__icon"><svg aria-hidden="true"><use href="#i-fin"/></svg></span><span class="row__tag">Concept · two new features</span></div>
+          <img loading="lazy" class="bitmark" src="img/bit-wordmark.webp" alt="Bit" width="480" height="264">
+          <p>Making money transfers safer.</p>
+          <a class="go" href="work/bit/">View case study<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
+        </div>
+        <div class="shot shot--phones"><a class="open" href="work/bit/" tabindex="-1" aria-hidden="true"></a>
+          <img loading="lazy" class="side side--l" src="img/bit-t-side-l.webp" alt="Bit number check result: who the phone number belongs to" width="520" height="1127">
+          <img loading="lazy" class="side side--r" src="img/bit-t-side-r.webp" alt="Bit transfer in process, with ten minutes to change it" width="520" height="1127">
+        </div>
+        <div class="phone"><div class="phone__s">
+          <div class="scr"><img loading="lazy" src="img/bit-t-number.webp" alt="Bit transfer screen with a verify button under the typed phone number" width="375" height="680"><i class="press1"></i></div>
+          <div class="scr"><img loading="lazy" src="img/bit-t-result.webp" alt="" width="375" height="680"><img loading="lazy" class="banner" src="img/bit-t-banner.webp" alt=""><i class="press2"></i></div>
+          <div class="scr"><img loading="lazy" src="img/bit-t-process.webp" alt="" width="375" height="680"><i class="ring"></i><b class="clock" aria-hidden="true">09:59</b></div>
+          <div class="tap"><b></b></div>
+        </div></div>
+        <button type="button" class="pause" aria-label="Stop animation"><svg class="pa" viewBox="0 0 12 12" fill="currentColor"><path d="M2.500 1.500h2.300v9H2.500zM7.200 1.500h2.300v9H7.200z"/></svg><svg class="pl" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.300v9.400L10.500 6z"/></svg></button>
+      </div>
+    </div>
+
+    <!-- TAB ANIMATION: connector and border -->
+    <svg class="frame" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="frameLine" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" style="stop-color:var(--ln)"/><stop offset=".28" style="stop-color:var(--ln-28)"/><stop offset=".65" style="stop-color:var(--ln-65)"/><stop offset="1" style="stop-color:var(--ln-end)"/></linearGradient><clipPath id="neckClip"><rect/><rect/><rect/></clipPath></defs>
+      <path class="frame__border" fill="none" stroke="url(#frameLine)" stroke-width="1.5"/>
+      <path class="frame__neck" clip-path="url(#neckClip)"/>
+      <circle class="frame__dot" r="0"/>
+    </svg>
+  </section>
+</main>
+
+
+
+
+<script src="teaser.js?v=20261226"></script>
+<script>
+(function(){
+  [].forEach.call(document.querySelectorAll('.tab'),function(t){
+    var use=t.querySelector('use');if(!use)return;
+    var sym=document.querySelector(use.getAttribute('href'));if(!sym)return;
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+sym.getAttribute('viewBox')+'">'+sym.innerHTML+'</svg>';
+    t.style.setProperty('--ic','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+  });
+})();
+(function(){
+  /* TAB ANIMATION
+     Opening: a line drops from the selected tab, the border draws around the card,
+     the card fills, then the text and screenshot dissolve in together.
+     Switching: the connector narrows to a line with a little circle at its end, slides, and widens again on the new tab;
+     the card color cross-fades, the old content fades out and the new one fades in.
+     SPEED scales every duration below: 1 = the durations as written (chosen), 0.5 = half speed. */
+  var SPEED=1;
+  var OPEN_END=1600,SLIDE=450,SWAP=220,IN_AT=260,IN_FOR=550,COLOR=500,SWITCH_END=IN_AT+IN_FOR;
+
+  var work=document.querySelector('.work'),tabsEl=work.querySelector('.tabs'),card=work.querySelector('.card');
+  var tabs=[].slice.call(work.querySelectorAll('[role="tab"]'));
+  var panels=tabs.map(function(b){return document.getElementById(b.getAttribute('aria-controls'));});
+  var shape=work.querySelector('.shape'),border=work.querySelector('.frame__border'),neck=work.querySelector('.frame__neck'),dot=work.querySelector('.frame__dot');
+  var clip=work.querySelectorAll('#neckClip rect');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cur=0,t=0,started=false,sw=null,raf=0,last=0,g=null;
+
+  function cl(v){return Math.max(0,Math.min(1,v));}
+  function cubic(v){v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;}
+  function sine(v){return .5-.5*Math.cos(Math.PI*cl(v));}
+  function attrs(el,o){for(var n in o)el.setAttribute(n,o[n]);}
+
+  function measure(){
+    var w=work.getBoundingClientRect(),tr=tabsEl.getBoundingClientRect(),cr=card.getBoundingClientRect();
+    var xs=tabs.map(function(b){return Math.floor(tr.left+b.offsetLeft+b.offsetWidth/2)+.5-w.left;});
+    var L=Math.floor(cr.left)+.5-w.left,R=Math.ceil(cr.right)-.5-w.left,T=Math.floor(cr.top)+.5-w.top,Z=Math.ceil(cr.bottom)-.5-w.top,dpr=window.devicePixelRatio||1,B=Math.round(tr.bottom*dpr)/dpr-w.top;
+    var radius=parseFloat(getComputedStyle(card).borderTopLeftRadius)||32;
+    radius=Math.max(8,Math.min(radius,xs[0]-30-L,R-30-xs[xs.length-1]));
+    /* Half-width of the neck where it meets a tab: never wider than the flat part of the tab's bottom edge (smaller on phones). */
+    var neckHalf=Math.min(16,tabs[0].offsetWidth/2-15);
+    g={xs:xs,L:L,R:R,T:T,Z:Z,B:B,r:radius,a:neckHalf};
+  }
+  function connectorX(){
+    if(sw&&sw.ms<SLIDE)return sw.x0+(g.xs[cur]-sw.x0)*cubic(sw.ms/SLIDE);
+    return g.xs[cur];
+  }
+  /* How firmly the connector touches a tab: 1 = full neck, 0 = free line with its circle. */
+  function connection(){
+    if(!sw||sw.ms>=SLIDE)return 1;
+    var p=sw.ms/SLIDE;
+    return p<.35?sw.d0*(1-sine(p/.35)):p<.65?0:sine((p-.65)/.35);
+  }
+  function switchOpacity(){
+    if(!sw)return 1;
+    return sw.ms<SWAP?sw.o0*(1-sine(sw.ms/SWAP)):sine((sw.ms-IN_AT)/IN_FOR);
+  }
+
+  function render(){
+    if(!g)return;
+    var c=connectorX(),L=g.L,R=g.R,T=g.T,Z=g.Z,B=g.B,r=g.r;
+    var drop=cl((t-100)/200),tip=B-2+22*drop*drop,k=cl((t-300)/900);
+
+    /* The two halves of the border start at the connector, at the speed the line arrives with, and meet at the bottom. */
+    var turn=Math.PI*r+(Z-T-2*r),remR=(R-r-c-29)+turn+(R-r-c),remL=(c-29-L-r)+turn+(c-L-r),total=remR+remL;
+    function side(rem){
+      var len=37+rem,m=198/len,d=len*(m*(k*k*k-2*k*k+k)+3*k*k-2*k*k*k);
+      return{a:Math.max(0,d-37),h:Math.min(31,d*31/37)};
+    }
+    var right=side(remR),left=side(remL);
+
+    /* Full width while it touches a tab, with a 3px overlap that hides the seam. To move, it narrows to a thin
+       line with a little circle at its end, and widens again once the circle reaches the new tab. */
+    var d=connection(),w=cl((d-.4)/.6),y=B+6*(1-cl(d/.4)),lip=d<=.4?0:(window.devicePixelRatio<1.5?2:1.25)*cl((d-.4)/.2),a=1+(g.a-1)*w;
+    var rd=4*(1-cl((d-.4)/.3));
+    attrs(clip[0],{x:c-20,y:B-9,width:40,height:Math.max(0,tip-B+9)});
+    attrs(clip[1],{x:c-1,y:B+19,width:right.h?right.h+1:0,height:21});
+    attrs(clip[2],{x:c-left.h,y:B+19,width:left.h?left.h+1:0,height:21});
+    attrs(dot,{cx:c,cy:y,r:rd>1&&tip>y+rd?rd:0});
+    /* The tab the line is leaving keeps its selected look until the line lets go. */
+    var held=sw&&sw.leave!==null&&sw.ms<SLIDE*.35&&d>.15?sw.leave:-1;
+    tabs.forEach(function(b,i){b.classList.toggle('is-leaving',i===held&&i!==cur);});
+    var H=window.devicePixelRatio<1.5?.75:.5;   /* half the line's thickness */
+    neck.setAttribute('d',
+      'M'+(c-a)+' '+(y-lip)+'H'+(c+a)+'V'+y+'C'+(c+H+5*w)+' '+y+' '+(c+H)+' '+(y+3*w)+' '+(c+H)+' '+(y+9*w)+'V'+(B+20.5)+'H'+(c-H)+'V'+(y+9*w)+'C'+(c-H)+' '+(y+3*w)+' '+(c-H-5*w)+' '+y+' '+(c-a)+' '+y+'Z'+
+      'M'+(c-H)+' '+(B+20)+'H'+(c+H)+'C'+(c+H)+' '+(T-8.25)+' '+(c+13)+' '+(T-H)+' '+(c+30)+' '+(T-H)+'V'+(T+H)+'C'+(c+12)+' '+(T+H)+' '+(c-H)+' '+(T-7.25)+' '+(c-H)+' '+(B+20)+'Z'+
+      'M'+(c-H)+' '+(B+20)+'H'+(c+H)+'C'+(c+H)+' '+(T-7.25)+' '+(c-12)+' '+(T+H)+' '+(c-30)+' '+(T+H)+'V'+(T-H)+'C'+(c-13)+' '+(T-H)+' '+(c-H)+' '+(T-8.25)+' '+(c-H)+' '+(B+20)+'Z');
+
+    function outline(ox,oy){
+      return 'H'+(R-r-ox)+'A'+r+' '+r+' 0 0 1 '+(R-ox)+' '+(T+r-oy)+'V'+(Z-r-oy)+'A'+r+' '+r+' 0 0 1 '+(R-r-ox)+' '+(Z-oy)+
+             'H'+(L+r-ox)+'A'+r+' '+r+' 0 0 1 '+(L-ox)+' '+(Z-r-oy)+'V'+(T+r-oy)+'A'+r+' '+r+' 0 0 1 '+(L+r-ox)+' '+(T-oy)+'H';
+    }
+    var grad=border.ownerSVGElement.querySelector('#frameLine');attrs(grad,{y1:T,y2:Z});
+    border.setAttribute('d','M'+(c+29)+' '+T+outline(0,0)+(c-29));
+    border.style.strokeDasharray=k>=1?'none':right.a+' '+Math.max(0,total-right.a-left.a)+' '+left.a+' 99999';
+
+    /* Card color: one shape that includes the connector triangle, so both fill together. */
+    var ox=L-1,oy=B+19,x=c-ox;
+    shape.style.left=ox+'px';shape.style.top=oy+'px';
+    shape.style.width=(R-L+2)+'px';shape.style.height=(Z+1-oy)+'px';
+    var d="path('M"+x+' 1C'+x+' 10.5 '+(x+12.5)+' '+(T-oy)+' '+(x+30)+' '+(T-oy)+outline(ox,oy)+(x-30)+'C'+(x-12.5)+' '+(T-oy)+' '+x+' 10.5 '+x+" 1Z')";
+    shape.style.webkitClipPath=d;shape.style.clipPath=d;
+    shape.style.opacity=cubic((t-330)/850);
+
+    card.style.opacity=sine((t-950)/650)*switchOpacity();
+    if(sw)sw.layer.style.opacity=sine(sw.ms/COLOR);
+  }
+
+  function show(i){var was=panels.findIndex(function(p){return !p.hidden;});panels.forEach(function(p,k){p.hidden=k!==i;});if(was!==i)window.cardTeasers.reset();}
+  function mark(){document.documentElement.dataset.line=tabs[cur].dataset.theme;tabs.forEach(function(b,k){var on=k===cur;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});}
+  function addLayer(i,opacity){
+    var layer=document.createElement('div');
+    layer.className='bg bg--'+tabs[i].dataset.theme;layer.style.opacity=opacity;
+    shape.appendChild(layer);return layer;
+  }
+  function onlyLayer(i){shape.textContent='';addLayer(i,1);}
+
+  function frame(now){
+    raf=0;
+    var dt=Math.max(0,Math.min(50,now-last))*SPEED;last=now;
+    if(started&&t<OPEN_END)t=Math.min(OPEN_END,t+dt);
+    if(sw){
+      sw.ms+=dt;
+      if(sw.ms>=SWAP)show(cur);
+      if(sw.ms>=SWITCH_END){while(shape.children.length>1)shape.removeChild(shape.firstChild);sw.layer.style.opacity=1;sw=null;}
+    }
+    render();
+    if((started&&t<OPEN_END)||sw)raf=requestAnimationFrame(frame);
+    else window.cardTeasers.start(panels[cur]);
+  }
+  function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame);}}
+  function begin(){if(started)return;started=true;t=-150;run();}
+  function finish(){started=true;t=OPEN_END;sw=null;show(cur);onlyLayer(cur);render();window.cardTeasers.start(panels[cur]);}
+
+  function select(i,focus){
+    if(focus)tabs[i].focus();
+    if(i===cur)return;
+    var x0=connectorX(),o0=switchOpacity(),d0=connection();
+    var leave=d0>.15?(sw&&sw.ms<SLIDE*.35?sw.leave:cur):null;
+    cur=i;mark();
+    if(still.matches){finish();return;}
+    if(!started){show(i);onlyLayer(i);begin();return;}
+    sw={ms:0,x0:x0,o0:o0,d0:d0,leave:leave,layer:addLayer(i,0)};
+    render();run();
+  }
+
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){select(i);});
+    b.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;
+      else if(e.key==='Home')n=0;
+      else if(e.key==='End')n=tabs.length-1;
+      if(n!==null){e.preventDefault();select(n,true);}
+    });
+  });
+  /* Phone: swipe sideways on the card to move between projects. */
+  var sx=null,sy=0;
+  card.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  card.addEventListener('touchend',function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)){
+      var n=cur+(dx<0?1:-1);
+      if(n>=0&&n<tabs.length)select(n);
+    }
+  },{passive:true});
+
+  function relayout(){measure();render();}
+  work.classList.add('is-live');
+  onlyLayer(0);mark();relayout();
+  window.addEventListener('resize',relayout);
+  if(window.ResizeObserver){var ro=new ResizeObserver(relayout);ro.observe(work);ro.observe(card);}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
+
+  /* The opening plays once each time the page is opened or refreshed. It never loops.
+     It starts when the tabs are on screen, or at once if the visitor is already scrolled past them. */
+  function check(){if(!started&&tabsEl.getBoundingClientRect().bottom<=window.innerHeight-80)begin();}
+  window.addEventListener('scroll',check,{passive:true});
+  window.addEventListener('resize',check);
+  /* The Back button can bring the page back as it was left: start again from the first tab. */
+  window.addEventListener('pageshow',function(e){
+    if(!e.persisted||still.matches)return;
+    cancelAnimationFrame(raf);raf=0;
+    cur=0;sw=null;started=false;t=0;
+    mark();show(0);onlyLayer(0);relayout();check();
+  });
+  if(still.matches)finish();else check();
+})();
+
+</script>
+</body>
+</html>
