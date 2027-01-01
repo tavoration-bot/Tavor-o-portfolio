@@ -32,9 +32,11 @@ html[data-light] .tab[aria-selected="true"],html[data-light] .tab.is-leaving{col
 html[data-light] .hero__lede{display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:32px}
 html[data-light] .hero__lede,html[data-light] .hero__lede *{color:#262260}
 html[data-light] .hero__lede .hero__line:first-child{font-family:var(--font-heading);font-weight:400;font-size:31px;line-height:40px;letter-spacing:-.005em}
+html[data-light] .intro__text h1{font-family:var(--font-body);font-size:31px;line-height:40px;letter-spacing:-.005em}
 html[data-light] .hero__lede .hero__line+.hero__line{font-family:var(--font-body);font-weight:300;font-size:23px;line-height:36px;max-width:670px;opacity:.92;text-wrap:balance}
 @media (max-width:720px){
   html[data-light] .hero__lede .hero__line:first-child{font-size:24px;line-height:32px}
+  html[data-light] .intro__text h1{font-size:24px;line-height:32px}
   html[data-light] .hero__lede .hero__line+.hero__line{font-size:19px;line-height:30px;max-width:350px}
 }
 
