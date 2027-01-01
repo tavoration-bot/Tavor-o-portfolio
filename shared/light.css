@@ -44,7 +44,7 @@ html[data-light] .intro__text,html[data-light] .intro__text h1,html[data-light] 
 html[data-light] .intro__text .name-line,html[data-light] .statement p,html[data-light] .intro__text .about-last,html[data-light] .how__card p{font-size:21px!important;line-height:33px!important}
 html[data-light] .statement p,html[data-light] .intro__text .about-last,html[data-light] .how__card p{font-weight:300}
 html[data-light] .statement::before{background:#b4b2bf}
-html[data-light] .how__card{background:rgba(255,255,255,.75);border-color:#dddce3}
+html[data-light] .how__card{background:rgba(255,255,255,.6);border-color:#dddce3}
 @media (max-width:720px){
   html[data-light] .intro__text .name-line,html[data-light] .statement p,html[data-light] .intro__text .about-last,html[data-light] .how__card p{font-size:18px!important;line-height:28px!important}
 }
