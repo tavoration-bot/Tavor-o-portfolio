@@ -29,15 +29,17 @@ html[data-light] .tab:not([aria-selected="true"]):not(.is-leaving):hover::before
 html[data-light] .tab[aria-selected="true"],html[data-light] .tab.is-leaving{color:#fff!important}
 
 /* טקסט הפתיחה בעמוד הבית */
-html[data-light] .hero__lede{display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:32px}
+html[data-light] .hero__lede{display:flex;flex-direction:column;align-items:center;gap:20px;padding-bottom:32px}
 html[data-light] .hero__lede,html[data-light] .hero__lede *{color:#262260}
-html[data-light] .hero__lede .hero__line:first-child{font-family:var(--font-heading);font-weight:400;font-size:31px;line-height:40px;letter-spacing:-.005em}
+html[data-light] .hero__lede .hero__tag{font-family:var(--font-body);font-size:19px;line-height:26px;font-weight:500;text-align:center;background:rgba(110,114,200,.11);border-radius:999px;padding:6px 22px}
 html[data-light] .intro__text h1{font-family:var(--font-body);font-size:31px;line-height:40px;letter-spacing:-.005em}
-html[data-light] .hero__lede .hero__line+.hero__line{font-family:var(--font-body);font-weight:300;font-size:23px;line-height:36px;max-width:670px;opacity:.92;text-wrap:balance}
+html[data-light] .hero__lede .hero__say{display:block;font-family:var(--font-heading);font-size:36px;line-height:50px;font-weight:300;letter-spacing:-.012em;color:rgba(38,34,96,.9);max-width:880px;text-align:center;text-wrap:balance}
+html[data-light] .hero__lede .hero__say span{color:inherit;white-space:nowrap}
+html[data-light] .hero__lede .hero__say b{color:#262260;font-weight:500;white-space:nowrap}
 @media (max-width:720px){
-  html[data-light] .hero__lede .hero__line:first-child{font-size:24px;line-height:32px}
+  html[data-light] .hero__lede .hero__tag{font-size:min(17px,calc((100vw - 74px) / 17.1));line-height:24px;padding:6px 16px}
   html[data-light] .intro__text h1{font-size:24px;line-height:32px}
-  html[data-light] .hero__lede .hero__line+.hero__line{font-size:19px;line-height:30px;max-width:350px}
+  html[data-light] .hero__lede .hero__say{font-size:26px;line-height:38px;text-wrap:pretty}
 }
 
 /* About */
