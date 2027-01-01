@@ -1,14 +1,22 @@
-/* מראה בהיר לעמוד הבית ול-About: רקע כחלחל עם עיגולים, טקסט וגלולה. קו הלשוניות והכרטיס לא משתנה */
+/* מראה בהיר לעמוד הבית ול-About: רקע כחלחל עם פסים, טקסט וגלולה. קו הלשוניות והכרטיס לא משתנה */
 html[data-light]{background:#d8daf3}
 html[data-light] body{background:none;color:#5a5963;--soft:#3a3940}
 html[data-light] body::before{display:none}
-.bg-circles{position:fixed;inset:0;width:100%;height:100%;height:100lvh;overflow:hidden;z-index:-1;pointer-events:none}
-.bg-circles i{position:absolute;border-radius:50%}
+/* רקע: פסים לבנים (30%) בשני צדדים. נושם 20 שניות ואז עומד */
+.bg-stripes{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;overflow:hidden;z-index:-1;pointer-events:none}
+.bg-stripes i{position:absolute;width:33.5%;height:80%;-webkit-mask-composite:source-in;mask-composite:intersect;animation:bg-breathe 4s ease-in-out 5}
+.bg-stripes .l{left:0;top:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 5px,transparent 5px 18px);-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent),linear-gradient(to right,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent),linear-gradient(to right,#000 70%,transparent)}
+.bg-stripes .r{right:0;bottom:0;background-image:repeating-linear-gradient(270deg,rgba(255,255,255,.3) 0 5px,transparent 5px 18px);-webkit-mask-image:linear-gradient(to top,#000 40%,transparent),linear-gradient(to left,#000 70%,transparent);mask-image:linear-gradient(to top,#000 40%,transparent),linear-gradient(to left,#000 70%,transparent)}
+@keyframes bg-breathe{50%{opacity:.2}}
+@media (max-width:720px){.bg-stripes i{width:42%}.bg-stripes .l{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 3.5px,transparent 3.5px 12px)}.bg-stripes .r{background-image:repeating-linear-gradient(270deg,rgba(255,255,255,.3) 0 3.5px,transparent 3.5px 12px)}}
+@media (prefers-reduced-motion:reduce){.bg-stripes i{animation:none}}
 
 /* גלולה עליונה */
 html[data-light] body .site-header.site-header{--sh-ink:#5a5963!important;--lg-wash-top:rgba(226,227,248,.30)!important;--lg-wash-bot:rgba(216,218,243,.14)!important;--lg-blur:8px!important;--lg-sat:1.7!important;--lg-bri:1.02!important;--lg-shadow:0 8px 24px rgba(50,50,110,.10),0 1px 4px rgba(50,50,110,.06)!important}
-html[data-light] body .site-header.site-header.is-scrolled{--lg-wash-top:rgba(226,227,248,.82)!important;--lg-wash-bot:rgba(218,220,244,.74)!important;--lg-blur:26px!important}
+html[data-light] body .site-header.site-header.is-scrolled{--lg-wash-top:rgba(226,227,248,.96)!important;--lg-wash-bot:rgba(218,220,244,.94)!important;--lg-blur:26px!important}
 html[data-light] body .site-header.site-header a,html[data-light] body .site-header.site-header button{color:var(--sh-ink)!important}
+/* בלי טשטוש בגלולה של הבית ו-About: טשטוש מעל רקע זז מאט מחשבים חלשים */
+html[data-light] body .site-header.site-header::before,html[data-light] body .site-header.site-header::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-light] a:focus-visible{outline-color:#232228}
 html[data-light] .contact{background:rgba(255,255,255,.75);box-shadow:0 6px 24px rgba(40,40,70,.08)}
 
