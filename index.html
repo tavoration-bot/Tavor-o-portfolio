@@ -151,6 +151,17 @@
   .bg--bit{background:radial-gradient(ellipse 32.4% 53.1% at 86% 100.9%,rgba(46,179,184,.18) 99.6%,rgba(46,179,184,0) 100%),radial-gradient(ellipse 23.4% 44.2% at 6.8% 109.7%,rgba(46,179,184,.12) 99.6%,rgba(46,179,184,0) 100%),linear-gradient(to bottom,#2EB3B8 0%,#188087 107.39%)}
   /* TAB ANIMATION: styles (end) */
 
+  /* Stripes on the card while switching projects: the page's background stripes, top left and bottom right,
+     on the plain card colour only (above and below the screen preview). */
+  .fx{position:absolute;z-index:0;display:none;pointer-events:none;opacity:0}
+  .work.is-live .fx{display:block}
+  .fx i{position:absolute;width:50%;background-image:linear-gradient(90deg,rgba(255,255,255,.12) 0 5px,transparent 5px);background-size:18px 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
+  .fx i:first-child{left:0;top:0;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent),linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent),linear-gradient(to bottom,#000 55%,transparent)}
+  .fx i:last-child{right:0;bottom:0;-webkit-mask-image:linear-gradient(to left,#000 55%,transparent),linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent),linear-gradient(to top,#000 55%,transparent)}
+  @media (max-width:720px){.fx i{background-image:linear-gradient(90deg,rgba(255,255,255,.12) 0 3.5px,transparent 3.5px);background-size:12px 100%}}
+  /* On this page the background's bottom stripes start a little lower, to continue into the card's. */
+  html[data-light] .bg-stripes .r{height:65%}
+
   .copy{position:absolute;left:48px;top:50%;transform:translateY(-50%);width:340px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
   .row{display:flex;align-items:center;gap:10px}
   .row__icon{width:26px;height:26px;border-radius:6px;background:var(--tag);display:grid;place-items:center;color:#fff}
@@ -408,10 +419,11 @@
      Opening: a line drops from the selected tab, the border draws around the card,
      the card fills, then the text and screenshot dissolve in together.
      Switching: the connector narrows to a line with a little circle at its end, slides, and widens again on the new tab;
-     the card color cross-fades, the old content fades out and the new one fades in.
+     the card color cross-fades, the old content fades out, stripes come up on the card with the new title,
+     then the screen preview fades in and the stripes leave.
      SPEED scales every duration below: 1 = the durations as written (chosen), 0.5 = half speed. */
   var SPEED=1;
-  var OPEN_END=1600,SLIDE=450,SWAP=220,IN_AT=260,IN_FOR=550,COLOR=500,SWITCH_END=IN_AT+IN_FOR;
+  var OPEN_END=1600,SLIDE=450,SWAP=260,IN_AT=300,IN_FOR=500,COLOR=900,PREVIEW_AT=1100,PREVIEW_FOR=800,SWITCH_END=PREVIEW_AT+PREVIEW_FOR;
 
   var work=document.querySelector('.work'),tabsEl=work.querySelector('.tabs'),card=work.querySelector('.card');
   var tabs=[].slice.call(work.querySelectorAll('[role="tab"]'));
@@ -419,6 +431,17 @@
   var shape=work.querySelector('.shape'),border=work.querySelector('.frame__border'),neck=work.querySelector('.frame__neck'),dot=work.querySelector('.frame__dot');
   var clip=work.querySelectorAll('#neckClip rect');
   var still=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fx=document.createElement('div');fx.className='fx';fx.setAttribute('aria-hidden','true');fx.innerHTML='<i></i><i></i>';shape.parentNode.insertBefore(fx,shape.nextSibling);
+  /* One swell of stripes on the card. If the background has stopped breathing, it takes one more breath with it. */
+  function swell(){
+    [].forEach.call(document.querySelectorAll('.bg-stripes i'),function(el){
+      var a=el.getAnimations?el.getAnimations()[0]:null;
+      if(a&&a.playState==='finished'){a.currentTime=16000;a.play();}
+    });
+    if(!fx.animate)return;
+    fx.getAnimations().forEach(function(a){a.cancel();});
+    fx.animate([{opacity:0},{opacity:1,offset:.23},{opacity:1,offset:.65},{opacity:0}],{duration:3000,delay:150,easing:'ease-in-out',fill:'backwards'});
+  }
   var cur=0,t=0,started=false,sw=null,raf=0,last=0,g=null;
 
   function cl(v){return Math.max(0,Math.min(1,v));}
@@ -497,6 +520,25 @@
     shape.style.webkitClipPath=d;shape.style.clipPath=d;
     shape.style.opacity=cubic((t-330)/850);
 
+    /* The stripe layer follows the card's shape. Its stripes sit where the page's stripes would be on screen:
+       the left half counts from the left edge of the window, the right half from the right. */
+    fx.style.left=shape.style.left;fx.style.top=shape.style.top;fx.style.width=shape.style.width;fx.style.height=shape.style.height;
+    fx.style.webkitClipPath=d;fx.style.clipPath=d;
+    var phone=window.innerWidth<=720,per=phone?12:18,thick=phone?3.5:5,box=work.getBoundingClientRect(),vx=box.left+ox,half=(R-L+2)/2;
+    fx.children[0].style.backgroundPositionX=(-(vx%per))+'px';
+    fx.children[1].style.backgroundPositionX=((((document.documentElement.clientWidth-thick-vx-half)%per)+per)%per)+'px';
+    var shot=panels[cur].querySelector('.shot');
+    if(shot){
+      var sr=shot.getBoundingClientRect(),y0=box.top+oy;
+      fx.children[0].style.height=Math.max(0,sr.top-y0)+'px';
+      fx.children[1].style.height=Math.max(0,y0+(Z+1-oy)-sr.bottom)+'px';
+    }
+    /* The screen preview waits for the stripes: it fades in after the title. */
+    panels.forEach(function(p,k){
+      var v=sw&&k===cur&&sw.ms>=SWAP?String(sine((sw.ms-PREVIEW_AT)/PREVIEW_FOR)):'';
+      [].forEach.call(p.children,function(el){if(el.matches('.shot,.phone,.pause'))el.style.opacity=v;});
+    });
+
     card.style.opacity=sine((t-950)/650)*switchOpacity();
     if(sw)sw.layer.style.opacity=sine(sw.ms/COLOR);
   }
@@ -536,6 +578,7 @@
     if(still.matches){finish();return;}
     if(!started){show(i);onlyLayer(i);begin();return;}
     sw={ms:0,x0:x0,o0:o0,d0:d0,leave:leave,layer:addLayer(i,0)};
+    swell();
     render();run();
   }
 
