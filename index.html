@@ -107,8 +107,13 @@
   .tab:hover{opacity:1;transform:translateY(-2px)}
   .tab[aria-selected="true"],.tab.is-leaving{
     opacity:1;transform:none;border-radius:16px;
-    background:linear-gradient(to right,var(--card-a) var(--stop-a,0%),var(--card-b) var(--stop-b,100%));
+    background:none;
     color:var(--ln)!important;
+  }
+  /* The fill stops half a pixel inside the white ring, so its dark edge never shows around the line. */
+  .tab[aria-selected="true"]::before,.tab.is-leaving::before{
+    content:"";position:absolute;inset:.5px;border-radius:15.5px;z-index:-1;
+    background:linear-gradient(to right,var(--card-a) var(--stop-a,0%),var(--card-b) var(--stop-b,100%));
   }
   .tab:focus-visible{outline:3px solid var(--white);outline-offset:3px}
   .tab--cyber{color:#B4748D}.tab--field{color:#B37895}.tab--health{color:#B4748D}.tab--gov{color:#C57790}.tab--fin{color:#D2899C}
