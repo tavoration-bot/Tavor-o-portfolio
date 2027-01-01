@@ -155,10 +155,10 @@
      on the plain card colour only (above and below the screen preview). */
   .fx{position:absolute;z-index:0;display:none;pointer-events:none;opacity:0}
   .work.is-live .fx{display:block}
-  .fx i{position:absolute;width:50%;background-image:linear-gradient(90deg,rgba(255,255,255,.12) 0 5px,transparent 5px);background-size:18px 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
+  .fx i{position:absolute;width:50%;background-image:linear-gradient(90deg,rgba(255,255,255,.12) 0 3px,transparent 3px);background-size:11px 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
   .fx i:first-child{left:0;top:0;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent),linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent),linear-gradient(to bottom,#000 55%,transparent)}
   .fx i:last-child{right:0;bottom:0;-webkit-mask-image:linear-gradient(to left,#000 55%,transparent),linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent),linear-gradient(to top,#000 55%,transparent)}
-  @media (max-width:720px){.fx i{background-image:linear-gradient(90deg,rgba(255,255,255,.12) 0 3.5px,transparent 3.5px);background-size:12px 100%}}
+  @media (max-width:720px){.fx i{background-image:linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,transparent 2px);background-size:8px 100%}}
   /* On this page the background's bottom stripes start a little lower, to continue into the card's. */
   html[data-light] .bg-stripes .r{height:65%}
 
@@ -249,7 +249,7 @@
   }
 </style>
 <link rel="stylesheet" href="teaser.css?v=20261231">
-<link rel="stylesheet" href="shared/light.css?v=10">
+<link rel="stylesheet" href="shared/light.css?v=11">
 <script src="shared/light-bg.js?v=5"></script>
 </head>
 <body>
@@ -525,7 +525,7 @@
        Rounded corners instead of a clip path: a clip path made the switch stutter on weak computers. */
     fx.style.left=L+'px';fx.style.top=T+'px';fx.style.width=(R-L)+'px';fx.style.height=(Z-T)+'px';
     fx.children[0].style.borderTopLeftRadius=fx.children[1].style.borderBottomRightRadius=r+'px';
-    var phone=window.innerWidth<=720,per=phone?12:18,thick=phone?3.5:5,box=work.getBoundingClientRect(),vx=box.left+L,half=(R-L)/2;
+    var phone=window.innerWidth<=720,per=phone?8:11,thick=phone?2:3,box=work.getBoundingClientRect(),vx=box.left+L,half=(R-L)/2;
     fx.children[0].style.backgroundPositionX=(-(vx%per))+'px';
     fx.children[1].style.backgroundPositionX=((((document.documentElement.clientWidth-thick-vx-half)%per)+per)%per)+'px';
     var shot=panels[cur].querySelector('.shot');

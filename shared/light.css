@@ -5,10 +5,10 @@ html[data-light] body::before{display:none}
 /* רקע: פסים לבנים (30%) בשני צדדים. נושם 20 שניות ואז עומד */
 .bg-stripes{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;overflow:hidden;z-index:-1;pointer-events:none}
 .bg-stripes i{position:absolute;width:33.5%;height:80%;-webkit-mask-composite:source-in;mask-composite:intersect;animation:bg-breathe 4s ease-in-out 5}
-.bg-stripes .l{left:0;top:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 5px,transparent 5px 18px);-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent),linear-gradient(to right,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent),linear-gradient(to right,#000 70%,transparent)}
-.bg-stripes .r{right:0;bottom:0;background-image:repeating-linear-gradient(270deg,rgba(255,255,255,.3) 0 5px,transparent 5px 18px);-webkit-mask-image:linear-gradient(to top,#000 40%,transparent),linear-gradient(to left,#000 70%,transparent);mask-image:linear-gradient(to top,#000 40%,transparent),linear-gradient(to left,#000 70%,transparent)}
+.bg-stripes .l{left:0;top:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 3px,transparent 3px 11px);-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent),linear-gradient(to right,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent),linear-gradient(to right,#000 70%,transparent)}
+.bg-stripes .r{right:0;bottom:0;background-image:repeating-linear-gradient(270deg,rgba(255,255,255,.3) 0 3px,transparent 3px 11px);-webkit-mask-image:linear-gradient(to top,#000 40%,transparent),linear-gradient(to left,#000 70%,transparent);mask-image:linear-gradient(to top,#000 40%,transparent),linear-gradient(to left,#000 70%,transparent)}
 @keyframes bg-breathe{50%{opacity:.2}}
-@media (max-width:720px){.bg-stripes i{width:42%}.bg-stripes .l{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 3.5px,transparent 3.5px 12px)}.bg-stripes .r{background-image:repeating-linear-gradient(270deg,rgba(255,255,255,.3) 0 3.5px,transparent 3.5px 12px)}}
+@media (max-width:720px){.bg-stripes i{width:42%}.bg-stripes .l{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 2px,transparent 2px 8px)}.bg-stripes .r{background-image:repeating-linear-gradient(270deg,rgba(255,255,255,.3) 0 2px,transparent 2px 8px)}}
 @media (prefers-reduced-motion:reduce){.bg-stripes i{animation:none}}
 
 /* גלולה עליונה */
